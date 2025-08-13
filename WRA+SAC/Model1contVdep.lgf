@@ -1,0 +1,116 @@
+ data ='C:\Users\AylinK01\OneDrive - FrieslandCampina\AfricaNutrition\Project 2 cross sectional survey\Results\Dietary_Patterns\WRA+SAC\data1.dat' delim = comma quote = double;
+
+model  step3  clu#1 clu#2 clu#3/
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=50
+  iterboot=500
+  setsboot=0
+  nseed=424162  nseedboot=424162
+  nrand=0
+  usemiss=No
+  sewald=serobust  dummy=no
+  step3type=dependent  step3method=proportional  step3adjust=bch  classdepev
+ outsect=0x00000087
+ betaopts="wm"
+;
+predictor citrus_fruits_sum deep_orange_fruits_sum other_fruits_sum
+ dark_green_leafy_vegetables_sum cruciferous_vegetables_sum deep_orange_vegetables_sum
+ other_vegetables_sum legumes_sum deep_orange_tubers_sum nuts_and_seeds_sum
+ whole_grains_sum liquid_oils_sum fish_and_shellfish_sum poultry_and_game_meat_sum
+ low_fat_dairy_sum eggs_sum high_fat_dairy_sum red_meat_sum processed_meat_sum
+ refined_grains_and_baked_goods_sum sweets_and_ice_cream_sum sugar_sweetened_beverages_sum
+ juice_sum white_roots_and_tubers_sum purchased_deep_fried_foods_sum
+ sum_amount5and6 sum_amount10and11 GDQS.y GDQS_plus GDQS_minus dependent_children_HH
+ people_living_HH household_exp age weight height Kcal Protein Fat
+ CHO Fibre Calcium Iron Zinc Retinol B.carotene A.carotene rae_ug
+ RAE Thiamin Riboflavin VitB6 VitB12 VitD VitC Folate Niacin PA_calcium
+ PA_iron PA_zinc PA_thiamin PA_riboflavin PA_vitb6 PA_vitb12 PA_vitc
+ PA_folate PA_niacin PA_rae MPA;
+factor 1 <- citrus_fruits_sum deep_orange_fruits_sum other_fruits_sum
+   dark_green_leafy_vegetables_sum cruciferous_vegetables_sum deep_orange_vegetables_sum
+   other_vegetables_sum legumes_sum deep_orange_tubers_sum nuts_and_seeds_sum
+   whole_grains_sum liquid_oils_sum fish_and_shellfish_sum poultry_and_game_meat_sum
+   low_fat_dairy_sum eggs_sum high_fat_dairy_sum red_meat_sum processed_meat_sum
+   refined_grains_and_baked_goods_sum sweets_and_ice_cream_sum sugar_sweetened_beverages_sum
+   juice_sum white_roots_and_tubers_sum purchased_deep_fried_foods_sum
+   sum_amount5and6 sum_amount10and11 GDQS.y GDQS_plus GDQS_minus
+   dependent_children_HH people_living_HH household_exp age weight
+   height Kcal Protein Fat CHO Fibre Calcium Iron Zinc Retinol B.carotene
+   A.carotene rae_ug RAE Thiamin Riboflavin VitB6 VitB12 VitD VitC
+   Folate Niacin PA_calcium PA_iron PA_zinc PA_thiamin PA_riboflavin
+   PA_vitb6 PA_vitb12 PA_vitc PA_folate PA_niacin PA_rae MPA;
+attr citrus_fruits_sum continuous  ;
+attr deep_orange_fruits_sum continuous  ;
+attr other_fruits_sum continuous  ;
+attr dark_green_leafy_vegetables_sum continuous  ;
+attr cruciferous_vegetables_sum continuous  ;
+attr deep_orange_vegetables_sum continuous  ;
+attr other_vegetables_sum continuous  ;
+attr legumes_sum continuous  ;
+attr deep_orange_tubers_sum continuous  ;
+attr nuts_and_seeds_sum continuous  ;
+attr whole_grains_sum continuous  ;
+attr liquid_oils_sum continuous  ;
+attr fish_and_shellfish_sum continuous  ;
+attr poultry_and_game_meat_sum continuous  ;
+attr low_fat_dairy_sum continuous  ;
+attr eggs_sum continuous  ;
+attr high_fat_dairy_sum continuous  ;
+attr red_meat_sum continuous  ;
+attr processed_meat_sum continuous  ;
+attr refined_grains_and_baked_goods_sum continuous  ;
+attr sweets_and_ice_cream_sum continuous  ;
+attr sugar_sweetened_beverages_sum continuous  ;
+attr juice_sum continuous  ;
+attr white_roots_and_tubers_sum continuous  ;
+attr purchased_deep_fried_foods_sum continuous  ;
+attr sum_amount5and6 continuous  ;
+attr sum_amount10and11 continuous  ;
+attr GDQS.y continuous  ;
+attr GDQS_plus continuous  ;
+attr GDQS_minus continuous  ;
+attr dependent_children_HH continuous  ;
+attr people_living_HH continuous  ;
+attr household_exp continuous  ;
+attr age continuous  ;
+attr weight continuous  ;
+attr height continuous  ;
+attr Kcal continuous  ;
+attr Protein continuous  ;
+attr Fat continuous  ;
+attr CHO continuous  ;
+attr Fibre continuous  ;
+attr Calcium continuous  ;
+attr Iron continuous  ;
+attr Zinc continuous  ;
+attr Retinol continuous  ;
+attr B.carotene continuous  ;
+attr A.carotene continuous  ;
+attr rae_ug continuous  ;
+attr RAE continuous  ;
+attr Thiamin continuous  ;
+attr Riboflavin continuous  ;
+attr VitB6 continuous  ;
+attr VitB12 continuous  ;
+attr VitD continuous  ;
+attr VitC continuous  ;
+attr Folate continuous  ;
+attr Niacin continuous  ;
+attr PA_calcium continuous  ;
+attr PA_iron continuous  ;
+attr PA_zinc continuous  ;
+attr PA_thiamin continuous  ;
+attr PA_riboflavin continuous  ;
+attr PA_vitb6 continuous  ;
+attr PA_vitb12 continuous  ;
+attr PA_vitc continuous  ;
+attr PA_folate continuous  ;
+attr PA_niacin continuous  ;
+attr PA_rae continuous  ;
+attr MPA continuous  ;
+attr clu#1 ordinal  ;
+attr clu#2 ordinal  ;
+attr clu#3 ordinal  ;
+
+end;

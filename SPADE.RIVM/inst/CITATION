@@ -1,0 +1,69 @@
+citHeader("To cite the SPADE.RIVM package in publications use:")
+
+citEntry(
+		entry = "Article",	
+		title=paste("SPADE, a New Statistical Program to Estimate Habitual Dietary Intake",
+		  "from Multiple Food Sources and Dietary Supplements"),
+		journal="J. of Nutrition",
+		volume = "144",
+		pages="2083-2091",
+		year = "2014",
+		url = "http://dx.doi.org/10.3945/jn.114.191288",
+		author = personList (as.person(	"Arnold LM Dekkers"),
+				as.person("Janneke Verkaik-Kloosterman"),
+				as.person("Caroline TM van Rossum"),
+				as.person("Marga C Ocke")),
+		textVersion=paste("Arnold LM Dekkers, Janneke Verkaik-Kloosterman,",
+		 "Caroline TM van Rossum, Marga C Ocke, 2014.",
+		 "SPADE, a New Statistical Program to Estimate Habitual Dietary Intake",
+		 "from Multiple Food Sources and Dietary Supplements,	J. Nutr., 144,",
+		 "2083-2091.")) 
+citEntry(
+		entry= "Manual",
+		title = "{SPADE.RIVM:} SPADE, Statistical Program to Assess habitual Dietary Exposure",
+		author = c (person("","Arnold Dekkers"),
+				person("","Janneke Verkaik-Kloosterman"),
+				person("","Marga Ocke")),
+		publisher="RIVM, National Institute for Public Health and the Environment",
+		address = "Bilthoven, The Netherlands",
+		year = "December 2014",
+		note = paste("Copyright RIVM, Parts of this publication may be reproduced,",
+				"provided acknowledgement is given to:",
+				"National Institute for Public Health and the Environment,",
+				"along with the title and year of publication."),
+		misc="Contact: spade@rivm.nl",
+		url = "www.spade.nl",
+		textVersion=paste("Arnold Dekkers, Janneke Verkaik-Kloosterman,",
+		  "Caroline van Rossum, Marga Ocke 2014.",
+				"SPADE, Statistical Program to Assess habitual Dietary Exposure","Manual", 
+				"RIVM, Bilthoven, The Netherlands",
+				"Copyright RIVM, Parts of this publication may be reproduced,",
+				"provided acknowledgement is given to:",
+				"National Institute for Public Health and the Environment,",
+				"along with the title and year of publication."),
+		)
+		 
+citFooter("We have invested a lot of time and effort in developing SPADE,
+ 	please cite it when using it for data analysis.")
+	
+xxx <- toBibtex(citEntry(
+		entry = "Article",	
+		title=paste("SPADE, a New Statistical Program to Estimate Habitual Dietary Intake",
+		  "from Multiple Food Sources and Dietary Supplements"),
+		journal="J. of Nutrition",
+		volume = "144",
+		pages="2083-2091",
+		year = "2014",
+		url = "http://dx.doi.org/10.3945/jn.114.191288",
+		author = personList (as.person(	"Arnold LM Dekkers"),
+				as.person("Janneke Verkaik-Kloosterman"),
+				as.person("Caroline TM van Rossum"),
+				as.person("Marga C Ocke")),
+		textVersion=c("Arnold Dekkers, Janneke Verkaik-Kloosterman, Caroline van Rossum, Marga Ocke",", 2014.",
+				"SPADE, Statistical Program to Assess habitual Dietary Exposure","Manual", "RIVM, Bilthoven, The Netherlands",
+				"Copyright RIVM, Parts of this publication may be reproduced,","provided acknowledgement is given to:",
+				"National Institute for Public Health and the Environment,\n",
+				"along with the title and year of publication.")
+		))
+		
+		xxx

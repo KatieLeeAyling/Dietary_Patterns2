@@ -1,0 +1,46 @@
+ data ='C:\Users\AylinK01\OneDrive - FrieslandCampina\AfricaNutrition\Project 2 cross sectional survey\Results\Dietary_Patterns\WRA+SAC\dataM11.dat' delim = comma quote = double;
+
+model  step3  clu#1 clu#2 clu#3/
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=50
+  iterboot=500
+  setsboot=0
+  nseed=25847  nseedboot=25847
+  nrand=0
+  usemiss=No
+  sewald=serobust  dummy=no
+  step3type=covariate  step3method=proportional  step3adjust=ml  classdepev
+ outsect=0x00000087
+ betaopts="wm"
+;
+predictor participant_type GDQS_category city ethnicity school_education
+ occupation marital_status dependent_children_HH living_situation
+ people_living_HH HH_type household_exp sex.x age.x weight height
+ bmi_class;
+factor 1 <- participant_type GDQS_category city ethnicity school_education
+   occupation marital_status dependent_children_HH living_situation
+   people_living_HH HH_type household_exp sex.x age.x weight height
+   bmi_class;
+attr participant_type nominal  ;
+attr GDQS_category nominal  ;
+attr city nominal  ;
+attr ethnicity nominal  ;
+attr school_education nominal  ;
+attr occupation nominal  ;
+attr marital_status nominal  ;
+attr dependent_children_HH nominal  ;
+attr living_situation nominal  ;
+attr people_living_HH nominal  ;
+attr HH_type nominal  ;
+attr household_exp nominal  ;
+attr sex.x nominal  ;
+attr age.x nominal  ;
+attr weight nominal  ;
+attr height nominal  ;
+attr bmi_class nominal  ;
+attr clu#1 ordinal  ;
+attr clu#2 ordinal  ;
+attr clu#3 ordinal  ;
+
+end;

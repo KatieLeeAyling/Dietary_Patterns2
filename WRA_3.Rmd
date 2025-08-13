@@ -1,0 +1,4516 @@
+---
+title: "Dietary_patterns"
+output: html_document
+date: "2024-04-26"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+git status
+
+git add .
+
+git commit -m "short, SPADE working on mac"
+
+git push origin main
+
+
+
+```{r library}
+library(openxlsx)
+library(rlang)
+library(nhanesA)
+library(tableone)
+library(compareGroups)
+library(plyr)
+library(dplyr)
+library(tidyverse)
+library(tidyquant)
+library(ggdensity)
+library(stringr)
+library(data.table)
+library(rbenchmark)
+library(plotrix) 
+library(haven)
+library(FactoMineR)
+#library(Factoshiny)
+library(devtools)
+library(plotly)
+library(ggplot2)
+library(factoextra)
+library(corrplot)
+library(tidyverse)
+library(Hmisc)
+library(corrgram)
+library(DT)
+library(ggpubr)
+library(psych)
+library(MASS)
+library(fitdistrplus)
+library("EnvStats")
+#library(mclust)
+library(tidyLPA)
+#library(poLCA)
+#cleaning
+#install.packages("janitor")
+library(janitor)
+library(readxl)  # For reading the Excel sheet
+library(SPADE.RIVM)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r setup files}
+search()
+
+#getwd()
+setwd("/Users/stevengillis/KatiePHD/Dietary_PatternsV2")
+
+1+1
+
+RC24_v3 <- openxlsx::read.xlsx("data/B1_dietaryintake_ID_day_20240627_rae20240723.xlsx", sheet = 1)
+RC24_v3_Food_v2 <- openxlsx::read.xlsx("data/A1_dietaryintake_ID_day_food_20240627_rae20240723_wFG.xlsx", sheet = 1)
+Dem_all <- openxlsx::read.xlsx("data/Dataset_anthroSES_M11_all.xlsx", sheet = 1)
+NS_WHO <- haven::read_sav("data/output_WHOanthro_v2.sav")
+
+
+#rename variables
+names(RC24_v3)
+names(RC24_v3) <- tolower(names(RC24_v3)) #all lower case
+
+#rename variables
+names(RC24_v3)
+names(RC24_v3) <- tolower(names(RC24_v3)) #all lower case
+
+#rename p_id (NECESSARY)
+names(RC24_v3)[1] <- "id"
+names(RC24_v3)[2] <- "date"
+names(RC24_v3)[3] <- "Number_foods"
+names(RC24_v3)[4] <- "Foodscore"
+names(RC24_v3)[5] <- "Kcal"
+names(RC24_v3)[6] <- "Protein"
+names(RC24_v3)[7] <- "Fat"
+names(RC24_v3)[8] <- "CHO" #AMDR only
+names(RC24_v3)[9] <- "Fibre" #unsure what recommendation to use 
+names(RC24_v3)[10] <- "Water"
+names(RC24_v3)[11] <- "Alcohol"
+names(RC24_v3)[12] <- "Calcium"
+names(RC24_v3)[13] <- "Iron"
+names(RC24_v3)[14] <- "Zinc"
+names(RC24_v3)[15] <- "Retinol"
+names(RC24_v3)[16] <- "B.carotene"
+names(RC24_v3)[17] <- "Thiamin"
+names(RC24_v3)[18] <- "Riboflavin"
+names(RC24_v3)[24] <- "Niacin"
+names(RC24_v3)[19] <- "VitB6"
+names(RC24_v3)[23] <- "Folate"
+names(RC24_v3)[20] <- "VitB12"
+names(RC24_v3)[22] <- "VitC"
+names(RC24_v3)[21] <- "VitD"
+names(RC24_v3)[25] <- "A.carotene"
+
+RC24_v3 <-  RC24_v3 %>%
+  mutate (RAE = (Retinol) + (B.carotene/12) + (A.carotene/24) )
+
+
+names(RC24_v3_Food_v2)[1] <- "id"
+names(RC24_v3_Food_v2)[4] <- "date"
+names(RC24_v3_Food_v2)[15] <- "Protein"
+names(RC24_v3_Food_v2)[16] <- "Fat"
+names(RC24_v3_Food_v2)[17] <- "CHO" #AMDR only
+names(RC24_v3_Food_v2)[18] <- "Fibre" #unsure what recommendation to use 
+names(RC24_v3_Food_v2)[19] <- "Water"
+names(RC24_v3_Food_v2)[20] <- "Alcohol"
+names(RC24_v3_Food_v2)[21] <- "Calcium"
+names(RC24_v3_Food_v2)[22] <- "Iron"
+names(RC24_v3_Food_v2)[23] <- "Zinc"
+names(RC24_v3_Food_v2)[24] <- "Retinol"
+names(RC24_v3_Food_v2)[25] <- "B.carotene"
+names(RC24_v3_Food_v2)[26] <- "Thiamin"
+names(RC24_v3_Food_v2)[27] <- "Riboflavin"
+names(RC24_v3_Food_v2)[33] <- "Niacin"
+names(RC24_v3_Food_v2)[28] <- "VitB6"
+names(RC24_v3_Food_v2)[32] <- "Folate"
+names(RC24_v3_Food_v2)[29] <- "VitB12"
+names(RC24_v3_Food_v2)[31] <- "VitC"
+names(RC24_v3_Food_v2)[30] <- "VitD"
+names(RC24_v3_Food_v2)[34] <- "A.carotene"
+names(RC24_v3_Food_v2)[35] <- "ignoreRAE"
+names(RC24_v3_Food_v2)[36] <- "RAEcalc"
+
+RC24_v3_Food_v2 <-  RC24_v3_Food_v2 %>%
+  mutate (RAE = (Retinol) + (B.carotene/12) + (A.carotene/24) )
+
+names(Dem_all)[1] <- "id"
+names(Dem_all)[2] <- "date"
+names(Dem_all)[3]<- "city"
+names(Dem_all)[4]<- "district"
+names(Dem_all)[5]<- "participant_type"
+names(Dem_all)[6]<- "mothers_age"
+names(Dem_all)[7]<- "ethnicity"
+names(Dem_all)[8]<- "other_ethnicity"
+names(Dem_all)[9]<- "school_education"
+names(Dem_all)[10]<- "other_school_education"
+names(Dem_all)[11] <- "occupation"
+names(Dem_all)[12]<- "other_occupation"
+names(Dem_all)[13] <- "marital_status"
+names(Dem_all)[14]<- "dependent_children_HH"
+names(Dem_all)[15] <- "living_situation"
+names(Dem_all)[16] <- "other_living_situation"
+names(Dem_all)[17] <- "people_living_HH"
+names(Dem_all)[18]<- "HH_type"
+names(Dem_all)[19]<- "other_HH_type"
+names(Dem_all)[20]<- "household_exp"
+names(Dem_all)[21]<- "sex"
+names(Dem_all)[22]<- "age"
+names(Dem_all)[23]<- "weight"
+names(Dem_all)[24]<- "height"
+names(Dem_all)[25]<- "muac"
+names(Dem_all)[26]<- "weight_fixed"
+names(Dem_all)[27]<- "height_fixed"
+names(Dem_all)[28]<- "bmi"
+
+
+
+Dem_all$city[Dem_all$city == "ABENGOUROU"] <- 1
+Dem_all$city[Dem_all$city== "ABIDJAN (YOPOUGON)"] <- 2
+Dem_all$city[Dem_all$city == "BOUAKE"] <- 3
+Dem_all$city[Dem_all$city == "DALOA"] <- 4
+
+Dem_all$school_education[Dem_all$school_education == "Autre (à préciser)"] <- 2
+Dem_all$school_education[Dem_all$school_education == "Non scolarisé"] <- 1
+Dem_all$school_education[Dem_all$school_education == "Primaire"] <- 2
+Dem_all$school_education[Dem_all$school_education == "Secondaire"] <- 3
+Dem_all$school_education[Dem_all$school_education == "Supérieur"] <- 4
+
+#Dem_all$school_education[Dem_all$school_education == "Autre (à préciser)"] <- 1
+#Dem_all$school_education[Dem_all$school_education == "Non scolarisé"] <- 2
+#Dem_all$school_education[Dem_all$school_education == "Primaire"] <- 3
+#Dem_all$school_education[Dem_all$school_education == "Secondaire"] <- 4
+#Dem_all$school_education[Dem_all$school_education == "Supérieur"] <- 5
+
+
+Dem_all$occupation[Dem_all$occupation == "Autre (à préciser)"] <- 2
+Dem_all$occupation[Dem_all$occupation == "Etudiant/élève"] <- 1
+Dem_all$occupation[Dem_all$occupation == "Ménagère"] <- 3
+Dem_all$occupation[Dem_all$occupation == "Salarié"] <- 3
+Dem_all$occupation[Dem_all$occupation == "Sans emploi"] <- 1    
+Dem_all$occupation[Dem_all$occupation == "Secteur informel"] <- 2
+
+#Dem_all$occupation[Dem_all$occupation == "Autre (à préciser)"] <- 1
+#Dem_all$occupation[Dem_all$occupation == "Etudiant/élève"] <- 2
+#Dem_all$occupation[Dem_all$occupation == "Ménagère"] <- 3
+#Dem_all$occupation[Dem_all$occupation == "Salarié"] <- 4
+#Dem_all$occupation[Dem_all$occupation == "Sans emploi"] <- 5     
+#Dem_all$occupation[Dem_all$occupation == "Secteur informel"] <- 6
+
+Dem_all$marital_status[Dem_all$marital_status == "Célibataire"] <- 1 #single
+Dem_all$marital_status[Dem_all$marital_status == "Concubinage"] <- 2 #partnership
+Dem_all$marital_status[Dem_all$marital_status == "Mariée"] <- 3 #married
+Dem_all$marital_status[Dem_all$marital_status == "Séparée / Divorcée"] <- 4 #seperated/divorced
+Dem_all$marital_status[Dem_all$marital_status == "Veuve"] <- 5 #widow
+
+Dem_all$living_situation[Dem_all$living_situation == "Appartement"] <- 2 #apartment
+Dem_all$living_situation[Dem_all$living_situation == "Autre (à préciser)"] <- 1 #other
+Dem_all$living_situation[Dem_all$living_situation == "Baraque"] <- 1 #shack
+Dem_all$living_situation[Dem_all$living_situation == "Cours commune"] <- 1 #common commune
+Dem_all$living_situation[Dem_all$living_situation == "Villa"] <- 3 #villa
+
+
+#Dem_all$living_situation[Dem_all$living_situation == "Appartement"] <- 1 #apartment
+#Dem_all$living_situation[Dem_all$living_situation == "Autre (à préciser)"] <- 2 #other
+#Dem_all$living_situation[Dem_all$living_situation == "Baraque"] <- 3 #shack
+#Dem_all$living_situation[Dem_all$living_situation == "Cours commune"] <- 4 #common commune
+#Dem_all$living_situation[Dem_all$living_situation == "Villa"] <- 5 #villa
+
+Dem_all$HH_type[Dem_all$HH_type == "Autre (à préciser)"] <- 1 #other
+Dem_all$HH_type[Dem_all$HH_type == "Monogame"] <- 2 #monogomy
+Dem_all$HH_type[Dem_all$HH_type == "Polygame"] <- 3 #polygamy
+
+Dem_all$household_exp[Dem_all$household_exp == "Moins de 1000 Fr"] <- 1   
+Dem_all$household_exp[Dem_all$household_exp == "Entre 1000 Fr inclus & 2000 Fr"] <- 1
+Dem_all$household_exp[Dem_all$household_exp == "Entre 2000 Fr  inclus & 3000 Fr"] <- 2
+Dem_all$household_exp[Dem_all$household_exp == "Entre 3000 Fr  inclus & 4000 Fr"] <- 2
+Dem_all$household_exp[Dem_all$household_exp == "Entre 4000 Fr inclus & 5000 Fr"] <- 3
+Dem_all$household_exp[Dem_all$household_exp == "Plus de 5000 Fr"] <- 3   
+
+
+#Dem_all$household_exp[Dem_all$household_exp == "Moins de 1000 Fr"] <- 1   
+#Dem_all$household_exp[Dem_all$household_exp == "Entre 1000 Fr inclus & 2000 Fr"] <- 2
+#Dem_all$household_exp[Dem_all$household_exp == "Entre 2000 Fr  inclus & 3000 Fr"] <- 3
+#Dem_all$household_exp[Dem_all$household_exp == "Entre 3000 Fr  inclus & 4000 Fr"] <- 4
+#Dem_all$household_exp[Dem_all$household_exp == "Entre 4000 Fr inclus & 5000 Fr"] <- 5
+#Dem_all$household_exp[Dem_all$household_exp == "Plus de 5000 Fr"] <- 6 
+
+
+Dem_all$ethnicity[Dem_all$ethnicity == "Akan"] <- 1   
+Dem_all$ethnicity[Dem_all$ethnicity == "Autres(à préciser)"] <- 2
+Dem_all$ethnicity[Dem_all$ethnicity == "Gour"] <- 3
+Dem_all$ethnicity[Dem_all$ethnicity == "Krou"] <- 4
+Dem_all$ethnicity[Dem_all$ethnicity == "Mande du nord"] <- 5
+Dem_all$ethnicity[Dem_all$ethnicity == "Mande du sud"] <- 6 
+Dem_all$ethnicity[Dem_all$ethnicity == "Non ivoirien"] <- 7 
+
+#RC24_v3_Food$Mealday[RC24_v3_Food$Mealday == "44197"] <- 1   
+#RC24_v3_Food$Mealday[RC24_v3_Food$Mealday == "44229"] <- 2  
+
+#RC24_v3_Food$Mealtime[RC24_v3_Food$Mealtime == "Breakfast"] <- 1 
+#RC24_v3_Food$Mealtime[RC24_v3_Food$Mealtime == "Mid_morning_snack"] <- 2 
+#RC24_v3_Food$Mealtime[RC24_v3_Food$Mealtime == "Lunch"] <- 3 
+#RC24_v3_Food$Mealtime[RC24_v3_Food$Mealtime == "Afternoon_snack"] <- 4 
+#RC24_v3_Food$Mealtime[RC24_v3_Food$Mealtime == "Dinner/supper"] <- 5 
+
+
+Dem_all$dependent_children_HH <- as.numeric(as.character(Dem_all$dependent_children_HH))
+is.numeric(Dem_all$dependent_children_HH)
+class(Dem_all$dependent_children_HH)
+
+
+Dem_all$sex[Dem_all$sex == "Féminin"] <-2
+Dem_all$sex[Dem_all$sex == "Masculin"] <-1
+
+
+
+#id a and i both have an 11
+
+# Update 'id' column from "i_011" to "i_111" in each dataset
+RC24_v3$id[RC24_v3$id == "i_011"] <- "a_011"
+Dem_all$id[Dem_all$id == "i_011"] <- "a_011"
+NS_WHO$id[NS_WHO$id == "i_011"] <- "a_011"
+RC24_v3_Food_v2$id[RC24_v3_Food_v2$id == "i_011"] <- "a_011"
+
+RC24_v3$id <- as.character(RC24_v3$id)
+Dem_all$id <- as.character(Dem_all$id)
+NS_WHO$id <- as.character(NS_WHO$id)
+RC24_v3_Food_v2$id <- as.character(RC24_v3_Food_v2$id)
+
+```
+
+
+```{r #outliers removed, echo=FALSE}
+
+##remove outliers
+
+# List of IDs to remove SAC
+
+#dem
+
+ids_to_remove <- c("i_009", "i_042", "i_267", "i_268", "i_619", "i_746", "i_755", "i_868", "a_239", "a_301", "a_323", "a_337", "a_347", "a_383", "a_386")
+#681 if from day 2: don't need to remove 
+
+# Remove rows with the specified IDs
+#a_481 added as age is 52 years
+Dem_all <- subset(Dem_all, !id %in% ids_to_remove)
+
+
+#RC24_v3
+
+# Ensure the date column in RC24_v3 is a character string
+RC24_v3$date <- as.character(RC24_v3$date)
+
+# Define the IDs and dates to remove (dates as character strings)
+keys_to_remove <- data.frame(
+  id = c("i_009", "i_042", "i_267", "i_268", "i_619", "i_681", "i_746", "i_755", "i_868", "a_239", "a_301", "a_323", "a_337", "a_347", "a_383", "a_386"),
+  date = c("44197", "44197", "44197", "44197", "44197", "44229", "44197", "44197", "44197", "44197", "44197", "44197", "44197", "44197", "44197", "44197"),
+  stringsAsFactors = FALSE
+)
+
+# Print the data types of id and date columns to verify
+str(RC24_v3)
+str(keys_to_remove)
+
+# Create a combined key in the original dataframe
+RC24_v3$key <- paste(RC24_v3$id, RC24_v3$date, sep = "_")
+
+# Create a combined key in the keys_to_remove dataframe
+keys_to_remove$key <- paste(keys_to_remove$id, keys_to_remove$date, sep = "_")
+
+# Print a few keys to verify correctness
+head(RC24_v3$key)
+head(keys_to_remove$key)
+
+# Remove rows with the specified keys
+RC24_v3 <- subset(RC24_v3, !key %in% keys_to_remove$key)
+
+# Drop the temporary key column
+RC24_v3$key <- NULL
+
+# Print the updated dataframe to verify the rows have been removed
+print(head(RC24_v3))
+
+#RC24_v3_Food_v2
+
+
+# Ensure the date column in RC24_v3_Food_v2 is a character string
+RC24_v3_Food_v2$date <- as.character(RC24_v3_Food_v2$date)
+
+# Define the IDs and dates to remove (dates as character strings)
+keys_to_remove <- data.frame(
+  id = c("i_009", "i_042", "i_267", "i_268", "i_619", "i_681", "i_746", "i_755", "i_868", "a_239", "a_301", "a_323", "a_337", "a_347", "a_383", "a_386"),
+  date = c("44197", "44197", "44197", "44197", "44197", "44229", "44197", "44197", "44197", "44197", "44197", "44197", "44197", "44197", "44197", "44197"),
+  stringsAsFactors = FALSE
+)
+
+# Print the data types of id and date columns to verify
+str(RC24_v3_Food_v2)
+str(keys_to_remove)
+
+# Create a combined key in the original dataframe
+RC24_v3_Food_v2$key <- paste(RC24_v3_Food_v2$id, RC24_v3_Food_v2$date, sep = "_")
+
+# Create a combined key in the keys_to_remove dataframe
+keys_to_remove$key <- paste(keys_to_remove$id, keys_to_remove$date, sep = "_")
+
+# Print a few keys to verify correctness
+head(RC24_v3_Food_v2$key)
+head(keys_to_remove$key)
+
+# Remove rows with the specified keys
+RC24_v3_Food_v2 <- subset(RC24_v3_Food_v2, !key %in% keys_to_remove$key)
+
+# Drop the temporary key column
+RC24_v3_Food_v2$key <- NULL
+
+# Print the updated dataframe to verify the rows have been removed
+print(head(RC24_v3_Food_v2))
+
+
+```
+
+```{r #GDQS steps, echo=FALSE}
+
+#step 1: day 1 and food items per day per ID
+
+#check: day 1 24HR only?
+
+# Sum columns for each unique combination of id and foodname
+RC24_v3_Food_v2 <- RC24_v3_Food_v2 %>%
+  mutate(recall.number = 1) %>%  # Step 1: Replace recall.number with 1
+  group_by(id, Foodname) %>%     # Step 2: Group by both id and foodname
+  summarise(
+    amount = sum(Amount, na.rm = TRUE),  # Sum the 'amount' column
+    across(12:34, sum, na.rm = TRUE),    # Sum columns 14 to 36
+    across(!c(amount, 12:34), ~ first(.), .names = "{.col}") # Retain all other columns by taking the first non-NA value
+  ) %>%
+  ungroup()
+
+
+# Count the number of unique foodname entries
+num_unique_foodnames <- RC24_v3_Food_v2 %>%
+  summarise(unique_foodnames = n_distinct(Foodname)) %>%
+  pull(unique_foodnames)
+
+num_unique_foodnames
+
+
+# Convert all entries in the foodname column to lowercase
+RC24_v3_Food_v2 <- RC24_v3_Food_v2 %>%
+  mutate(Foodname = tolower(Foodname))
+
+# List all unique foodname entries
+unique_foodnames <- RC24_v3_Food_v2 %>%
+  distinct(Foodname) %>%
+  pull(Foodname)
+
+# Display the list of unique food names
+unique_foodnames
+
+# Create a data frame from the list
+unique_foodnames_df <- data.frame(foodname = unique_foodnames)
+
+# Write the data frame to an Excel file
+write.xlsx(unique_foodnames_df, "unique_foodnames_output.xlsx", rowNames = FALSE)
+
+
+# Change specific food names in the Foodname column
+RC24_v3_Food_v2 <- RC24_v3_Food_v2 %>%
+  mutate(Foodname = case_when(
+    Foodname == "djoumgblã© sauce" ~ "djoumgblé sauce",
+    Foodname == "dockloun ã  base de maãs ou riz" ~ "Dockloun made from corn or rice",
+    Foodname == "yelow cake/ivorian donut round"  ~ "yellow cake/ivorian donut round",
+    Foodname == "small fried donut  (puff puff)"  ~ "small fried donut (puff puff)",
+    Foodname == "small fried donut"  ~ "small fried donut (puff puff)",
+    Foodname == "jollof rice + veg+ fish"  ~ "jollof rice + veg + fish",
+    Foodname == "seed+ djoungble+ kope"  ~ "seed + djoungblé + kope",
+    Foodname == "coun0y pate"  ~ "caunou pate",
+    Foodname == "foufou yam  (boiling starchy vegetable and then pouding into dough)" ~ "foufou yam (boiling starchy vegetable and then pouding into dough)",
+    Foodname == "seed + kopãª sauce" ~ "seed + kopê sauce",
+    Foodname == "red cake/ african donut"  ~ "red cake/african donut",
+    Foodname == "organge juice"  ~ "orange juice",
+    Foodname == "pinapple"  ~ "pineapple",
+    Foodname == "crossaint" ~ "croissant", 
+    Foodname == "indus0ial yogurt" ~ "industrial yogurt",
+    Foodname == "bread (coun0yside)" ~ "bread (countryside)",
+    Foodname == "kplã© sauce"  ~ "kple sauce",
+    Foodname == "kplÃ© sauce" ~ "kple sauce",
+    Foodname == "kã´pã¨ sauce" ~ "ka pa sauce",
+    Foodname == "spagetti" ~ "spaghetti",
+    Foodname == "bread stick?" ~ "bread stick",
+    Foodname == "foufou banana (boiling starchy vegetable and then pouding into dough)" ~ "foufou banana",
+    Foodname == "foufou yam (boiling starchy vegetable and then pouding into dough)" ~ "foufou yam",
+    Foodname == "foutou banana (boiling starchy vegetable and then pouding into dough)" ~ "foutou banana",
+    Foodname == "foutou taro (boiling starchy vegetable and then pouding into dough)" ~ "foutou taro",
+    # Add more replacements as needed
+    TRUE ~ Foodname  # Keep the original names if no match is found
+  ))
+
+# Step 1: Keep your original mixed dish names
+mixed_dishes <- c(
+  "amaranth leaves sauce", "baouin (cassava leaves)", "bilãª sauce", 
+  "cassava leaves sauce", "kloala sauce", "moringa leaves sauce", 
+  "namoukou sauce", "okra leaf sauce", "potato leaves", "spinach sauce", 
+  "aubergine sauce", "biokosseu sauce", "claire sauce", "gouagouassou sauce", 
+  "ka pa sauce", "kloala sauce", "n'0oh sauce", "okra sauce", "sauce kaklou", 
+  "sauce si0ou", "sran sauce", "dah sauce", "sauce tchonron", 
+  "peanut + fouegna sauce", "peanut sauce", "pistachio sauce", 
+  "djoumgblé sauce", "peanut sauce + dah leaves", "peanut sauce + spinach leaves", 
+  "kple sauce", "seed", "seed + dah leaves sauce", "seed + eggplant sauce", 
+  "seed + ex0a wheat sauce", "seed + fresh okra sauce", "seed + kopê sauce", 
+  "seed + wheatgrass + fresh okra sauce", "seed + djoungblé + kope", 
+  "jollof rice + veg + fish", "rice + veg + fish", "potato stew", 
+  "taro stew", "flavoured milk", "mint milk", "cocoa drink with milk", 
+  "coffee with milk", "tea with milk"
+)
+
+mixed_dishes_count <- RC24_v3_Food_v2 %>%
+  filter(Foodname %in% mixed_dishes) %>%
+  group_by(id) %>%
+  summarise(mixed_dishes_consumed = n(), .groups = 'drop')
+
+setwd("/Users/stevengillis/KatiePHD/Dietary_PatternsV2")
+# Step 2: Load recipe sheet
+recipes <- readxl::read_excel(
+  "data/Recipes_Ing_quantities.xlsx",
+  sheet = "RecipeINGquant"
+)
+
+library(dplyr)
+library(stringr)
+
+# Step 1: Clean the recipe file
+recipes_clean <- recipes %>%
+  mutate(
+    `Mixed dish` = str_remove_all(`Mixed dish`, '^"|"$'),  # remove surrounding quotes
+    `Mixed dish` = trimws(`Mixed dish`)
+  )
+
+# Step 2: Clean main dataset food names
+RC24_v3_Food_v2 <- RC24_v3_Food_v2 %>%
+  mutate(Foodname = trimws(Foodname))
+
+# Step 3: Identify and filter mixed dishes
+mixed_dish_rows <- RC24_v3_Food_v2 %>%
+  filter(Foodname %in% recipes_clean$`Mixed dish`)
+
+# Step 4: Keep non-mixed dishes for later merge
+non_mixed_rows <- RC24_v3_Food_v2 %>%
+  filter(!Foodname %in% recipes_clean$`Mixed dish`)
+
+# Step 5: Expand mixed dishes into ingredient rows
+expanded_data <- mixed_dish_rows %>%
+  left_join(recipes_clean, by = c("Foodname" = "Mixed dish")) %>%
+  mutate(
+    Foodname = tolower(Ingredient),
+    amount = amount * (`% quantity` / 100)
+  ) %>%
+  dplyr::select(id, Foodname, amount)  # Add back other columns if needed (Mealtime, etc.)
+
+# Step 6: Combine with the non-mixed dishes
+final_dataset <- bind_rows(non_mixed_rows %>% dplyr::select(id, Foodname, amount), expanded_data)
+
+# Optional: Clean Foodname again
+final_dataset <- final_dataset %>%
+  mutate(Foodname = trimws(Foodname))
+
+
+# Step 6: Clean up
+RC24_v3_Food_v2 <- final_dataset
+
+#delete mixed dish and keep ingredient
+
+# Convert the Foodname column to lowercase
+final_dataset <- final_dataset %>%
+  mutate(Foodname = tolower(Foodname))
+
+##error: this step doesn't work so mixed dishes are showing up twice as mixed dish and ingredients ??
+
+# List of mixed dishes to be deleted
+mixed_dishes <- c("amaranth leaves sauce", "baouin (cassava leaves)", "bilãª sauce", 
+                  "cassava leaves sauce", "kloala sauce", "moringa leaves sauce", 
+                  "namoukou sauce", "okra leaf sauce", "potato leaves", "spinach sauce", 
+                  "aubergine sauce", "biokosseu sauce", "claire sauce", "gouagouassou sauce", 
+                  "ka pa sauce", "kloala sauce", "n'0oh sauce", "okra sauce", "sauce kaklou", 
+                  "sauce si0ou", "sran sauce", "dah sauce", "sauce tchonron", 
+                  "peanut + fouegna sauce", "peanut sauce", "pistachio sauce", 
+                  "djoumgblé sauce", "peanut sauce + dah leaves", "peanut sauce + spinach leaves", 
+                  "kple sauce", "seed", "seed + dah leaves sauce", "seed + eggplant sauce", 
+                  "seed + ex0a wheat sauce", "seed + fresh okra sauce", "seed + kopê sauce", 
+                  "seed + wheatgrass + fresh okra sauce", "seed + djoungblé + kope", 
+                  "jollof rice + veg + fish", "rice + veg + fish", "potato stew", "taro stew",
+                  "flavoured milk", "mint milk", "cocoa drink with milk", "coffee with milk",  "tea with milk")
+print(mixed_dishes)
+
+names(final_dataset)
+
+# Remove rows corresponding to the mixed dishes
+final_dataset_cleaned <- final_dataset %>%
+  filter(!Foodname %in% mixed_dishes)
+
+final_dataset_cleaned <- final_dataset_cleaned %>%
+  dplyr::select(-any_of(c(
+    "notes", "Original_Foodgroup", "MDD-W", "DDQ", "New_own", "Foodgroup", 
+    "Amount", "Time", "Name", "Alcohol", "ignoreRAE", "Water", "RAE"
+  )))
+
+##final dataset where recipes are ingredients
+
+RC24_v3_Food_v2 <- final_dataset_cleaned
+#update the mixed dishes names below. 
+
+
+# View the updated dataset
+print(RC24_v3_Food_v2)
+
+#"ka pa sauce" ??
+#dockloun ã  base de maãs ou riz ??
+#manually in excel 
+#______________________________________________________________________________
+#step 2: assign each single food/ingredient into correct GDQS food group
+#______________________________________________________________________________
+
+RC24_v3_Food_v2 <- RC24_v3_Food_v2 %>%
+  mutate(GDQS = case_when(
+    # Food group 1: Citrus fruits ##DQQ9
+    Foodname %in% c("orange", "grapefruit") ~ 1,
+    #Whole fruits with the genus citrus 
+    
+    # Food group 2: Deep orange fruits ##DQQ8
+    Foodname %in% c("papaya", "melon", "small mango", "mango kent (grafted)") ~ 2,
+    #checked in WAFCT 2019: whole fruits (not including juice or speads) containing >= 120 retinol equivalents per 100g.
+    #melon == cantaloup
+    
+     # Food group 3: Other fruits ##DQQ10
+    Foodname %in% c("apple", "cinnamon apples", "pineapple", "soursop", "watermelon", "banana") ~ 3,
+    #whole fruits not belonging in the other fruit categories (not incl coconut)
+    
+        # Food group 4: Dark green leafy vegetables ##DQQ6
+    Foodname %in% c("amaranth leaves sauce", "baouin (cassava leaves)", "bilãª sauce", "cassava leaves sauce", "kloala sauce", "moringa leaves sauce", "namoukou sauce", "okra leaf sauce","potato leaves", "spinach sauce", "baobab leaves", "cassava leaves", "green leaves", "leaves", "spinach", "spinach leaves" ) ~ 4,
+
+    # Food group 5: Cruciferous vegetables #Brassicaceae ##DQQ7
+    Foodname %in% c("cabbage", "turnip", "kale", "broccoli", "cauliflower", "brussel sprouts", "radish") ~ 5,
+    
+    # Food group 6: Deep orange vegetables ##DQQ5 ##MDD-W def
+    Foodname %in% c("pumpkin",  "carrot", "squash") ~ 6,
+    #checked: "squash" = pumplin squash as per WAFCT
+    
+    # Food group 7: Other vegetables ##DQQ7
+    Foodname %in% c("aubergine sauce", "biokosseu sauce", "black cat", "claire sauce", "cucumber", "gouagouassou sauce", "ka pa sauce", "ka pa sauce", "kloala sauce","n'0oh sauce", "okra sauce", "onion", "salad", "salad composed of small pieces of fruit and vegetable", "sauce kaklou" , "sauce si0ou", "sran sauce", "tomato", "tomato sauce", "vegetables", "eggplant", "mushroom", "veg", "avocado") ~ 7,
+    #avocado moved here from fruits DQQ stays 
+    
+    # Food group 8: Legumes #DQQ4
+    Foodname %in% c("bean", "dah sauce", "green beans/ haricot mungo/ mung bean", "small peas", "sauce tchonron", "Cowpea", "african locust bean" ) ~ 8,
+#"sauce tchonron" is ground nuts and cow peas?
+#"african locust bean" is this used as a condiment? if so delete
+#haricot mungo/ mung bean" == legume 
+    
+    # Food group 9: Deep orange tubers ##DQQ5
+    Foodname %in% c( "sweet potato") ~ 9,
+    
+    # Food group 10: Nuts and seeds #DQQ21
+    Foodname %in% c("boiled peanuts in shell", "peanut + fouegna sauce", "peanut sauce", "pistachio sauce", "raw peanuts (dry grains)", "roasted peanuts (grains)", "djoumgblé sauce", "peanut sauce + dah leaves", "peanut sauce + spinach leaves", "kple sauce", "nut", "nut paste") ~ 10,
+    
+#sauce amounts need to be 1/4 due to liquid content 
+
+    # Food group 11: Whole grains ##DQQ2
+    Foodname %in% c("pop corn") ~ 11,
+    #"millet porridge" added in FG20 unsure amount of sugar added (?)
+    
+    # Food group 12: Liquid oils
+    Foodname %in% c("red oil", "vegetable oil",  "seed", "seed + dah leaves sauce", "seed + eggplant sauce", "seed + ex0a wheat sauce", "seed + fresh okra sauce", "seed + kopê sauce", "seed + wheatgrass + fresh okra sauce", "seed + djoungblé + kope", "oil palm", "palm oil") ~ 12,
+    
+#sauce amounts need to be 1/4 due to liquid content 
+    
+    # Food group 13: Fish and shellfish ##DQQ20
+    Foodname %in% c("crab", "fish other", "fish tuna", "magne fish", "fish") ~ 13,
+    
+    # Food group 14: Poultry and game meat ##DQQ19
+    Foodname %in% c("chicken", "guinea fowl", "bush meat", "snail") ~ 14,
+    
+    # Food group 15: Low-fat dairy #DQQ14,15,25
+    # none (?)
+    
+    # Food group 16: Eggs #DQQ13
+    Foodname %in% c("boiled egg", "omlette") ~ 16,
+    
+    # Food group 17: High-fat dairy #DQQ14,15,25,26
+    Foodname %in% c( "cheese", "curdled milk", "degue", "grotto yogurt", "industrial yogurt", "liquid milk (box)", "liquid milk (plastic bottle)", "powdered milk (box)", "powdered milk (sachet)", "star cream") ~ 17,
+    #"butter / margarine cut", ice-cream or whipped cream not included
+    #star cream is a type of cheese
+    ##"flavoured milk", "mint milk", "cocoa drink with milk", "coffee with milk",  "tea with milk" double allocated here with sweets and ice cream. see recipes
+
+    # Food group 18: Red meat #DQQ17,18
+    Foodname %in% c("beef", "burnt beef skin",  "kidney", "liver", "marinated grilled lamb sweet food", "mutton", "pork leg", "pork meat", "marinated grilled lamb s0eet food", "hamburger", "meatball") ~ 18,
+    
+    # Food group 19: Processed meat
+Foodname %in% c( "sausage") ~ 19,    
+
+#According to GQDS this is the definition: Processing is defined as per International Agency for Research on Cancer: “salting, curing, fermentation, smoking or other processes to enhance flavour or improve preservation.” Information about processing was not collected at data collection. 
+
+     # Food group 20: Refined grains and baked goods #DQQ1, 11
+    Foodname %in% c( "bread (countryside)", "bread baguette", "bread stick",  "corn flakes", "corn porridge", "croissant", "dockloun à base de maïs ou riz", "fatty rice", "jollof rice + veg + fish", "kabato", "milk bread",  "spicy millet drink", "millet porridge", "pain au soja", "rice + veg + fish", "pastel/cake/donut with fish, eggs etc.", "rice porridge", "rice steamed dumpling (corn/rice flour + sugar + baking powder + yeast)",  "spaghetti",   "vermicelli",  "white rice", "corn starch dumpling", "large grain croquettes", "medium grain croquettes", "small grain croquettes", "Dockloun made from corn or rice", "dockloun ã  base de maãs ou riz", "caunou pate", "spaghetti", "kabato", "rice", "white rice", "fried rice",  "small pancakes","millet pancake",  "small fried donut (puff puff)" ) ~ 20,
+#"bread stick?"
+#check: "rice porridge": depends how it is prepared could be sweetened food (Food Group 21)
+#pancake, donuts = <15% added sugar seen by recipe: in GDQS double counted in 20 and 21 
+# cakes and sweet breads >15g not included in refined grains in sweets
+    
+    # Food group 21: Sweets and ice cream ##DQQ 11 and 12
+    Foodname %in% c("baked cake", "white cakes", "petit pain sucre", "red cake/african donut", "sweet bread", "yellow cake/ivorian donut (elongated)", "yellow cake/ivorian donut round", "yellow cake/ivorian donut round", "baobab bar", "biscuit with choc filling", "biscuits biskrem", "biscuits choc filling", "biscuits finger", "biscuits fun-o: choc filled biscuit", "biscuits lausanne: filled wafer biscuit", "biscuits marie: plain biscuit", "biscuits milk malt", "biscuits obama: shortbread", "biscuits small butter", "biscuits tasteit: filled vanilla biscuit", "butter cookie", "candy", "caramel", "chewing-gum", "chocolate", "chocolate bar", "chocolate wafer", "filled chocolate biscuit", "filled wafer biscuit", "french butter cookie", "honey", "ice cream", "nutella/chocomax", "planet", "spread (chocomax)", "sugar (powder)", "sugar (tiles)", "toffee", "sweetened condensed milk") ~ 21,
+    
+#moved "small pancakes","millet pancake", "pastel/cake/donut with fish, eggs etc.", "small fried donut (puff puff)", to refined grains and baked goods
+#"sweetened condensed milk" moved here from dairy
+#"flavoured milk", "mint milk", "cocoa drink with milk", "coffee with milk",  "tea with milk" double allocated here after dairy. see recipes
+
+    # Food group 22: sugar-sweetened beverages ##DQQ28
+    Foodname %in% c("coca-cola", "cocktail", "fanta", "sprite", "syrup", "youki") ~ 22,
+    #"youki" added
+
+    # Food group 23: Juice ##DQQ27
+    Foodname %in% c("baobab juice", "bissap juice", "ginger juice", "juice", "juice pouch", "lemon juice", "orange juice", "passion juice", "pineapple juice", "spicy millet drink", "tampico", "tomi juice") ~ 23,
+    
+    # Food group 24: White roots and tubers ##DQQ3
+    Foodname %in% c("attieke: cassava couscous", "banana boiled", "banana braised", "boiled potato", "ckloun/ lockloun de banane", "couscous", "dried cassava flour", "foufou banana", "foufou yam", "foutou banana", "foutou taro", "gari", "placali", "potato stew", "taro stew", "top gari",  "yam", "yam boiled", "yam braised", "yam fried", "yam stew", "alloco", "fried potato", "potato fries", "ripe banana chips", "unripe banana chips", "potato", "taro", "potato crisps" ) ~ 24,
+    
+    
+    # Food group 25: Purchased deep fried foods ##DQQ
+    #not captured what was eaten/purchased out of home
+  Foodname %in% c("potato crisps" ) ~ 25,
+
+#DQQ24
+#"fried"" + prepared in home: > go into the food group + liquid oil (double-classified)
+#"alloco", "corn starch dumpling", "fried potato", "yam fried", "potato fries"
+#"hamburger", "large grain croquettes", "medium grain croquettes", "small grain croquettes", "pastel/cake/donut with fish, eggs etc.", "small fried donut", "small fried donut (puff puff)", "unripe banana chips", "ripe banana chips",   
+
+#how to count the liquid oil?
+#check that IDs that contained "fried" food are classifid as Food group 12: Liquid oils #classify mixed dishes (?)
+
+    # Default to NA if no match found
+    TRUE ~ NA_real_
+  ))
+
+##check NA
+
+# Identify unique foodnames with NA in the GDQS column
+foodnames_with_na <- RC24_v3_Food_v2 %>%
+  filter(is.na(GDQS)) %>%
+  dplyr::select(Foodname) %>%
+  distinct()  # Remove duplicates
+
+# Display the result
+print(foodnames_with_na)
+
+#GDQS calculation begins 
+#______________________________________________________________________________
+#step 3. Sum the quantity of consumption (in grams) of all foods/ingredients reported as consumed for each GDQS food group per ID
+#______________________________________________________________________________
+# Summing 'amount' for each GDQS food group for each ID
+RC24_v3_Food_v2_summary <- RC24_v3_Food_v2 %>%
+  group_by(id, GDQS) %>%                         # Group by ID and GDQS
+  summarise(amount_sum = sum(amount, na.rm = TRUE), .groups = 'drop') %>%  # Sum 'amount' for each GDQS
+  complete(id, GDQS = 1:25, fill = list(amount_sum = 0))  # Ensure all GDQS (1-25) are present for each ID, filling with 0 if missing
+
+# Display the result
+print(RC24_v3_Food_v2_summary)
+
+#why are there NAs for GDQS (?)
+
+# Find IDs where GDQS is NA
+ids_with_na_gdqs <- RC24_v3_Food_v2_summary %>%
+  filter(is.na(GDQS)) %>%
+  dplyr::select(id)
+
+# Display the IDs
+print(ids_with_na_gdqs)
+
+# Count the occurrences of each GDQS value (1-25) and the number of NAs
+gdqs_counts <- RC24_v3_Food_v2_summary %>%
+  group_by(GDQS) %>%
+  summarise(count = n()) %>%
+  mutate(GDQS = ifelse(is.na(GDQS), "NA", as.character(GDQS)))  # Replace NA with "NA" for labeling
+
+# Display the counts
+print(gdqs_counts)
+ 
+#where is this NA coming from??
+
+#each ID there is a NA?
+
+# Count the occurrences of each GDQS value (1-25)
+gdqs_counts <- RC24_v3_Food_v2_summary %>%
+  filter(GDQS %in% 1:25) %>%  # Ensure only values 1-25 are considered
+  group_by(GDQS) %>%
+  summarise(count = n())
+
+# Display the counts
+print(gdqs_counts)
+
+#_______________________________________________________________________________
+#step 4. Assign each respondent to a quantity of consumption catgeory per GDQS food group
+#_______________________________________________________________________________
+
+# Correct thresholds for consistency
+thresholds <- list(
+  "1" = c(24, 69, Inf),  # Citrus fruits
+  "2" = c(25, 123, Inf), # Deep orange fruits
+  "3" = c(27, 107, Inf), # Other fruits
+  "4" = c(13, 37, Inf),  # Dark green leafy vegetables
+  "5" = c(13, 36, Inf),  # Cruciferous vegetables
+  "6" = c(9, 45, Inf),   # Deep orange vegetables
+  "7" = c(23, 114, Inf), # Other vegetables
+  "8" = c(9, 42, Inf),   # Legumes
+  "9" = c(12, 63, Inf),  # Deep orange tubers
+  "10" = c(7, 13, Inf),  # Nuts and seeds
+  "11" = c(8, 13, Inf),  # Whole grains (Added Inf for third threshold)
+  "12" = c(2, 7.5, Inf), # Liquid oils
+  "13" = c(14, 71, Inf), # Fish and shellfish
+  "14" = c(16, 44, Inf), # Poultry and game meat
+  "15" = c(33, 132, Inf),  # Low-fat dairy
+  "16" = c(3, 32, Inf),   # Eggs
+  "17" = c(35, 142, Inf),# High-fat dairy (Adjusted thresholds to 3)
+  "18" = c(9, 46, Inf),  # Red meat
+  "19" = c(9, 30, Inf), # Processed meat
+  "20" = c(7, 33, Inf),  # Refined grains and baked goods
+  "21" = c(13, 37, Inf), # Sweets and ice cream
+  "22" = c(57, 180, Inf),# Sugar-sweetened beverages
+  "23" = c(36, 144, Inf),# Juice
+  "24" = c(27, 107, Inf),# White roots and tubers
+  "25" = c(9, 45, Inf)   # Purchased deep-fried foods
+)
+
+# Define the points for each GDQS food group based on the category
+points_table <- list(
+  "1" = c(0, 1, 2),  # Citrus fruits
+  "2" = c(0, 1, 2),  # Deep orange fruits
+  "3" = c(0, 1, 2),  # Other fruits
+  "4" = c(0, 2, 4),  # Dark green leafy vegetables
+  "5" = c(0, 0.25, 0.5),  # Cruciferous vegetables
+  "6" = c(0, 0.25, 0.5),  # Deep orange vegetables
+  "7" = c(0, 0.25, 0.5),  # Other vegetables
+  "8" = c(0, 2, 4),   # Legumes
+  "9" = c(0, 0.25, 0.5),  # Deep orange tubers
+  "10" = c(0, 2, 4),  # Nuts and seeds
+  "11" = c(0, 1, 2),  # Whole grains
+  "12" = c(0, 1, 2),  # Liquid oils
+  "13" = c(0, 1, 2),  # Fish and shellfish
+  "14" = c(0, 1, 2),  # Poultry and game meat
+  "15" = c(0, 1, 2),  # Low-fat dairy
+  "16" = c(0, 1, 2),  # Eggs
+  "17" = c(0, 1, 2, 0),  # High-fat dairy
+  "18" = c(0, 1, 0),  # Red meat
+  "19" = c(2, 1, 0),  # Processed meat
+  "20" = c(2, 1, 0),  # Refined grains and baked goods
+  "21" = c(2, 1, 0),  # Sweets and ice cream
+  "22" = c(2, 1, 0),  # Sugar-sweetened beverages
+  "23" = c(2, 1, 0),  # Juice
+  "24" = c(2, 1, 0),  # White roots and tubers
+  "25" = c(2, 1, 0)   # Purchased deep-fried foods
+)
+
+
+
+# Remove rows with NA in the GDQS column
+RC24_v3_Food_v2_summary_clean <- RC24_v3_Food_v2_summary %>%
+  filter(!is.na(GDQS))
+
+# Apply thresholds and points to each ID and food group
+RC24_v3_Food_v2_summary_test_perFG <- RC24_v3_Food_v2_summary_clean %>%
+  group_by(id, GDQS) %>%
+  mutate(
+    COC = case_when(
+      GDQS %in% names(thresholds) & amount_sum < thresholds[[as.character(GDQS)]][1] ~ "Low",
+      GDQS %in% names(thresholds) & amount_sum >= thresholds[[as.character(GDQS)]][1] & amount_sum <= thresholds[[as.character(GDQS)]][2] ~ "Middle",
+      GDQS %in% names(thresholds) & amount_sum > thresholds[[as.character(GDQS)]][2] ~ "High",
+      TRUE ~ NA_character_  # Catch-all to handle unexpected cases
+    ),
+    Points = case_when(
+      GDQS %in% names(points_table) & COC == "Low" ~ points_table[[as.character(GDQS)]][1],
+      GDQS %in% names(points_table) & COC == "Middle" ~ points_table[[as.character(GDQS)]][2],
+      GDQS %in% names(points_table) & COC == "High" & length(points_table[[as.character(GDQS)]]) >= 3 ~ points_table[[as.character(GDQS)]][3],
+      TRUE ~ 0  # Default in case of unexpected values
+    )
+  )
+
+# View the resulting dataset
+print(RC24_v3_Food_v2_summary_test_perFG)
+
+
+##fried_foods_at_home correction for liquid oils
+##check this approach 
+
+# Define the point mapping for "Low," "Medium," and "High"
+point_mapping <- list(
+  "Low" = 0,
+  "Middle" = 1,
+  "High" = 2
+)
+
+# List of fried foods consumed at home
+fried_home <- c("alloco", "corn starch dumpling", "fried potato", "yam fried", "potato fries", "hamburger", 
+                "large grain croquettes", "medium grain croquettes", "small grain croquettes", 
+                "pastel/cake/donut with fish, eggs etc.", "small fried donut", "small fried donut (puff puff)", 
+                "unripe banana chips", "ripe banana chips")
+
+# List of mixed dishes (already defined above)
+
+# Step 1: Identify IDs that consumed fried foods at home in the RC24_v3_Food_v2 dataset
+fried_ids <- RC24_v3_Food_v2 %>%
+  filter(Foodname %in% fried_home) %>%
+  distinct(id) %>%
+  pull(id)
+
+#skip step 2 it has been done before the mixed dishes were seperated into ingredients
+# Step 2: Count mixed dishes consumed by each ID in the RC24_v3_Food_v2 dataset
+#mixed_dishes_count <- RC24_v3_Food_v2 %>%
+#  filter(Foodname %in% mixed_dishes) %>%
+#  group_by(id) %>%
+#  summarise(mixed_dishes_consumed = n(), .groups = 'drop')
+
+# Step 3: Add the "liquid oil recalculation" column to the main dataset and adjust COC
+RC24_v3_Food_v2_summary_test_perFG_1 <- RC24_v3_Food_v2_summary_test_perFG %>%
+  # Join mixed dishes count to the main dataset
+  left_join(mixed_dishes_count, by = "id") %>%
+  # Replace NA values in mixed_dishes_consumed with 0 using coalesce()
+  mutate(mixed_dishes_consumed = coalesce(mixed_dishes_consumed, 0)) %>%
+  # Add the "liquid oil recalculation" column
+  mutate(liquid_oil_recalculation = case_when(
+    GDQS == 12 & id %in% fried_ids & mixed_dishes_consumed == 0 ~ "Low",
+    GDQS == 12 & id %in% fried_ids & mixed_dishes_consumed == 1 ~ "Middle",
+    GDQS == 12 & id %in% fried_ids & mixed_dishes_consumed >= 2 ~ "High",
+    TRUE ~ NA_character_  # Keep NA for cases that don't match the conditions
+  )) %>%
+  # Adjust COC for food group 12 based on the highest categorization
+  mutate(
+    # Convert COC and liquid_oil_recalculation to factors for proper comparison
+    COC = factor(COC, levels = c("Low", "Middle", "High")),
+    liquid_oil_recalculation = factor(liquid_oil_recalculation, levels = c("Low", "Middle", "High")),
+    
+    # Update COC based on the highest categorization, but only if liquid_oil_recalculation is not NA
+    COC = case_when(
+      GDQS == 12 & !is.na(liquid_oil_recalculation) ~ if_else(
+        as.integer(COC) > as.integer(liquid_oil_recalculation), 
+        as.character(COC), 
+        as.character(liquid_oil_recalculation)
+      ),
+      TRUE ~ as.character(COC)  # Keep original COC for other cases
+    ),
+    
+    # Recalculate Points based on the updated COC only for GDQS = 12
+    Points = case_when(
+      GDQS == 12 & COC == "Low" ~ points_table[["12"]][1],
+      GDQS == 12 & COC == "Middle" ~ points_table[["12"]][2],
+      GDQS == 12 & COC == "High" ~ points_table[["12"]][3],
+      TRUE ~ Points  # Keep the original points if no changes are needed
+    )
+  )
+
+# View the updated dataset
+print(RC24_v3_Food_v2_summary_test_perFG_1)
+
+# Count the number of NA values in the COC column for GDQS = 12
+num_na_coc_gdqs12 <- RC24_v3_Food_v2_summary_test_perFG_1 %>%
+  filter(GDQS == 12) %>%  # Filter for GDQS = 12
+  summarise(num_na = sum(is.na(COC)))  # Count NA values in the COC column
+
+# Display the result
+print(num_na_coc_gdqs12)
+
+# Count the number of NA values in the COC column for GDQS = 12
+num_na_coc_gdqs12 <- sum(is.na(RC24_v3_Food_v2_summary_test_perFG_1$COC[RC24_v3_Food_v2_summary_test_perFG_1$GDQS == 12]))
+
+# Display the result
+print(num_na_coc_gdqs12)
+
+##what changes happened?
+
+# Count occurrences of 'Low', 'Middle', and 'High' in COC for each GDQS in RC24_v3_Food_v2_summary_test_perFG_1
+count_summary_1 <- RC24_v3_Food_v2_summary_test_perFG_1 %>%
+  group_by(GDQS, COC) %>%
+  summarise(count = n(), .groups = 'drop') %>%
+  pivot_wider(names_from = COC, values_from = count, values_fill = 0)
+
+# Count occurrences of 'Low', 'Middle', and 'High' in COC for each GDQS in RC24_v3_Food_v2_summary_test_perFG
+count_summary_2 <- RC24_v3_Food_v2_summary_test_perFG %>%
+  group_by(GDQS, COC) %>%
+  summarise(count = n(), .groups = 'drop') %>%
+  pivot_wider(names_from = COC, values_from = count, values_fill = 0)
+
+# Calculate the difference in counts between the two datasets
+difference_summary <- count_summary_1 %>%
+  full_join(count_summary_2, by = "GDQS", suffix = c("_1", "_2")) %>%
+  mutate(
+    Low_diff = coalesce(Low_1, 0) - coalesce(Low_2, 0),
+    Middle_diff = coalesce(Middle_1, 0) - coalesce(Middle_2, 0),
+    High_diff = coalesce(High_1, 0) - coalesce(High_2, 0)
+  ) %>%
+  dplyr::select(GDQS, Low_diff, Middle_diff, High_diff)
+
+# Display the difference summary
+print(difference_summary)
+
+
+
+# Sum of Points for each GDQS in RC24_v3_Food_v2_summary_test_perFG_1
+points_summary_1 <- RC24_v3_Food_v2_summary_test_perFG_1 %>%
+  group_by(GDQS) %>%
+  summarise(total_points_1 = sum(Points, na.rm = TRUE), .groups = 'drop')
+
+# Sum of Points for each GDQS in RC24_v3_Food_v2_summary_test_perFG
+points_summary_2 <- RC24_v3_Food_v2_summary_test_perFG %>%
+  group_by(GDQS) %>%
+  summarise(total_points_2 = sum(Points, na.rm = TRUE), .groups = 'drop')
+
+# Calculate the difference in Points between the two datasets
+points_difference_summary <- points_summary_1 %>%
+  full_join(points_summary_2, by = "GDQS") %>%
+  mutate(points_diff = coalesce(total_points_1, 0) - coalesce(total_points_2, 0))
+
+# Display the difference summary
+print(points_difference_summary)
+
+
+#step 5 assign points to each GDQS quantity of consumption and category and sum by ID
+
+# Ensure the GDQS column is numeric
+RC24_v3_Food_v2_summary_test_perFG_1 <- RC24_v3_Food_v2_summary_test_perFG_1 %>%
+  mutate(GDQS = as.numeric(GDQS))
+
+# Check unique values in GDQS to debug
+print(unique(RC24_v3_Food_v2_summary_test_perFG_1$GDQS))
+
+# Step 6: Sum points across all 25 GDQS food groups for each respondent
+RC24_v3_Food_v2_summary_test_perID <- RC24_v3_Food_v2_summary_test_perFG_1 %>%
+  group_by(id) %>%
+  summarise(
+    # Total GDQS points for all food groups
+    GDQS = sum(Points, na.rm = TRUE))
+    
+    
+    RC24_v3_Food_v2_summary_test_perID <- RC24_v3_Food_v2_summary_test_perFG_1 %>%
+  group_by(id) %>%
+  summarise(
+    # GDQS_plus: Sum points for GDQS categories 1 to 16
+    GDQS_plus = sum(Points[GDQS %in% 1:16], na.rm = TRUE))
+    
+     RC24_v3_Food_v2_summary_test_perID <- RC24_v3_Food_v2_summary_test_perFG_1 %>%
+  group_by(id) %>%
+  summarise(# GDQS_minus: Sum points for GDQS categories 17 to 25
+    GDQS_minus = sum(Points[GDQS %in% 17:25], na.rm = TRUE))
+    
+ #   .groups = 'drop'
+ # )
+     
+     #GDQS score starts 
+     
+# Step 1: Calculate total GDQS points for all food groups
+total_gdqs <- RC24_v3_Food_v2_summary_test_perFG_1 %>%
+  group_by(id) %>%
+  summarise(GDQS = sum(Points, na.rm = TRUE), .groups = 'drop')
+
+# Step 2: Calculate GDQS_plus: Sum points for GDQS categories 1 to 16
+gdqs_plus <- RC24_v3_Food_v2_summary_test_perFG_1 %>%
+  group_by(id) %>%
+  summarise(GDQS_plus = sum(Points[GDQS %in% 1:16], na.rm = TRUE), .groups = 'drop')
+
+# Step 3: Calculate GDQS_minus: Sum points for GDQS categories 17 to 25
+gdqs_minus <- RC24_v3_Food_v2_summary_test_perFG_1 %>%
+  group_by(id) %>%
+  summarise(GDQS_minus = sum(Points[GDQS %in% 17:25], na.rm = TRUE), .groups = 'drop')
+
+# Combine the three data frames using left_join
+RC24_v3_Food_v2_summary_test_perID <- total_gdqs %>%
+  left_join(gdqs_plus, by = "id") %>%
+  left_join(gdqs_minus, by = "id")
+
+# View the resulting dataset
+print(RC24_v3_Food_v2_summary_test_perID)
+
+
+#step 7: calculate the population-based value of the GDQS
+
+# Step 1: Add the GDQS categorical indicator using mutate()
+RC24_v3_Food_v2_summary_test_perID <- RC24_v3_Food_v2_summary_test_perID %>%
+  mutate(
+    GDQS_category = case_when(
+      GDQS < 15 ~ "High Risk",
+      GDQS >= 15 & GDQS < 23 ~ "Moderate Risk",
+      GDQS >= 23 ~ "Low Risk",
+      TRUE ~ NA_character_  # Handle any NA values
+    )
+  )
+
+# Step 2: Summarize to calculate population means and category percentages
+population_metrics <- RC24_v3_Food_v2_summary_test_perID %>%
+  summarise(
+    mean_GDQS = mean(GDQS, na.rm = TRUE),
+    mean_GDQS_plus = mean(GDQS_plus, na.rm = TRUE),
+    mean_GDQS_minus = mean(GDQS_minus, na.rm = TRUE),
+    percent_high_risk = sum(GDQS_category == "High Risk", na.rm = TRUE) / n() * 100,
+    percent_moderate_risk = sum(GDQS_category == "Moderate Risk", na.rm = TRUE) / n() * 100,
+    percent_low_risk = sum(GDQS_category == "Low Risk", na.rm = TRUE) / n() * 100
+  )
+
+# View the resulting metrics
+print(population_metrics)
+
+
+```
+check here what data needs to join 
+
+
+
+```{r #merge 24HR and Dem, echo=FALSE}
+
+#merge 24HR and Dem
+
+RC24_Dem_all_na <- merge(x=RC24_v3, y=Dem_all, by="id") #not aggregrated n=982
+
+# Filter the dataset to include only rows where date.x equals 44197
+RC24_Dem_all_na_day1 <- RC24_Dem_all_na %>%
+  filter(date.x == 44197)
+library(openxlsx)
+
+# Save filtered Day 1 dataset to Excel in the data folder
+write.xlsx(RC24_Dem_all_na_day1, file = "data/RC24_Dem_all_na_day1.xlsx", row.names = FALSE)
+
+# Save filtered Day 1 dataset to Excel in the data folder
+write.xlsx(RC24_Dem_all_na, file = "data/RC24_Dem_all_na.xlsx", row.names = FALSE)
+
+```
+Food groups: 
+
+what do we want to know about food group consumptions?
+
+Q1.Total amount consumed (g) per food group?
+
+Q2. Total n (subject) that consumed a food group?
+
+Q3. Average serving per person of a food group?
+
+Q4. Average n servings of a food group per person?
+
+new definition of GDQS
+
+```{r food classification and food group graphs, echo=FALSE}
+
+
+# Ensure 'New_own' is character before assigning names
+RC24_v3_Food_v2$GDQS <- as.character(RC24_v3_Food_v2$GDQS)
+
+# Replace numeric codes with the corresponding food group names
+# Replace numeric codes with the corresponding food group names for GDQS
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 1] <- "citrus-fruits"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 2] <- "deep-orange-fruits"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 3] <- "other-fruits"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 4] <- "dark-green-leafy-vegetables"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 5] <- "cruciferous-vegetables"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 6] <- "deep-orange-vegetables"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 7] <- "other-vegetables"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 8] <- "legumes"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 9] <- "deep-orange-tubers"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 10] <- "nuts-and-seeds"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 11] <- "whole-grains"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 12] <- "liquid-oils"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 13] <- "fish-and-shellfish"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 14] <- "poultry-and-game-meat"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 15] <- "low-fat-dairy"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 16] <- "eggs"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 17] <- "high-fat-dairy"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 18] <- "red-meat"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 19] <- "processed-meat"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 20] <- "refined-grains-and-baked-goods"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 21] <- "sweets-and-ice-cream"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 22] <- "sugar-sweetened-beverages"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 23] <- "juice"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 24] <- "white-roots-and-tubers"
+RC24_v3_Food_v2$GDQS[RC24_v3_Food_v2$GDQS == 25] <- "purchased-deep-fried-foods"
+
+
+# Convert 'GDQS' to factor with specific levels
+food_groups <- c("citrus-fruits", "deep-orange-fruits", "other-fruits", "dark-green-leafy-vegetables", 
+                 "cruciferous-vegetables", "deep-orange-vegetables", "other-vegetables", "legumes", 
+                 "deep-orange-tubers", "nuts-and-seeds", "whole-grains", "liquid-oils", 
+                 "fish-and-shellfish", "poultry-and-game-meat", "low-fat-dairy", "eggs", 
+                 "high-fat-dairy", "red-meat", "processed-meat", "refined-grains-and-baked-goods", 
+                 "sweets-and-ice-cream", "sugar-sweetened-beverages", "juice", 
+                 "white-roots-and-tubers", "purchased-deep-fried-foods")
+
+RC24_v3_Food_v2$GDQS <- factor(RC24_v3_Food_v2$GDQS, levels = food_groups)
+
+# Filter out NA values in GDQS
+RC24_v3_Food_v2 <- RC24_v3_Food_v2 %>%
+  filter(!is.na(GDQS))
+
+# 1 Count of Each Food Group in GDQS 
+ggplot(RC24_v3_Food_v2, aes(x = GDQS)) +
+  geom_bar(fill = "skyblue") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(title = "Count of Each GDQS Food Group",
+       x = "Food Group",
+       y = "Count")
+
+# 2. Total amount consumed (g) per food group
+total_amount <- RC24_v3_Food_v2 %>%
+  group_by(GDQS) %>%
+  summarise(total_grams = sum(amount, na.rm = TRUE), .groups = 'drop')
+
+# Plot total amount consumed per food group
+ggplot(total_amount, aes(x = GDQS, y = total_grams)) +
+  geom_bar(stat = "identity", fill = "orange") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(title = "Total Amount Consumed per GDQS Food Group",
+       x = "Food Group",
+       y = "Total Amount (grams)")
+
+# 3 Calculate total subjects for each GDQS group
+total_subjects <- RC24_v3_Food_v2 %>%
+  distinct(GDQS, id) %>%
+  group_by(GDQS) %>%
+  summarise(total_subjects = n(), .groups = 'drop')
+
+
+# Create the bar plot with rotated x-axis labels
+ggplot(total_subjects, aes(x = factor(GDQS), y = total_subjects)) +
+  geom_bar(stat = "identity", fill = "skyblue") +
+  labs(title = "Total Subjects for Each GDQS Group",
+       x = "GDQS Group",
+       y = "Total Subjects") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) # Rotate x-axis labels
+
+# Calculate average serving size
+average_serving <- total_amount %>%
+  left_join(total_subjects, by = "GDQS") %>%
+  mutate(average_serving_size = total_grams / total_subjects)
+
+# Bar plot for average serving size
+ggplot(average_serving, aes(x = GDQS, y = average_serving_size)) +
+  geom_bar(stat = "identity", fill = "purple") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(title = "Average Serving Size per Person per GDQS Food Group",
+       x = "Food Group",
+       y = "Average Serving Size (grams)")
+
+#4 Average Number of Servings per Person per GDQS Food Group
+# Calculate average number of servings per person
+#? not sure this calculation is write 
+average_servings_per_person <- RC24_v3_Food_v2 %>%
+  group_by(GDQS, id) %>%
+  summarise(total_servings = n(), .groups = 'drop') %>%
+  group_by(GDQS) %>%
+  summarise(average_servings_per_person = mean(total_servings, na.rm = TRUE), .groups = 'drop')
+
+# Bar plot for average number of servings per person
+ggplot(average_servings_per_person, aes(x = GDQS, y = average_servings_per_person)) +
+  geom_bar(stat = "identity", fill = "green") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(title = "Average Number of Servings per Person per GDQS Food Group",
+       x = "Food Group",
+       y = "Average Number of Servings")
+
+
+# Assuming RC24_v3_Food_v2_summary_test_perID has columns: id, GDQS, GDQS_plus, GDQS_minus, and total Points
+# Merge Points information into RC24_v3_Food_v2 using the 'id' column
+RC24_v3_Food_v2_with_gdqs <- RC24_v3_Food_v2 %>%
+  left_join(RC24_v3_Food_v2_summary_test_perID %>% dplyr::select(id, GDQS, GDQS_plus, GDQS_minus, GDQS_category), by = "id")
+
+#keep only relevant columns
+# Select relevant columns
+RC24_v3_Food_v2_with_gdqs <- RC24_v3_Food_v2_with_gdqs %>%
+  dplyr::select(id, Foodname, amount, GDQS.x, GDQS.y,GDQS_plus, GDQS_minus, GDQS_category)
+
+# Merge Points information into RC24_v3_Food_v2 using the 'id' column
+RC24_v3_Food_v2_with_gdqs_dem <- RC24_v3_Food_v2_with_gdqs %>%
+  left_join(RC24_Dem_all_na_day1 %>% dplyr::select(id, city, district, participant_type, mothers_age, ethnicity, other_ethnicity, school_education, other_school_education, occupation, other_occupation, marital_status, dependent_children_HH, living_situation, other_living_situation, people_living_HH, HH_type, other_HH_type, household_exp, sex, age, weight, height,  Kcal, Protein, Fat, CHO, Fibre, Calcium, Iron, Zinc, Retinol, B.carotene,  A.carotene, rae_ug, RAE, Thiamin, Riboflavin, VitB6, VitB12, VitD, VitC, Folate, Niacin), by = "id")
+
+
+##check: where are remaining food groups??
+
+
+##check: othervegetables are consumed alot and in high quantities 
+
+
+#RC24_v3_Dem_with_gdqs <- RC24_v3_Food_v2_with_gdqs_dem ##remove Food_v2 so that it is id per line
+
+# Assuming your dataset is called 'df' and you want to remove two columns and ensure unique IDs
+# Remove the columns, for example let's assume the columns to remove are 'Column1' and 'Column2'
+RC24_v3_Dem_with_gdqs <- RC24_v3_Food_v2_with_gdqs_dem %>%
+ dplyr::select(-Foodname, -amount, -GDQS.x )  # Replace 'Column1' and 'Column2' with actual column names to remove
+
+# Now, ensure each ID appears only once
+RC24_v3_Dem_with_gdqs <- RC24_v3_Dem_with_gdqs %>%
+  dplyr::distinct(id, .keep_all = TRUE)  # Replace 'ID_column' with the actual ID column name
+```
+
+
+
+
+```{r MDD-W, echo=FALSE}
+
+
+library(dplyr)
+library(tidyr)
+
+# Step 1: Classify food items into the 10 official MDD-W groups
+RC24_v3_Food_v2 <- RC24_v3_Food_v2 %>%
+  mutate(MDDW_group = case_when(
+    # 1. Grains, roots and tubers
+    Foodname %in% c(
+     "white rice", "yam", "cassava", "bread", "millet porridge", "spaghetti", "vermicelli", 
+                    "corn porridge", "sweet potato", "boiled potato", "placali", "gari", "attieke: cassava couscous", 
+                    "top gari", "taro", "foufou yam", "foufou banana", "foutou banana", "foutou taro", 
+                    "banana boiled", "banana braised", "ckloun/ lockloun de banane", "kabato", 
+                    "rice steamed dumpling (corn/rice flour + sugar + baking powder + yeast)", 
+                    "caunou pate", "dockloun à base de maïs ou riz", "Dockloun made from corn or rice",  "corn starch dumpling", "couscous", "fried potato", "bread baguette", "bread (countryside)", "alloco", "foufou banana", "foufou yam", "foutou banana", "foutou taro", "potato", "rice", "bread stick", "corn flakes",  "dried cassava flour", "fatty rice", "unripe banana chips", "yam boiled", "yam braised", "yam fried", "yam stew", "large grain croquettes", "medium grain croquettes", "small grain croquettes", "milk bread", "pain au soja", "pop corn", "potato fries", "rice porridge", "ripe banana chips", "spaghetti", "sweet bread", "petit pain sucre", "millet pancake", "small pancakes", "croissant", "small fried donut (puff puff)") ~  "1.Grains, white roots and tubers, and plantains",
+ 
+   # croissant, pancake and sweet bread added back in and checked with SA file for GDQS and then the GDQS to DQQ
+    # donut is <15g added sugar recipe checked and therefore savoury - SA file for GDQS and then the GDQS to DQQ
+    # cakes not included 
+    # spicy millet drink - beverage not in any group
+    
+    # 2. Pulses (beans, peas, lentils)
+    Foodname %in% c("bean", "cowpea", "green beans", "dah sauce", "sauce tchonron", "small peas", "green beans/ haricot mungo/ mung bean") ~ "2. Pulses (beans, peas and lentils)",
+    
+    # 3. Nuts and seeds
+    Foodname %in% c("peanuts", "roasted peanuts (grains)", "boiled peanuts in shell", "roasted peanuts", "raw peanuts (dry grains)", 
+                    "pistachio sauce", "nut paste", "nut", "peanut sauce", "peanut + fouegna sauce", 
+                    "djoumgblé sauce", "kple sauce", "roasted peanuts (grains)") ~ "3.Nuts and seeds",
+    
+    # 4. Dairy
+    Foodname %in% c("milk", "yogurt", "industrial yogurt", "powdered milk (box)", "curdled milk", "degue",  "cheese", "grotto yogurt", "liquid milk (box)", "liquid milk (plastic bottle)",  "powdered milk (sachet)",  "cocoa drink with milk", "tea with milk", "flavoured milk", "mint milk", "coffee with milk") ~ "4. Dairy",
+
+    
+    # 5. Meat, poultry, and fish
+    Foodname %in% c("beef", "chicken", "fish", "mutton", "pork", "pork meat", "liver", "kidney", "guinea fowl", "bush meat", 
+    "fish tuna", "fish other", "crab", "snail", "burnt beef skin", 
+    "marinated grilled lamb sweet food", "pork leg", "magne fish", "marinated grilled lamb s0eet food", "hamburger", "meatball") ~ "5. Meat, poultry and fish",
+    
+    # 6. Eggs
+    Foodname %in% c("boiled egg", "omlette") ~ "6. Eggs",
+    
+    # 7. Dark green leafy vegetables
+    Foodname %in% c("amaranth leaves sauce", "baouin (cassava leaves)", "moringa leaves sauce", 
+                    "cassava leaves sauce", "spinach sauce", "baobab leaves", "green leaves", "spinach", 
+                    "leaves") ~ "7.Dark green leafy vegetables",
+    
+    # 8. Other vitamin A-rich fruits and vegetables
+    Foodname %in% c("carrot", "pumpkin", "papaya", "mango", "melon", "small mango", "mango kent (grafted)", 
+                    "squash") ~ "8. Other vitamin A-rich fruits and vegetables",
+    
+    # 9. Other vegetables
+    Foodname %in% c("tomato", "tomato sauce", "onion", "eggplant", "aubergine sauce", "claire sauce", 
+                    "cucumber", "mushroom", "n'0oh sauce", "ka pa sauce", "vegetables", "veg", "salad", 
+                    "sauce si0ou", "sran sauce", "okra sauce", "biokosseu sauce", "gouagouassou sauce", "cabbage", "salad composed of small pieces of fruit and vegetable", "black cat", "turnip") ~ "9. Other vegetables",
+    
+    # 10. Other fruits
+    Foodname %in% c("banana", "apple", "cinnamon apples", "pineapple", "soursop", "grapefruit", "watermelon", "avocado",  "orange") ~ "10. Other fruits",
+    
+    TRUE ~ NA_character_
+  ))
+
+
+# mdd-w: If it is known that 100 % fruit juice is commonly consumed and if survey designers consider it is feasible to train enumerators to probe and distinguish this from sugar-sweetened juice, this can be placed in the “Other vitamin A-rich fruits and vegetables” (e.g. mango juice) or “Other fruits” group, depending on the type of fruit. If this is not certain or not feasible, all juices should be placed in the “Sweetened beverages” group.
+#DQQ 27 and not included in MDD-W Food group
+
+# Step 2: Apply 15g threshold per group (FAO requirement)
+# Step 2: Apply 15g threshold per food item and flag group
+MDDW_eligible <- RC24_v3_Food_v2 %>%
+  filter(!is.na(MDDW_group)) %>%
+  filter(amount >= 15) %>%  # ✅ Apply threshold per item
+  distinct(id, MDDW_group) %>%
+  mutate(consumed = 1)
+
+
+# Step 3: Pivot to wide format (one row per ID, binary indicators per group)
+MDDW_binary <- MDDW_eligible %>%
+  pivot_wider(names_from = MDDW_group, values_from = consumed, values_fill = list(consumed = 0))
+
+# Step 4: Calculate MDD-W score (0–10) and classify
+MDDW_binary <- MDDW_binary %>%
+  mutate(
+    MDDW_score = rowSums(across(where(is.numeric) & !matches("id"))),
+    MDDW_met = if_else(MDDW_score >= 5, 1, 0)
+  )
+
+# Step 5: Ensure unique IDs before merging
+stopifnot(nrow(MDDW_binary) == n_distinct(MDDW_binary$id))
+stopifnot(nrow(RC24_v3_Dem_with_gdqs) == n_distinct(RC24_v3_Dem_with_gdqs$id))
+
+# Step 6: Merge MDD-W results with respondent-level data
+RC24_v3_Dem_with_gdqs <- RC24_v3_Dem_with_gdqs %>%
+  left_join(MDDW_binary, by = "id")
+names(RC24_v3_Dem_with_gdqs)  # Should include MDDW_met and MDDW_score
+
+# Summary by participant type (if you have e.g., "participant_type" column)
+MDDW_summary <- RC24_v3_Dem_with_gdqs %>%
+  dplyr::group_by(participant_type) %>%
+  dplyr::summarise(
+    n = dplyr::n(),
+    percent_mddw_met = mean(MDDW_met, na.rm = TRUE) * 100,
+    mean_mddw_score = mean(MDDW_score, na.rm = TRUE),
+    sd_mddw_score = sd(MDDW_score, na.rm = TRUE)
+  )
+
+# View the summary
+print(MDDW_summary)
+
+#debugging
+
+library(dplyr)
+
+# Summary of classification
+food_class_summary <- RC24_v3_Food_v2 %>%
+  distinct(Foodname, MDDW_group) %>%
+  arrange(MDDW_group, Foodname)
+
+# View it
+View(food_class_summary)
+writexl::write_xlsx(food_class_summary, "MDDW_food_mapping_check.xlsx")
+
+unmatched_foods <- RC24_v3_Food_v2 %>%
+  filter(is.na(MDDW_group)) %>%
+  count(Foodname, sort = TRUE)
+
+writexl::write_xlsx(unmatched_foods, "MDDW_Unmatched_foods.xlsx")
+
+```
+
+
+```{r #foodname mapping, echo=FALSE}
+
+library(dplyr)
+library(writexl)
+
+# Step 1: Ensure all food names are lowercase (optional)
+RC24_v3_Food_v2 <- RC24_v3_Food_v2 %>%
+  mutate(Foodname = tolower(Foodname))
+
+# Step 2: Define food group vector and label mapping
+food_groups <- c("citrus-fruits", "deep-orange-fruits", "other-fruits", "dark-green-leafy-vegetables", 
+                 "cruciferous-vegetables", "deep-orange-vegetables", "other-vegetables", "legumes", 
+                 "deep-orange-tubers", "nuts-and-seeds", "whole-grains", "liquid-oils", 
+                 "fish-and-shellfish", "poultry-and-game-meat", "low-fat-dairy", "eggs", 
+                 "high-fat-dairy", "red-meat", "processed-meat", "refined-grains-and-baked-goods", 
+                 "sweets-and-ice-cream", "sugar-sweetened-beverages", "juice", "white-roots-and-tubers", 
+                 "purchased-deep-fried-foods")
+
+gdqs_labels <- tibble::tibble(
+  GDQS = food_groups,
+  GDQS_label = paste0(1:25, ". ", food_groups)
+)
+
+# Step 3: Build the mapping table
+food_class_mapping <- RC24_v3_Food_v2 %>%
+  distinct(Foodname, GDQS, MDDW_group) %>%
+  left_join(gdqs_labels, by = "GDQS") %>%
+  arrange(Foodname)
+
+# Step 4: Save the output
+write_xlsx(food_class_mapping, "foodname_to_gdqs_numbered_label_and_mddw.xlsx")
+
+# Step 5: Optional preview
+print(food_class_mapping)
+
+df <- RC24_v3_Food_v2
+
+# Group by GDQS food group and food name, then summarize intake
+top5_foods_by_group <- df %>%
+  filter(!is.na(GDQS), !is.na(Foodname), !is.na(amount)) %>%
+  group_by(GDQS, Foodname) %>%
+  summarise(
+    total_intake = sum(amount, na.rm = TRUE),
+    count = n(),  # number of times consumed
+    .groups = "drop"
+  ) %>%
+  arrange(GDQS, desc(total_intake)) %>%
+  group_by(GDQS) %>%
+  slice_head(n = 5) %>%  # top 5 foods per GDQS group
+  ungroup()
+
+# View result
+print(top5_foods_by_group)
+
+# Optionally save to Excel
+write_xlsx(top5_foods_by_group, path = "GDQS_top5_foods_by_group.xlsx")
+
+
+```
+
+
+
+
+
+
+```{r step 1 prepare data for dietary pattern SAC +WRA, echo=FALSE}
+
+RC24_v3_Food_v3 <- RC24_v3_Food_v2_with_gdqs_dem 
+
+colnames(RC24_v3_Food_v3)
+
+
+# Rename the columns using colnames function
+colnames(RC24_v3_Food_v3)[colnames(RC24_v3_Food_v3) == "GDQS.x"] <- "GDQS_FG"
+colnames(RC24_v3_Food_v3)[colnames(RC24_v3_Food_v3) == "GDQS.y"] <- "GDQS_score"
+
+# Create a vector of food groups
+food_groups <- c("citrus-fruits", "deep-orange-fruits", "other-fruits", "dark-green-leafy-vegetables", 
+                 "cruciferous-vegetables", "deep-orange-vegetables", "other-vegetables", "legumes", 
+                 "deep-orange-tubers", "nuts-and-seeds", "whole-grains", "liquid-oils", 
+                 "fish-and-shellfish", "poultry-and-game-meat", "low-fat-dairy", "eggs", 
+                 "high-fat-dairy", "red-meat", "processed-meat", "refined-grains-and-baked-goods", 
+                 "sweets-and-ice-cream", "sugar-sweetened-beverages", "juice", "white-roots-and-tubers", 
+                 "purchased-deep-fried-foods")
+
+# Create a named vector that maps each food group to a unique numeric code
+food_group_map <- setNames(1:length(food_groups), food_groups)
+
+# Convert the 'GDQS_FG' column from text to numeric based on the map
+RC24_v3_Food_v3 <- RC24_v3_Food_v3 %>%
+  mutate(GDQS_FG_numeric = food_group_map[GDQS_FG])
+
+# Check the result
+head(RC24_v3_Food_v3)
+
+#prepare data for LPA/LCA
+foodgroups.LPA <- RC24_v3_Food_v3   
+#food data
+#24HR nutrients per day
+#dem data
+#GDQS
+
+
+# Clean column names- lowercase?
+foodgroups.LPA <- foodgroups.LPA %>% clean_names()
+# View cleaned column names
+colnames(foodgroups.LPA)
+
+# Rename the column using base R
+names(foodgroups.LPA)[names(foodgroups.LPA) == "gdqs_fg_numeric"] <- "foodgroup"
+colnames(foodgroups.LPA)
+
+#clean NAs
+foodgroups.LPA_clean <- foodgroups.LPA %>% filter(!is.na(foodgroup))
+#reanme to original name
+foodgroups.LPA<- foodgroups.LPA_clean
+
+
+# Loop through food groups 1 to 25 and dynamically create the 'amount' columns
+for(i in 1:25) {
+  foodgroups.LPA <- foodgroups.LPA %>%
+    mutate(!!paste0("amount", i) := case_when(
+      foodgroup == i ~ amount,
+      TRUE ~ 0
+    ))
+}
+
+# Check the result
+head(foodgroups.LPA)
+
+
+##COMBING FOODGROUPS
+#combining FG12 and 14
+#foodgroups.LPA <- foodgroups.LPA  %>%
+  #mutate(amount12and14 = amount12 + amount14)
+#combining FG4 and 6
+#foodgroups.LPA <- foodgroups.LPA  %>%
+  #mutate(amount4and6 = amount4 + amount6)
+#combining FG3 and 5
+#foodgroups.LPA <- foodgroups.LPA  %>%
+  #mutate(amount3and5 = amount3 + amount5)
+
+#combine 5 and 6
+foodgroups.LPA <- foodgroups.LPA  %>%
+  mutate(amount5and6 = amount5 + amount5)
+
+
+#combine 10 and 11
+foodgroups.LPA <- foodgroups.LPA  %>%
+    mutate(amount10and11 = amount10 + amount11)
+
+#ORIGINAL this gives amount per person, 441 observation, sum of the amounts per foodgroup. 
+FG.all <- foodgroups.LPA %>% 
+  dplyr:: select(id, kcal, amount, foodgroup, amount1, amount2, amount3, amount4, amount5, amount6, amount7, amount8, amount9, amount10, amount11, amount12, amount13, amount14,amount15,amount16,amount17,amount18,amount19,amount20,amount21,amount22,amount23,amount24,amount25,amount5and6, amount10and11)
+
+
+#CHANGES IN FOODGROUPS: this gives amount per person, 441 observation, sum of the amounts per foodgroup. 
+#FG.all <- foodgroups.LPA %>% 
+  #dplyr:: select(id, Kcal.x, Amount, Foodgroup, amount1, amount2,  amount7, amount8, amount9, amount10, amount11,  amount13,  amount12and14, amount4and6 , amount3and5)
+
+summarized_data <- FG.all %>%
+  group_by(id) %>%
+  summarise(
+    across(starts_with("amount"), sum, .names = "sum_{.col}"),
+    across(.fns = ~ .[1], .cols = -starts_with("amount"))
+  )
+
+
+
+
+```
+```{r step 2 seperate SAC WRA for food consumption grpahs, echo=FALSE}
+
+library(dplyr)
+library(ggplot2)
+
+# Create 'participant_type' based on ID prefix
+RC24_v3_Food_v2 <- RC24_v3_Food_v2 %>%
+  mutate(participant_type = case_when(
+    grepl("^i_", id) ~ "SAC",  # If ID starts with "i_", it's a School-Aged Child
+    grepl("^a_", id) ~ "WRA",  # If ID starts with "a_", it's a Woman of Reproductive Age
+    TRUE ~ NA_character_  # Assign NA if it doesn't match either pattern
+  ))
+
+# Check if the column was added correctly
+table(RC24_v3_Food_v2$participant_type, useNA = "ifany")
+
+
+ggplot(RC24_v3_Food_v2, aes(x = GDQS, fill = participant_type)) +
+  geom_bar(position = "dodge") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(title = "Count of Each GDQS Food Group (SAC vs. WRA)",
+       x = "Food Group",
+       y = "Count",
+       fill = "Participant Type")
+
+
+total_amount <- RC24_v3_Food_v2 %>%
+  group_by(GDQS, participant_type) %>%
+  summarise(total_grams = sum(amount, na.rm = TRUE), .groups = 'drop')
+
+ggplot(total_amount, aes(x = GDQS, y = total_grams, fill = participant_type)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  labs(title = "Total Amount Consumed per GDQS Food Group (SAC vs. WRA)",
+       x = "Food Group",
+       y = "Total Amount (grams)",
+       fill = "Participant Type")
+
+
+total_subjects <- RC24_v3_Food_v2 %>%
+  distinct(GDQS, id, participant_type) %>%
+  group_by(GDQS, participant_type) %>%
+  summarise(total_subjects = n(), .groups = 'drop')
+
+ggplot(total_subjects, aes(x = GDQS, y = total_subjects, fill = participant_type)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  labs(title = "Total Subjects for Each GDQS Group (SAC vs. WRA)",
+       x = "GDQS Group",
+       y = "Total Subjects",
+       fill = "Participant Type") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+#OTHER GRAPHS
+
+# 1 Distribution of Total Food Group Consumption per Individual
+ggplot(RC24_v3_Food_v2, aes(x = amount)) +
+  geom_histogram(binwidth = 50, fill = "blue", alpha = 0.6, color = "black") +
+  labs(title = "Distribution of Total Food Group Consumption per Individual",
+       x = "Total Amount Consumed (grams)",
+       y = "Frequency") +
+  theme_minimal()
+
+
+#2 Proportion of Individuals Consuming Each Food Group (SAC vs. WRA)
+food_group_proportion <- RC24_v3_Food_v2 %>%
+  group_by(GDQS, participant_type) %>%
+  summarise(consumers = n_distinct(id), .groups = 'drop') %>%
+  mutate(percentage = consumers / sum(consumers) * 100)
+
+ggplot(food_group_proportion, aes(x = GDQS, y = percentage, fill = participant_type)) +
+  geom_bar(stat = "identity", position = "dodge") +
+  labs(title = "Proportion of Individuals Consuming Each Food Group (SAC vs. WRA)",
+       x = "Food Group",
+       y = "Percentage of Consumers (%)",
+       fill = "Participant Type") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+#3 Boxplot of Food Group Consumption Amount per Individual (Detecting Outliers)
+
+ggplot(RC24_v3_Food_v2, aes(x = GDQS, y = amount, fill = participant_type)) +
+  geom_boxplot(outlier.color = "red", outlier.shape = 16, outlier.size = 2) +
+  labs(title = "Food Group Consumption Amount per Individual (SAC vs. WRA)",
+       x = "Food Group",
+       y = "Consumption Amount (grams)",
+       fill = "Participant Type") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+# Compute IQR, lower bound, and upper bound for each food group
+outliers_table <- RC24_v3_Food_v2 %>%
+  group_by(GDQS) %>%
+  summarise(
+    Q1 = quantile(amount, 0.25, na.rm = TRUE),
+    Q3 = quantile(amount, 0.75, na.rm = TRUE),
+    IQR = Q3 - Q1,
+    lower_bound = Q1 - 1.5 * IQR,
+    upper_bound = Q3 + 1.5 * IQR,
+    .groups = "drop"
+  ) %>%
+  left_join(RC24_v3_Food_v2, by = "GDQS") %>%  # Merge back to original data
+  filter(amount < lower_bound | amount > upper_bound) %>%  # Filter outliers
+  dplyr::select(id, GDQS, amount)  # Keep only relevant columns
+
+# Display the table of outliers
+print(outliers_table)
+
+# Save outlier table as a CSV file
+write.csv(outliers_table, "Food_Group_Outliers.csv", row.names = FALSE)
+
+
+#graph per food group
+
+# Create participant type column
+RC24_v3_Food_v2 <- RC24_v3_Food_v2 %>%
+  mutate(participant_type = ifelse(grepl("^i_", id), "SAC", "WRA"))
+
+# Plot histogram for each food group
+ggplot(RC24_v3_Food_v2, aes(x = amount, fill = participant_type)) +
+  geom_histogram(position = "identity", alpha = 0.5, bins = 20) +
+  facet_wrap(~ GDQS, scales = "free_x") +
+  labs(title = "Histogram of Food Group Intake by Participant Type",
+       x = "Amount Consumed (g)",
+       y = "Count",
+       fill = "Participant Type") +
+  theme_minimal()
+
+
+#descriptive table 
+
+# Compute descriptive statistics separately for SAC and WRA, including consumer/non-consumer stats
+food_stats <- RC24_v3_Food_v2 %>%
+  group_by(GDQS, participant_type) %>%
+  summarise(
+    count = n(),
+    consumers = sum(amount > 0, na.rm = TRUE),  # Count of participants with amount > 0
+    non_consumers = sum(amount == 0, na.rm = TRUE),  # Count of participants with amount = 0
+    mean = mean(amount, na.rm = TRUE),
+    sd = sd(amount, na.rm = TRUE),
+    min = min(amount, na.rm = TRUE),
+    max = max(amount, na.rm = TRUE),
+    median = median(amount, na.rm = TRUE),
+    IQR = IQR(amount, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  pivot_longer(cols = c(count, consumers, non_consumers, mean, sd, min, max, median, IQR), 
+               names_to = "statistic", values_to = "value") %>%
+  pivot_wider(names_from = participant_type, values_from = value)
+
+# Print the final table
+print(food_stats)
+
+# Save as CSV or Excel if needed
+write.csv(food_stats, "food_group_statistics_consuemersonly.csv", row.names = FALSE)
+
+# 🔹 **Plot Histogram for Each Food Group**
+ggplot(RC24_v3_Food_v2, aes(x = amount, fill = participant_type)) +
+  geom_histogram(position = "identity", alpha = 0.5, bins = 20) +
+  facet_wrap(~ GDQS, scales = "free_x") +
+  labs(title = "Histogram of Food Group Intake by Participant Type (Including Zero Consumption)",
+       x = "Amount Consumed (g)",
+       y = "Count",
+       fill = "Participant Type") +
+  theme_minimal() +
+  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())  # Removes gridlines
+
+##per food group with non-consumption included
+#notworking
+
+# Load required libraries
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+
+# Create participant type column
+RC24_v3_Food_v2 <- RC24_v3_Food_v2 %>%
+  mutate(participant_type = ifelse(grepl("^i_", id), "SAC", "WRA"))
+
+# List of all unique food groups
+food_groups <- c("citrus-fruits", "deep-orange-fruits", "other-fruits", "dark-green-leafy-vegetables", 
+                 "cruciferous-vegetables", "deep-orange-vegetables", "other-vegetables", "legumes", 
+                 "deep-orange-tubers", "nuts-and-seeds", "whole-grains", "liquid-oils", 
+                 "fish-and-shellfish", "poultry-and-game-meat", "low-fat-dairy", "eggs", 
+                 "high-fat-dairy", "red-meat", "processed-meat", "refined-grains-and-baked-goods", 
+                 "sweets-and-ice-cream", "sugar-sweetened-beverages", "juice", 
+                 "white-roots-and-tubers", "purchased-deep-fried-foods")
+
+# Get all unique IDs
+all_ids <- unique(RC24_v3_Food_v2$id)
+
+# Create a complete grid of all IDs and all food groups (ensuring missing values are filled with 0)
+complete_data <- expand.grid(id = all_ids, GDQS = food_groups) %>%
+  left_join(RC24_v3_Food_v2, by = c("id", "GDQS")) %>%
+  mutate(amount = ifelse(is.na(amount), 0, amount),  # Fill missing consumption with 0
+         participant_type = ifelse(grepl("^i_", id), "SAC", "WRA"))
+
+# 🔹 **Fix: Aggregate amounts to ensure each ID appears only once per food group**
+complete_data <- complete_data %>%
+  group_by(id, GDQS, participant_type) %>%
+  summarise(amount = sum(amount, na.rm = TRUE), .groups = "drop")
+
+# 🔹 **Check for duplicate ID-food group entries (should return empty)**
+duplicates_check <- complete_data %>%
+  group_by(id, GDQS) %>%
+  summarise(count = n(), .groups = "drop") %>%
+  filter(count > 1)
+
+print(duplicates_check)  # This should be empty if the issue is fixed.
+
+# 🔹 **Check if all food groups and IDs are now correctly included**
+table(complete_data$GDQS, complete_data$participant_type)
+
+# 🔹 **Plot Histogram for Each Food Group**
+ggplot(complete_data, aes(x = amount, fill = participant_type)) +
+  geom_histogram(position = "identity", alpha = 0.5, bins = 20) +
+  facet_wrap(~ GDQS, scales = "free_x") +
+  labs(title = "Histogram of Food Group Intake by Participant Type (Including Zero Consumption)",
+       x = "Amount Consumed (g)",
+       y = "Count",
+       fill = "Participant Type") +
+  theme_minimal() +
+  theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank())  # Removes gridlines
+
+
+
+#descriptive table 
+
+# Compute descriptive statistics separately for SAC and WRA, including consumer/non-consumer stats
+food_stats <- complete_data %>%
+  group_by(GDQS, participant_type) %>%
+  summarise(
+    count = n(),
+    consumers = sum(amount > 0, na.rm = TRUE),  # Count of participants with amount > 0
+    non_consumers = sum(amount == 0, na.rm = TRUE),  # Count of participants with amount = 0
+    mean = mean(amount, na.rm = TRUE),
+    sd = sd(amount, na.rm = TRUE),
+    min = min(amount, na.rm = TRUE),
+    max = max(amount, na.rm = TRUE),
+    median = median(amount, na.rm = TRUE),
+    IQR = IQR(amount, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  pivot_longer(cols = c(count, consumers, non_consumers, mean, sd, min, max, median, IQR), 
+               names_to = "statistic", values_to = "value") %>%
+  pivot_wider(names_from = participant_type, values_from = value)
+
+# Print the final table
+print(food_stats)
+
+# Save as CSV or Excel if needed
+write.csv(food_stats, "food_group_statistics.csv", row.names = FALSE)
+
+
+
+```
+
+This next step classifies the FG based on #non-consumers into 3 otpions
+
+Classification based on https://onlinelibrary.wiley.com/doi/10.1002/ijc.32769
+Source above provides 3 classification options: 
+1. foodgroups with % nonconsumers less than 10% (for me 43 or less non consumers)--> below or above the median
+2. foodgroups with nonconsumers between 10 and 50% (between 43 and 216) --> categorised in a three-level variable: nonconsumers and below or above the median among consumers
+3. foodgroups with nonconsumers equal or higher than 50% (more than 216 non consumers)-->  dichotomised in consumers and nonconsumers
+
+
+```{r step 2 classify the food groups based on non-consumers SAC + WRA, echo=FALSE}
+  #step1: load packages, also added to Chunk 1.
+  library(poLCA)
+
+    #step2. Prepare Data
+#part 1 step 2: transforming continuous to categorical variables. 
+
+
+# Count the total number of IDs (or rows) in the dataset
+total_ids <- nrow(summarized_data)
+
+# Dynamically calculate the 10% and 50% thresholds based on the total number of IDs
+threshold_10_percent <- ceiling(0.10 * total_ids) # 10% threshold
+threshold_50_percent <- ceiling(0.50 * total_ids) # 50% threshold
+
+# Count occurrences of non-consumers (0s) for each column, treating NAs as non-consumers
+non_consumers <- sapply(summarized_data, function(column) sum(column == 0, na.rm = TRUE))
+
+# Create a data frame from the results
+non_consumers_df <- data.frame(foodgroup = names(non_consumers), NonConsumers = non_consumers)
+
+
+
+##graph
+#?change food groups to names?
+
+# Count the total number of IDs (or rows) in the dataset
+total_ids <- nrow(summarized_data)
+
+# Count occurrences of non-consumers (0s) for each column, treating NAs as non-consumers
+non_consumers <- sapply(summarized_data, function(column) sum(column == 0, na.rm = TRUE))
+
+# Create a data frame from the results
+non_consumers_df <- data.frame(foodgroup = names(non_consumers), NonConsumers = non_consumers)
+
+# Calculate the percentage of consumers for each food group
+non_consumers_df_graph <- non_consumers_df %>%
+  mutate(Consumers = total_ids - NonConsumers,
+         PercentConsumers = (Consumers / total_ids) * 100)
+
+# Visualize the percentage of consumers per food group
+ggplot(non_consumers_df_graph, aes(x = foodgroup, y = PercentConsumers)) +
+  geom_bar(stat = "identity", fill = "skyblue") +
+  labs(title = "Percentage of Consumers per Food Group",
+       x = "Food Group",
+       y = "Percentage of Consumers (%)") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+#change: ordering of food groups 
+
+# Classify each food group based on the number of non-consumers using dynamic thresholds
+non_consumers_df$Classification <- sapply(non_consumers_df$NonConsumers, function(count) {
+  if (is.na(count)) {
+    NA
+  } else if (count <= threshold_10_percent) { 
+    "Option 1" # Below or above the median
+  } else if (count <= threshold_50_percent) {
+    "Option 2" # Non-consumers, below or above the median among consumers
+  } else {
+    "Option 3" # Consumers and non-consumers
+  }
+})
+
+# View the resulting data frame
+head(non_consumers_df)
+
+
+```
+This next step catergorises the ID to 0,1,2
+
+where 
+
+0 = No or low consumption of the food group
+This includes non-consumers (for food groups with moderate-to-high non-consumption)
+It can also include low consumers when a median split is applied.
+
+1 = Moderate consumption of the food group
+This represents below-median consumption among consumers (for food groups with 10-50% non-consumers).
+For food groups where nearly everyone consumes, this might represent below the median level of intake.
+
+
+2 = High consumption of the food group
+This is above-median consumption among consumers (for food groups with 10-50% non-consumers).
+
+
+
+```{r step 3: assign foodgroup categorize at ID level 0,1,2, echo=FALSE}
+
+
+# Initialize the classification columns in summarized_data
+for (i in 1:nrow(non_consumers_df)) {
+  group <- non_consumers_df$foodgroup[i]
+  classification <- non_consumers_df$Classification[i]
+  
+  if (is.na(classification)) {
+    summarized_data[[paste(group, "cat", sep = "_")]] <- NA
+  } else if (classification == "Option 1") {
+    median_value <- median(summarized_data[[group]][summarized_data[[group]] != 0], na.rm = TRUE)
+    summarized_data[[paste(group, "cat", sep = "_")]] <- ifelse(is.na(summarized_data[[group]]), NA, ifelse(summarized_data[[group]] > median_value, 1, 0))
+  } else if (classification == "Option 2") {
+    median_value <- median(summarized_data[[group]][summarized_data[[group]] != 0], na.rm = TRUE)
+    summarized_data[[paste(group, "cat", sep = "_")]] <- ifelse(is.na(summarized_data[[group]]), NA, ifelse(summarized_data[[group]] == 0, 0, ifelse(summarized_data[[group]] > median_value, 2, 1)))
+  } else if (classification == "Option 3") {
+    summarized_data[[paste(group, "cat", sep = "_")]] <- ifelse(is.na(summarized_data[[group]]), NA, ifelse(summarized_data[[group]] == 0, 0, 1))
+  }
+}
+
+# Print the updated summarized_data with classification columns
+print(summarized_data)
+
+
+# Replace the sum_amount and corresponding category columns with the corresponding food group names
+names(summarized_data)[names(summarized_data) == "sum_amount1"] <- "citrus_fruits_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount1_cat"] <- "citrus_fruits"
+
+names(summarized_data)[names(summarized_data) == "sum_amount2"] <- "deep_orange_fruits_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount2_cat"] <- "deep_orange_fruits"
+
+names(summarized_data)[names(summarized_data) == "sum_amount3"] <- "other_fruits_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount3_cat"] <- "other_fruits"
+
+names(summarized_data)[names(summarized_data) == "sum_amount4"] <- "dark_green_leafy_vegetables_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount4_cat"] <- "dark_green_leafy_vegetables"
+
+names(summarized_data)[names(summarized_data) == "sum_amount5"] <- "cruciferous_vegetables_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount5_cat"] <- "cruciferous_vegetables"
+
+names(summarized_data)[names(summarized_data) == "sum_amount6"] <- "deep_orange_vegetables_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount6_cat"] <- "deep_orange_vegetables"
+
+names(summarized_data)[names(summarized_data) == "sum_amount7"] <- "other_vegetables_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount7_cat"] <- "other_vegetables"
+
+names(summarized_data)[names(summarized_data) == "sum_amount8"] <- "legumes_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount8_cat"] <- "legumes"
+
+names(summarized_data)[names(summarized_data) == "sum_amount9"] <- "deep_orange_tubers_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount9_cat"] <- "deep_orange_tubers"
+
+names(summarized_data)[names(summarized_data) == "sum_amount10"] <- "nuts_and_seeds_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount10_cat"] <- "nuts_and_seeds"
+
+names(summarized_data)[names(summarized_data) == "sum_amount11"] <- "whole_grains_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount11_cat"] <- "whole_grains"
+
+names(summarized_data)[names(summarized_data) == "sum_amount12"] <- "liquid_oils_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount12_cat"] <- "liquid_oils"
+
+names(summarized_data)[names(summarized_data) == "sum_amount13"] <- "fish_and_shellfish_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount13_cat"] <- "fish_and_shellfish"
+
+names(summarized_data)[names(summarized_data) == "sum_amount14"] <- "poultry_and_game_meat_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount14_cat"] <- "poultry_and_game_meat"
+
+names(summarized_data)[names(summarized_data) == "sum_amount15"] <- "low_fat_dairy_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount15_cat"] <- "low_fat_dairy"
+
+names(summarized_data)[names(summarized_data) == "sum_amount16"] <- "eggs_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount16_cat"] <- "eggs"
+
+names(summarized_data)[names(summarized_data) == "sum_amount17"] <- "high_fat_dairy_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount17_cat"] <- "high_fat_dairy"
+
+names(summarized_data)[names(summarized_data) == "sum_amount18"] <- "red_meat_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount18_cat"] <- "red_meat"
+
+names(summarized_data)[names(summarized_data) == "sum_amount19"] <- "processed_meat_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount19_cat"] <- "processed_meat"
+
+names(summarized_data)[names(summarized_data) == "sum_amount20"] <- "refined_grains_and_baked_goods_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount20_cat"] <- "refined_grains_and_baked_goods"
+
+names(summarized_data)[names(summarized_data) == "sum_amount21"] <- "sweets_and_ice_cream_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount21_cat"] <- "sweets_and_ice_cream"
+
+names(summarized_data)[names(summarized_data) == "sum_amount22"] <- "sugar_sweetened_beverages_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount22_cat"] <- "sugar_sweetened_beverages"
+
+names(summarized_data)[names(summarized_data) == "sum_amount23"] <- "juice_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount23_cat"] <- "juice"
+
+names(summarized_data)[names(summarized_data) == "sum_amount24"] <- "white_roots_and_tubers_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount24_cat"] <- "white_roots_and_tubers"
+
+names(summarized_data)[names(summarized_data) == "sum_amount25"] <- "purchased_deep_fried_foods_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount25_cat"] <- "purchased_deep_fried_foods"
+
+names(summarized_data)[names(summarized_data) == "sum_amount5and6_cat"] <- "cruciferous-and-deep-orange-vegetables"
+names(summarized_data)[names(summarized_data) == "sum_amount10and11_cat"] <- "nuts-and-seeds-and-wholegrains"
+
+
+```
+Below is code from AN_M2_or_woappendix script
+
+need to adapt to do SAC + WRA PA per ID per nutrient and MPA for ID
+
+z= nutrient inake - EAR / EAR x CV 
+
+= cumulative probability of (z)
+
+CV= 0.10 except for niacin, folate and rae > 0.15
+
+
+PA_data has double id's 
+```{r Step 4:  1 day PA z-score first, echo=FALSE, results='hide', warning=FALSE, message=FALSE} 
+
+# Load required libraries
+library(dplyr)
+library(readxl)
+library(openxlsx)
+
+setwd("/Users/stevengillis/KatiePHD/Dietary_PatternsV2")
+# Define file paths
+oneday_SAC_path <- "data/filtered_data_without_kcal_outliersSAC.xlsx"
+oneday_WRA_path <- "data/filtered_data_without_kcal_outliersWRA.xlsx"
+ear_male_file_path <- "data/EAR_male.xlsx"
+ear_female_file_path <- "data/EAR_female.xlsx"
+output_directory_path <- "WRA+SAC"
+
+# Read both Excel files
+oneday_SAC <- read_excel(oneday_SAC_path)
+oneday_WRA <- read_excel(oneday_WRA_path)
+
+
+
+##add nutritional status info in 
+names(NS_WHO)
+
+names(NS_WHO)[2] <- "sex"
+
+#normal calculation added
+names(NS_WHO)[64] <- "normal"  #between bmi SD > (-2) and < (1)
+NS_WHO$normal <- ifelse(NS_WHO$bmisd >= -2 & NS_WHO$bmisd <= 1, 1, 0)
+
+NS_WHO <- NS_WHO %>%
+  dplyr::select(id, thin = 48, underweight = 55, stunted = 53, overwt = 50, obese = 51, normal = 64, wasted = 55)
+
+oneday_SAC$id <- as.character(oneday_SAC$id)
+NS_WHO$id <- as.character(NS_WHO$id)
+
+# Merge nutritional status information from NS_WHO to data_children
+oneday_SAC <- oneday_SAC %>%
+  left_join(NS_WHO, by = "id")
+
+# Create bmi_class based on thin, normal, overwt, and obese columns
+oneday_SAC <- oneday_SAC %>%
+  mutate(bmi_class = case_when(
+    thin == 1   ~ 1,  # Thin -> 1
+    normal == 1 ~ 2,  # Normal -> 2
+        obese == 1  ~ 4,  # Obese -> 4
+    overwt == 1 ~ 3,  # Overweight -> 3
+   # obese == 1  ~ 4,  # Obese -> 4
+    TRUE ~ NA_real_    # Assign NA if none of the conditions match
+  ))
+
+# Check if the new column was added correctly
+print(table(oneday_SAC$bmi_class, useNA = "ifany"))
+
+
+
+# Calculate nutritional status for women based on BMI
+oneday_WRA <- oneday_WRA %>%
+  mutate(bmi_class = case_when(
+    #bmi >= 35 ~ 6,   # severely obese 
+    bmi >= 30 ~ 4,   # obese
+    bmi >= 25 ~ 3,   # overweight
+    bmi >= 18.5 ~ 2, # normal 
+    bmi < 16.5 ~ 1, # underweight 
+    #bmi < 16.5 ~ 1   # severely underweight
+  ))
+
+oneday_SAC$id <- as.character(oneday_SAC$id)
+oneday_WRA$id <- as.character(oneday_WRA$id)
+
+# Combine datasets and filter for mDay == 1
+oneday <- bind_rows(oneday_SAC, oneday_WRA) %>%
+  filter(mDay == 1)
+
+
+# Read EAR values and remove duplicate ages
+EAR_men <- read.xlsx(ear_male_file_path, sheet = 1) %>% distinct(Age, .keep_all = TRUE)
+EAR_women <- read.xlsx(ear_female_file_path, sheet = 1) %>% distinct(Age, .keep_all = TRUE)
+
+
+# Standardize column names
+names(EAR_men)[1] <- "age"
+names(EAR_women)[1] <- "age"
+
+
+##bind EAR and one day together
+
+# Split dataset into males and females
+oneday_males <- oneday %>% filter(sex == 1)
+oneday_females <- oneday %>% filter(sex == 2)
+
+
+# Merge with corresponding EAR values
+oneday_males_merged <- merge(oneday_males, EAR_men, by = "age")
+oneday_females_merged <- merge(oneday_females, EAR_women, by = "age")
+
+# Select relevant columns and rename EAR columns for clarity
+relevant_columns <- c("id", "age", "weight", "height", "kcal", "protein", "fat", "cho", 
+                      "calcium.x", "iron.x", "zinc.x", "rae.x", "vitb12.x", "vitd.x", "vitc.x", 
+                      "thiamin.x", "riboflavin.x", "niacin.x", "vitb6.x", "folate.x", "age_group", "sex")
+
+
+ear_columns_male <- c("calcium.y", "iron.y", "zinc.y", "rae.y", "vitb12.y", "vitd.y", "vitc.y", 
+                      "thiamin.y", "riboflavin.y", "niacin.y", "vitb6.y", "folate.y")
+
+ear_columns_female <- c("calcium.y", "iron.y", "zinc.y", "rae.y", "vitb12.y", "vitd.y", "vitc.y", 
+                        "thiamin.y", "riboflavin.y", "niacin.y", "vitb6.y", "folate.y")
+
+# Select the required columns for males and females
+oneday_males_final <- oneday_males_merged[, c(relevant_columns, ear_columns_male)]
+oneday_females_final <- oneday_females_merged[, c(relevant_columns, ear_columns_female)]
+
+# Rename columns to include "_EAR"
+colnames(oneday_males_final) <- gsub(".y", "_EAR", colnames(oneday_males_final))
+colnames(oneday_females_final) <- gsub(".y", "_EAR", colnames(oneday_females_final))
+
+# Combine the male and female datasets
+oneday_final <- bind_rows(oneday_males_final, oneday_females_final)
+
+# Print the first few rows to check the result
+print(head(oneday_final))
+
+# Save the final dataset
+output_file <- file.path(output_directory_path, "oneday_with_EAR.xlsx")
+write.xlsx(oneday_final, output_file)
+
+print(paste("Merged dataset with EAR values saved to:", output_file))
+
+
+##PA part 
+
+# Ensure unique IDs in final dataset
+oneday_final <- oneday_final %>% distinct(id, .keep_all = TRUE)
+
+# Rename columns to remove `.x` and rename `.y` to `_EAR`
+colnames(oneday_final) <- gsub(".x$", "", colnames(oneday_final))  # Rename `calcium.x` → `calcium`
+colnames(oneday_final) <- gsub(".y$", "_EAR", colnames(oneday_final))  # Rename `calcium.y` → `calcium_EAR`
+
+# Load dplyr explicitly
+library(dplyr)
+
+# Function to calculate PA for all nutrients at once and add MPA
+calculate_pa_all_nutrients <- function(data, nutrients) {
+  for (nutrient in nutrients) {
+    cv <- ifelse(nutrient %in% c("niacin", "folate", "rae"), 0.15, 0.10)
+    
+    # Calculate PA for each nutrient using its corresponding EAR value
+    data <- data %>%
+      mutate(
+        !!paste0("PA_", nutrient) := pnorm(
+          (!!sym(nutrient) - !!sym(paste0(nutrient, "_EAR"))) / (!!sym(paste0(nutrient, "_EAR")) * cv)
+        )
+      )
+  }
+  
+  # Compute Mean PA (MPA) across all nutrients
+  pa_columns <- paste0("PA_", nutrients)
+  data <- data %>%
+    rowwise() %>%
+    mutate(MPA = mean(c_across(all_of(pa_columns)), na.rm = TRUE)) %>%
+    ungroup()
+  
+  # Select relevant columns correctly using `dplyr::select()`
+  selected_columns <- c("id", "age", "s", nutrients, paste0(nutrients, "_EAR"), pa_columns, "MPA")
+  
+  return(data %>% dplyr::select(all_of(selected_columns)))  # ✅ Explicitly specify `dplyr::select()`
+}
+
+# List of nutrients to compute PA for
+nutrients <- c("calcium", "iron", "zinc", "thiamin", "riboflavin", 
+               "vitb6", "vitb12", "vitc", "folate", "niacin", "rae")
+
+
+
+# Compute PA for all nutrients and add MPA
+pa_per_id <- calculate_pa_all_nutrients(oneday_final, nutrients)
+
+# Ensure unique IDs in final dataset
+pa_per_id <- pa_per_id %>% distinct(id, .keep_all = TRUE)
+
+colnames(pa_per_id)[3] <- "sex"
+
+# Select only the "id" and "bmi_class" columns from oneday_SAC
+bmi_data <- oneday %>% dplyr::select(id, bmi_class)
+
+# Merge bmi_class into pa_per_id based on "id"
+pa_per_id <- pa_per_id %>%
+  left_join(bmi_data, by = "id")
+
+# Check if the merge worked
+print(head(pa_per_id))  # Show the first few rows
+print(table(pa_per_id$bmi_class, useNA = "ifany"))  # Check distribution of bmi_class
+
+
+# Save final dataset to Excel
+output_file <- file.path(output_directory_path, "PA_per_ID_per_Nutrient_with_MPA.xlsx")
+write.xlsx(pa_per_id, output_file)
+
+# Print confirmation message
+print(paste("PA per ID per Nutrient with MPA saved to:", output_file))
+
+
+
+#Check
+
+
+nutrient_intake <-262
+  
+ear_value <- 680
+  
+cv<- 0.10
+  
+z_score <- (nutrient_intake - ear_value) / (ear_value * cv)
+
+pa_calculated <- pnorm(z_score)
+
+print (pa_calculated)
+
+```
+
+
+```{r step 5: combine datasets, echo=FALSE}
+
+
+#make into a data file >> file needed for latent gold 
+#summarized_data <- left_join(summarized_data, RC24_v3_Dem_with_gdqs, by = "id")
+#write.csv(summarized_data, file = "summarized_data_corrected_versionallgdqs.cvs", row.names = FALSE)
+#str(summarized_data)
+
+
+# Define file paths
+pa_file_path <- file.path(output_directory_path, "PA_per_ID_per_Nutrient_with_MPA.xlsx")
+
+
+# Read datasets
+setwd("/Users/stevengillis/KatiePHD/Dietary_PatternsV2")
+pa_data <- read.xlsx(pa_file_path, sheet = 1)
+
+# Remove columns 2 through 25
+pa_data <- pa_data %>%
+  dplyr::select(-c(2:25))
+
+# Merge with demographics data
+summarized_data <- left_join(summarized_data, RC24_v3_Dem_with_gdqs, by = "id")
+
+# Merge PA & MPA Data with `summarized_data`
+
+# Strip and convert to numeric in both datasets
+summarized_data$id <- as.numeric(gsub("^[ai]_", "", summarized_data$id))
+pa_data$id <- as.numeric(gsub("^[ai]_", "", pa_data$id))
+
+# Then join
+summarized_data <- left_join(summarized_data, pa_data, by = "id")
+
+
+# Check if transformation worked
+head(summarized_data$id)
+
+
+# Save final dataset for LatentGold
+output_csv_path <- "WRA+SAC/summarized_data_corrected_versionallgdqs.csv"
+write.csv(summarized_data, file = output_csv_path, row.names = FALSE)
+
+# Check structure
+str(summarized_data)
+
+# Print confirmation
+print(paste("Final dataset saved at:", output_csv_path))
+
+```
+
+
+
+Go back to version 1 for SAC and WRA separately
+
+```{r #seperating SAC and WRA, echo=FALSE}
+
+#seperating dem (SAC and WRA)
+RC24_Dem_c_na_day1 <- RC24_Dem_all_na_day1 %>%
+  filter(substr(id,1,1) == "i")
+#names(Dem_c)[1] <- "id"
+
+RC24_Dem_a_na_day1 <- RC24_Dem_all_na_day1 %>%
+  filter(substr(id,1,1) == "a")
+#names(Dem_c)[1] <- "id"
+
+
+RC24_v3_Food_c <- RC24_v3_Food_v2_with_gdqs_dem  %>% #RC24_v3_Food_v2 can be changed
+  filter(substr(id,1,1) == "i")
+#RC24_v3_Food_v3
+
+RC24_v3_Food_a <- RC24_v3_Food_v2_with_gdqs_dem %>% #RC24_v3_Food_v2 can be changed
+  filter(substr(id,1,1) == "a")
+
+RC24_v3_Dem_with_gdqs
+
+RC24_v3_Dem_with_gdqs_c <- RC24_v3_Dem_with_gdqs %>% #RC24_v3_Food_v2 can be changed
+  filter(substr(id,1,1) == "i")
+
+RC24_v3_Dem_with_gdqs_a <- RC24_v3_Dem_with_gdqs %>% #RC24_v3_Food_v2 can be changed
+  filter(substr(id,1,1) == "a")
+
+pa_data_c  <- pa_per_id  %>%
+    filter(age >= 6 & age <= 12)
+  
+pa_data_a  <- pa_per_id  %>%
+    filter(age >= 12 & age <= 52)
+  
+
+```
+
+
+```{r step 1 prepare data for dietary pattern WRA, echo=FALSE}
+
+RC24_v3_Food_a 
+
+RC24_v3_Food_v3 <- RC24_v3_Food_a 
+  #based on RC24_v3_Food_v2_with_gdqs_dem 
+
+colnames(RC24_v3_Food_v3)
+
+
+# Rename the columns using colnames function
+colnames(RC24_v3_Food_v3)[colnames(RC24_v3_Food_v3) == "GDQS.x"] <- "GDQS_FG"
+colnames(RC24_v3_Food_v3)[colnames(RC24_v3_Food_v3) == "GDQS.y"] <- "GDQS_score"
+
+# Create a vector of food groups
+food_groups <- c("citrus-fruits", "deep-orange-fruits", "other-fruits", "dark-green-leafy-vegetables", 
+                 "cruciferous-vegetables", "deep-orange-vegetables", "other-vegetables", "legumes", 
+                 "deep-orange-tubers", "nuts-and-seeds", "whole-grains", "liquid-oils", 
+                 "fish-and-shellfish", "poultry-and-game-meat", "low-fat-dairy", "eggs", 
+                 "high-fat-dairy", "red-meat", "processed-meat", "refined-grains-and-baked-goods", 
+                 "sweets-and-ice-cream", "sugar-sweetened-beverages", "juice", "white-roots-and-tubers", 
+                 "purchased-deep-fried-foods")
+
+# Create a named vector that maps each food group to a unique numeric code
+food_group_map <- setNames(1:length(food_groups), food_groups)
+
+# Convert the 'GDQS_FG' column from text to numeric based on the map
+RC24_v3_Food_v3 <- RC24_v3_Food_v3 %>%
+  mutate(GDQS_FG_numeric = food_group_map[GDQS_FG])
+
+# Check the result
+head(RC24_v3_Food_v3)
+
+#prepare data for LPA/LCA
+foodgroups.LPA <- RC24_v3_Food_v3   
+#food data
+#24HR nutrients per day
+#dem data
+#GDQS
+
+
+# Clean column names- lowercase?
+foodgroups.LPA <- foodgroups.LPA %>% clean_names()
+# View cleaned column names
+colnames(foodgroups.LPA)
+
+# Rename the column using base R
+names(foodgroups.LPA)[names(foodgroups.LPA) == "gdqs_fg_numeric"] <- "foodgroup"
+colnames(foodgroups.LPA)
+
+#clean NAs
+foodgroups.LPA_clean <- foodgroups.LPA %>% filter(!is.na(foodgroup))
+#reanme to original name
+foodgroups.LPA<- foodgroups.LPA_clean
+
+
+# Loop through food groups 1 to 25 and dynamically create the 'amount' columns
+for(i in 1:25) {
+  foodgroups.LPA <- foodgroups.LPA %>%
+    mutate(!!paste0("amount", i) := case_when(
+      foodgroup == i ~ amount,
+      TRUE ~ 0
+    ))
+}
+
+# Check the result
+head(foodgroups.LPA)
+
+
+##COMBING FOODGROUPS
+#combining FG12 and 14
+#foodgroups.LPA <- foodgroups.LPA  %>%
+  #mutate(amount12and14 = amount12 + amount14)
+#combining FG4 and 6
+#foodgroups.LPA <- foodgroups.LPA  %>%
+  #mutate(amount4and6 = amount4 + amount6)
+#combining FG3 and 5
+#foodgroups.LPA <- foodgroups.LPA  %>%
+  #mutate(amount3and5 = amount3 + amount5)
+
+#combine 5 and 6
+foodgroups.LPA <- foodgroups.LPA  %>%
+  mutate(amount5and6 = amount5 + amount5)
+
+
+#combine 10 and 11
+foodgroups.LPA <- foodgroups.LPA  %>%
+    mutate(amount10and11 = amount10 + amount11)
+
+#ORIGINAL this gives amount per person, 441 observation, sum of the amounts per foodgroup. 
+FG.all <- foodgroups.LPA %>% 
+  dplyr:: select(id, kcal, amount, foodgroup, amount1, amount2, amount3, amount4, amount5, amount6, amount7, amount8, amount9, amount10, amount11, amount12, amount13, amount14,amount15,amount16,amount17,amount18,amount19,amount20,amount21,amount22,amount23,amount24,amount25,amount5and6, amount10and11)
+
+
+#CHANGES IN FOODGROUPS: this gives amount per person, 441 observation, sum of the amounts per foodgroup. 
+#FG.all <- foodgroups.LPA %>% 
+  #dplyr:: select(id, Kcal.x, Amount, Foodgroup, amount1, amount2,  amount7, amount8, amount9, amount10, amount11,  amount13,  amount12and14, amount4and6 , amount3and5)
+
+summarized_data <- FG.all %>%
+  group_by(id) %>%
+  summarise(
+    across(starts_with("amount"), sum, .names = "sum_{.col}"),
+    across(.fns = ~ .[1], .cols = -starts_with("amount"))
+  )
+
+
+
+```
+
+
+
+```{r step 2 classify the food groups based on non-consumers WRA, echo=FALSE}
+
+    #step2. Prepare Data
+#part 1 step 2: transforming continuous to categorical variables. 
+
+#Classification based on https://onlinelibrary.wiley.com/doi/10.1002/ijc.32769
+#Source above provides 3 classification options: 
+#1. foodgroups with % nonconsumers less than 10% (for me 43 or less non consumers)--> below or above the median
+#2. foodgroups with nonconsumers between 10 and 50% (between 43 and 216) --> categorised in a three-level variable: nonconsumers and below or above the median among consumers
+#3. foodgroups with nonconsumers equal or higher than 50% (more than 216 non consumers)-->  dichotomised in consumers and nonconsumers
+
+
+# Count the total number of IDs (or rows) in the dataset
+total_ids <- nrow(summarized_data)
+
+# Dynamically calculate the 10% and 50% thresholds based on the total number of IDs
+threshold_10_percent <- ceiling(0.10 * total_ids) # 10% threshold
+threshold_50_percent <- ceiling(0.50 * total_ids) # 50% threshold
+
+# Count occurrences of non-consumers (0s) for each column, treating NAs as non-consumers
+non_consumers <- sapply(summarized_data, function(column) sum(column == 0, na.rm = TRUE))
+
+# Create a data frame from the results
+non_consumers_df <- data.frame(foodgroup = names(non_consumers), NonConsumers = non_consumers)
+
+
+##graph
+
+
+# Count the total number of IDs (or rows) in the dataset
+total_ids <- nrow(summarized_data)
+
+# Count occurrences of non-consumers (0s) for each column, treating NAs as non-consumers
+non_consumers <- sapply(summarized_data, function(column) sum(column == 0, na.rm = TRUE))
+
+# Create a data frame from the results
+non_consumers_df <- data.frame(foodgroup = names(non_consumers), NonConsumers = non_consumers)
+
+# Calculate the percentage of consumers for each food group
+non_consumers_df <- non_consumers_df %>%
+  mutate(Consumers = total_ids - NonConsumers,
+         PercentConsumers = (Consumers / total_ids) * 100)
+
+# Visualize the percentage of consumers per food group
+ggplot(non_consumers_df, aes(x = foodgroup, y = PercentConsumers)) +
+  geom_bar(stat = "identity", fill = "skyblue") +
+  labs(title = "Percentage of Consumers per Food Group",
+       x = "Food Group",
+       y = "Percentage of Consumers (%)") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+
+# Classify each food group based on the number of non-consumers using dynamic thresholds
+non_consumers_df$Classification <- sapply(non_consumers_df$NonConsumers, function(count) {
+  if (is.na(count)) {
+    NA
+  } else if (count <= threshold_10_percent) { 
+    "Option 1" # Below or above the median
+  } else if (count <= threshold_50_percent) {
+    "Option 2" # Non-consumers, below or above the median among consumers
+  } else {
+    "Option 3" # Consumers and non-consumers
+  }
+})
+
+# View the resulting data frame
+head(non_consumers_df)
+
+
+
+
+```
+
+
+
+```{r step 3: assign foodgroup categorize at ID level 0,1,2, echo=FALSE}
+
+
+
+# Initialize the classification columns in summarized_data
+for (i in 1:nrow(non_consumers_df)) {
+  group <- non_consumers_df$foodgroup[i]
+  classification <- non_consumers_df$Classification[i]
+  
+  if (is.na(classification)) {
+    summarized_data[[paste(group, "cat", sep = "_")]] <- NA
+  } else if (classification == "Option 1") {
+    median_value <- median(summarized_data[[group]][summarized_data[[group]] != 0], na.rm = TRUE)
+    summarized_data[[paste(group, "cat", sep = "_")]] <- ifelse(is.na(summarized_data[[group]]), NA, ifelse(summarized_data[[group]] > median_value, 1, 0))
+  } else if (classification == "Option 2") {
+    median_value <- median(summarized_data[[group]][summarized_data[[group]] != 0], na.rm = TRUE)
+    summarized_data[[paste(group, "cat", sep = "_")]] <- ifelse(is.na(summarized_data[[group]]), NA, ifelse(summarized_data[[group]] == 0, 0, ifelse(summarized_data[[group]] > median_value, 2, 1)))
+  } else if (classification == "Option 3") {
+    summarized_data[[paste(group, "cat", sep = "_")]] <- ifelse(is.na(summarized_data[[group]]), NA, ifelse(summarized_data[[group]] == 0, 0, 1))
+  }
+}
+
+# Print the updated summarized_data with classification columns
+print(summarized_data)
+
+
+# Replace the sum_amount and corresponding category columns with the corresponding food group names
+names(summarized_data)[names(summarized_data) == "sum_amount1"] <- "citrus_fruits_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount1_cat"] <- "citrus_fruits"
+
+names(summarized_data)[names(summarized_data) == "sum_amount2"] <- "deep_orange_fruits_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount2_cat"] <- "deep_orange_fruits"
+
+names(summarized_data)[names(summarized_data) == "sum_amount3"] <- "other_fruits_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount3_cat"] <- "other_fruits"
+
+names(summarized_data)[names(summarized_data) == "sum_amount4"] <- "dark_green_leafy_vegetables_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount4_cat"] <- "dark_green_leafy_vegetables"
+
+names(summarized_data)[names(summarized_data) == "sum_amount5"] <- "cruciferous_vegetables_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount5_cat"] <- "cruciferous_vegetables"
+
+names(summarized_data)[names(summarized_data) == "sum_amount6"] <- "deep_orange_vegetables_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount6_cat"] <- "deep_orange_vegetables"
+
+names(summarized_data)[names(summarized_data) == "sum_amount7"] <- "other_vegetables_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount7_cat"] <- "other_vegetables"
+
+names(summarized_data)[names(summarized_data) == "sum_amount8"] <- "legumes_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount8_cat"] <- "legumes"
+
+names(summarized_data)[names(summarized_data) == "sum_amount9"] <- "deep_orange_tubers_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount9_cat"] <- "deep_orange_tubers"
+
+names(summarized_data)[names(summarized_data) == "sum_amount10"] <- "nuts_and_seeds_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount10_cat"] <- "nuts_and_seeds"
+
+names(summarized_data)[names(summarized_data) == "sum_amount11"] <- "whole_grains_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount11_cat"] <- "whole_grains"
+
+names(summarized_data)[names(summarized_data) == "sum_amount12"] <- "liquid_oils_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount12_cat"] <- "liquid_oils"
+
+names(summarized_data)[names(summarized_data) == "sum_amount13"] <- "fish_and_shellfish_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount13_cat"] <- "fish_and_shellfish"
+
+names(summarized_data)[names(summarized_data) == "sum_amount14"] <- "poultry_and_game_meat_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount14_cat"] <- "poultry_and_game_meat"
+
+names(summarized_data)[names(summarized_data) == "sum_amount15"] <- "low_fat_dairy_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount15_cat"] <- "low_fat_dairy"
+
+names(summarized_data)[names(summarized_data) == "sum_amount16"] <- "eggs_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount16_cat"] <- "eggs"
+
+names(summarized_data)[names(summarized_data) == "sum_amount17"] <- "high_fat_dairy_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount17_cat"] <- "high_fat_dairy"
+
+names(summarized_data)[names(summarized_data) == "sum_amount18"] <- "red_meat_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount18_cat"] <- "red_meat"
+
+names(summarized_data)[names(summarized_data) == "sum_amount19"] <- "processed_meat_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount19_cat"] <- "processed_meat"
+
+names(summarized_data)[names(summarized_data) == "sum_amount20"] <- "refined_grains_and_baked_goods_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount20_cat"] <- "refined_grains_and_baked_goods"
+
+names(summarized_data)[names(summarized_data) == "sum_amount21"] <- "sweets_and_ice_cream_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount21_cat"] <- "sweets_and_ice_cream"
+
+names(summarized_data)[names(summarized_data) == "sum_amount22"] <- "sugar_sweetened_beverages_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount22_cat"] <- "sugar_sweetened_beverages"
+
+names(summarized_data)[names(summarized_data) == "sum_amount23"] <- "juice_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount23_cat"] <- "juice"
+
+names(summarized_data)[names(summarized_data) == "sum_amount24"] <- "white_roots_and_tubers_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount24_cat"] <- "white_roots_and_tubers"
+
+names(summarized_data)[names(summarized_data) == "sum_amount25"] <- "purchased_deep_fried_foods_sum"
+names(summarized_data)[names(summarized_data) == "sum_amount25_cat"] <- "purchased_deep_fried_foods"
+
+names(summarized_data)[names(summarized_data) == "sum_amount5and6_cat"] <- "cruciferous-and-deep-orange-vegetables"
+names(summarized_data)[names(summarized_data) == "sum_amount10and11_cat"] <- "nuts-and-seeds-and-wholegrains"
+
+```
+
+```{r Step 4:  1 day PA z-score first SAC, echo=FALSE, results='hide', warning=FALSE, message=FALSE} 
+
+
+
+
+
+# Remove columns 2 through 25
+pa_data_a <- pa_data_a %>%
+  dplyr::select(-c(2:25))
+
+```
+
+
+```{r step4: run LCA first making the categories into factors, echo=FALSE}
+  
+
+#make into a data file >> file needed for latent gold 
+#summarized_data <- left_join(summarized_data, RC24_v3_Dem_with_gdqs, by = "id")
+#write.csv(summarized_data, file = "summarized_data_corrected_versionallgdqs.cvs", row.names = FALSE)
+#str(summarized_data)
+
+
+# Merge with demographics data
+summarized_data <- left_join(summarized_data, RC24_v3_Dem_with_gdqs_a, by = "id")
+
+# Merge PA & MPA Data with `summarized_data`
+
+# Strip and convert to numeric in both datasets
+summarized_data$id <- as.numeric(gsub("^[ai]_", "", summarized_data$id))
+pa_data_a$id <- as.numeric(gsub("^[ai]_", "", pa_data_a$id))
+
+# Then join
+summarized_data <- left_join(summarized_data, pa_data_a, by = "id")
+
+
+# Check if transformation worked
+head(summarized_data$id)
+
+setwd("/Users/stevengillis/KatiePHD/Dietary_PatternsV2")
+# Save final dataset for LatentGold
+output_csv_path <- "WRA/summarized_data_corrected_versionagdqs.csv"
+write.csv(summarized_data, file = output_csv_path, row.names = FALSE)
+
+# Check structure
+str(summarized_data)
+
+# Print confirmation
+print(paste("Final dataset saved at:", output_csv_path))
+```
+
+
+
+
+
+```{r #descriptive table of variables for check, echo=FALSE}
+
+# Load the dataset
+summarized_data <- read.csv("WRA+SAC/summarized_data_corrected_versionallgdqs.csv")
+library(tidyverse)
+library(openxlsx)
+
+# Filter out rows with missing participant_type
+summarized_data <- summarized_data %>% filter(!is.na(participant_type))
+
+# Step 1: Calculate total N per group
+n_summary <- summarized_data %>%
+  count(participant_type, name = "Value") %>%
+  pivot_wider(names_from = participant_type, values_from = Value) %>%
+  mutate(Variable = "All Variables", Metric = "Total N") %>%
+  dplyr::select(Variable, Metric, everything())
+
+# Step 2: Initialize main summary table
+summary_table <- data.frame()
+
+# Step 3: Loop through variables
+for (var in names(summarized_data)) {
+  if (var != "id") {
+    
+    col_data <- summarized_data[[var]]
+    
+    if (is.numeric(col_data)) {
+      temp <- summarized_data %>%
+        group_by(participant_type) %>%
+        summarise(
+          Mean = round(mean(.data[[var]], na.rm = TRUE), 2),
+          SD = round(sd(.data[[var]], na.rm = TRUE), 2),
+          Min = round(min(.data[[var]], na.rm = TRUE), 2),
+          Max = round(max(.data[[var]], na.rm = TRUE), 2),
+          Missing = sum(is.na(.data[[var]])),
+          .groups = "drop"
+        ) %>%
+        pivot_longer(-participant_type, names_to = "Metric", values_to = "Value") %>%
+        pivot_wider(names_from = participant_type, values_from = Value) %>%
+        mutate(Variable = var) %>%
+        dplyr::select(Variable, Metric, everything())
+      
+      summary_table <- bind_rows(summary_table, temp)
+      
+    } else {
+      temp <- summarized_data %>%
+        group_by(participant_type) %>%
+        summarise(
+          Count = sum(!is.na(.data[[var]])),
+          Missing = sum(is.na(.data[[var]])),
+          .groups = "drop"
+        ) %>%
+        pivot_longer(-participant_type, names_to = "Metric", values_to = "Value") %>%
+        pivot_wider(names_from = participant_type, values_from = Value) %>%
+        mutate(Variable = var) %>%
+        dplyr::select(Variable, Metric, everything())
+      
+      summary_table <- bind_rows(summary_table, temp)
+    }
+  }
+}
+
+# Step 4: Combine N row with summary table
+final_summary <- bind_rows(n_summary, summary_table)
+
+# Step 5: Save to Excel
+wb <- createWorkbook()
+addWorksheet(wb, "Descriptive Summary")
+writeData(wb, sheet = "Descriptive Summary", final_summary)
+
+saveWorkbook(wb, "WRA+SAC/descriptive_summary_combined.xlsx", overwrite = TRUE)
+
+cat("✅ Summary table with total counts saved successfully.\n")
+
+
+library(tidyverse)
+library(openxlsx)
+
+# Load main dataset
+summarized_data <- read.csv("WRA+SAC/summarized_data_corrected_versionallgdqs.csv")
+
+# Load food group stats table from your previous step
+food_stats <- read.csv("food_group_statistics.csv")
+
+# Filter out rows with missing participant_type
+summarized_data <- summarized_data %>% filter(!is.na(participant_type))
+
+# Variable groups
+cat_vars1 <- c("participant_type", "city", "ethnicity", "school_education",
+               "occupation", "marital_status", "living_situation", "HH_type",
+               "household_exp", "sex", "bmi_class")
+
+cont_vars1 <- c( "dependent_children_HH", "people_living_HH",
+                "age", "weight", "height")
+
+cont_vars2 <- c("Kcal", "Protein", "Fat", "CHO", "Fibre", "Calcium", "Iron", "Zinc", "Retinol",
+                "B.carotene", "rae_ug", "RAE", "Thiamin", "Riboflavin", "VitB6", "VitB12", "VitD", 
+                "VitC", "Folate", "Niacin", "PA_calcium", "PA_iron", "PA_zinc", "PA_thiamin", 
+                "PA_riboflavin", "PA_vitb6", "PA_vitb12", "PA_vitc", "PA_folate", "PA_niacin", 
+                "PA_rae", "MPA", "GDQS.y", "GDQS_plus", "GDQS_minus")
+
+cat_vars2 <- c("GDQS_category")
+
+# ================================
+# Function to summarize continuous variables
+summarize_continuous <- function(df, var) {
+  df %>%
+    group_by(participant_type) %>%
+    summarise(
+  Mean = round(mean(.data[[var]], na.rm = TRUE), 2),
+  SD = round(sd(.data[[var]], na.rm = TRUE), 2),
+  Median = round(median(.data[[var]], na.rm = TRUE), 2),
+  IQR = round(IQR(.data[[var]], na.rm = TRUE), 2),
+  Min = if (all(is.na(.data[[var]]))) NA else round(min(.data[[var]], na.rm = TRUE), 2),
+  Max = if (all(is.na(.data[[var]]))) NA else round(max(.data[[var]], na.rm = TRUE), 2),
+  Missing = sum(is.na(.data[[var]])),
+  .groups = "drop"
+) %>%
+pivot_longer(-participant_type, names_to = "Metric", values_to = "Value") %>%
+pivot_wider(names_from = participant_type, values_from = Value) %>%
+mutate(Variable = var) %>%
+dplyr::select(Variable, Metric, everything()) %>%
+mutate(across(where(is.numeric), as.character)) 
+}
+
+# Function to summarize categorical variables
+summarize_categorical <- function(df, var) {
+  df %>%
+    group_by(participant_type, value = as.character(.data[[var]])) %>%
+    summarise(n = n(), .groups = "drop") %>%
+    group_by(participant_type) %>%
+    mutate(pct = round(100 * n / sum(n), 1)) %>%
+    unite("Value", n, pct, sep = " (") %>%
+    mutate(Value = paste0(Value, "%)")) %>%
+    pivot_wider(names_from = participant_type, values_from = Value) %>%
+    mutate(Variable = var, Level = value) %>%
+    dplyr::select(Variable, Level, everything())
+
+}
+
+# ================================
+# Table 1: Demographics & Anthropometrics
+table1 <- bind_rows(
+  map_dfr(cont_vars1, ~summarize_continuous(summarized_data, .x)),
+  map_dfr(cat_vars1, ~summarize_categorical(summarized_data, .x))
+)
+
+# Table 2: Nutrient Intake
+table2 <- bind_rows(
+  map_dfr(cont_vars2, ~summarize_continuous(summarized_data, .x)),
+  map_dfr(cat_vars2, ~summarize_categorical(summarized_data, .x))
+)
+
+# ================================
+# Write all to Excel workbook
+wb <- createWorkbook()
+addWorksheet(wb, "Demographics & Anthropometrics")
+addWorksheet(wb, "Nutrient Intake")
+addWorksheet(wb, "Food Groups")
+
+writeData(wb, "Demographics & Anthropometrics", table1)
+writeData(wb, "Nutrient Intake", table2)
+writeData(wb, "Food Groups", food_stats)
+
+saveWorkbook(wb, "WRA+SAC/descriptive_tables_split.xlsx", overwrite = TRUE)
+
+cat("✅ Descriptive tables saved successfully with 3 sheets.\n")
+
+
+
+
+
+```
+
+```{r #post-hoc, echo=FALSE}
+#stop("Execution stopped before long computations. Remove this line to continue.")
+
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(gtsummary)
+library(flextable)
+library(officer)
+library(writexl)
+
+#DP model chosen was: Model3_kcal_3res.lgf 
+#output for step 3 in Latentgold (DP classification): S3_WRA_C3_kcal.csv
+
+# Define file path
+file_path <- "WRA/S3_WRA_C3_kcal.csv"
+
+# Read file with comma-space delimiter
+#df <- read_delim(file_path, delim = ", ", trim_ws = TRUE)
+df <- read_csv(file_path)  # Most LatentGold .dat files are standard CSVs
+
+
+glimpse(df)
+summary(df)
+
+
+# Clean cluster column
+df <- df %>%
+  mutate(`Cluster#` = trimws(as.character(`Cluster#`)),   # Remove whitespace
+         cluster = as.factor(`Cluster#`))                 # Convert to factor
+
+# Check value counts
+table(df$cluster)
+
+summary_tbl  <- df %>%
+  #mutate(cluster = as.factor("Cluster#")) %>%  # Change 'Class' to the actual column name
+  select(cluster, age, city, ethnicity, school_education, occupation, marital_status,dependent_children_HH, living_situation, people_living_HH, HH_type, household_exp, weight, height, MDDW_score, MDDW_met) %>%
+  tbl_summary(by = cluster, missing = "ifany") %>%
+  add_overall(last = TRUE) %>%    
+  add_p() %>%
+  modify_header(label ~ "**Variable**") %>%
+  bold_labels()
+
+summary_tbl  
+
+summary_tbl %>%
+  as_flex_table() %>%
+  save_as_docx(path = "WRA_cluster_summary.docx")
+
+
+# Convert summary to a regular data frame
+summary_df <- summary_tbl %>% as_tibble()
+
+# Save as Excel file
+write_xlsx(summary_df, path = "WRA_cluster_summary.xlsx")
+
+
+# Define food group columns
+food_group_cols <- c("citrus_fruits_sum", "deep_orange_fruits_sum", "other_fruits_sum", "dark_green_leafy_vegetables_sum",
+                     "cruciferous_vegetables_sum", "deep_orange_vegetables_sum", "other_vegetables_sum", "legumes_sum",
+                     "deep_orange_tubers_sum", "nuts_and_seeds_sum", "whole_grains_sum", "liquid_oils_sum", 
+                     "fish_and_shellfish_sum", "poultry_and_game_meat_sum", "low_fat_dairy_sum", "eggs_sum", "high_fat_dairy_sum", 
+                     "red_meat_sum", "processed_meat_sum", "refined_grains_and_baked_goods_sum", "sweets_and_ice_cream_sum", 
+                     "sugar_sweetened_beverages_sum", "juice_sum", "white_roots_and_tubers_sum", "purchased_deep_fried_foods_sum")
+
+gdqs_summary_all <- df %>%
+  select(cluster, all_of(food_group_cols)) %>%
+  pivot_longer(-cluster, names_to = "food_group", values_to = "intake") %>%
+  filter(!is.na(intake)) %>%
+  group_by(cluster, food_group) %>%
+  summarise(
+    n = n(),
+    consumers = sum(intake > 0),
+    percent_consumers = round(100 * consumers / n, 1),
+    mean = round(mean(intake), 2),
+    sd = round(sd(intake), 2),
+    median = round(median(intake), 2),
+    IQR = paste0(round(quantile(intake, 0.25), 2), "–", round(quantile(intake, 0.75), 2)),
+    min = round(min(intake), 2),
+    max = round(max(intake), 2),
+    normality = case_when(
+      n < 3 ~ "too few cases",
+      sd(intake) == 0 ~ "identical values",
+      TRUE ~ tryCatch(
+        {
+          pval <- shapiro.test(intake)$p.value
+          ifelse(pval >= 0.05, "normal", "not-normal")
+        },
+        error = function(e) "error"
+      )
+    ),
+    .groups = "drop"
+  )
+
+# Save to Excel
+write_xlsx(gdqs_summary_all, path = "WRA_cluster_GDQS_summary_all_participants_with_pct_consumers.xlsx")
+
+
+
+# Prepare long-format data including 0s (non-consumers)
+gdqs_long <- df %>%
+  select(cluster, all_of(food_group_cols)) %>%
+  pivot_longer(-cluster, names_to = "food_group", values_to = "intake") %>%
+  filter(!is.na(intake))  # keep 0s, remove only NAs
+
+pdf("WRA_cluster_GDQS_histograms_QQplots_ALL.pdf", width = 10, height = 6)
+
+for (grp in unique(gdqs_long$food_group)) {
+  for (cl in unique(gdqs_long$cluster)) {
+    
+    data_subset <- gdqs_long %>%
+      filter(food_group == grp, cluster == cl)
+    
+    if (nrow(data_subset) >= 3) {
+      # Histogram
+      p_hist <- ggplot(data_subset, aes(x = intake)) +
+        geom_histogram(bins = 20, fill = "lightblue", color = "black") +
+        labs(title = paste("Histogram:", grp, "- Cluster", cl),
+             x = "Intake", y = "Count") +
+        theme_minimal()
+      
+      print(p_hist)
+      
+      # Q-Q plot
+      p_qq <- ggplot(data_subset, aes(sample = intake)) +
+        stat_qq() +
+        stat_qq_line() +
+        labs(title = paste("Q-Q Plot:", grp, "- Cluster", cl)) +
+        theme_minimal()
+      
+      print(p_qq)
+    }
+  }
+}
+
+dev.off()
+
+
+##top5 food items per GDQS food group
+
+
+```
+add chunk: #all_variables summary by cluster and total S2: 
+post hoc tables for all variables (ses, anthro, diet_quality, nutrient_quality). Variables defined in variablelabels excel file saved here: C:\Users\AylinK01\OneDrive - FrieslandCampina\AfricaNutrition\Project 2 cross sectional survey\Results\Dietary_Patterns\variablelabels.xlsx
+
+same output tables as above chunk 
+
+```{r all_variables summary by cluster and total S2 , echo=FALSE}
+
+# Load variable labels to identify relevant variables
+library(readxl)
+library(tidyverse)
+library(gtsummary)
+library(flextable)
+
+library(writexl)
+
+
+# Define file path
+file_path <- "WRA/S3_WRA_C3_kcal.csv"
+#input file for step 3 
+
+# Read file with comma-space delimiter
+#df <- read_delim(file_path, delim = ", ", trim_ws = TRUE)
+df <- read_csv(file_path)  # Most LatentGold .dat files are standard CSVs
+
+file_path <- "variablelabels.xlsx"
+metadata <- read_excel(file_path)
+
+# Clean up cluster variable
+df <- df %>%
+  mutate(cluster = as.factor(trimws(as.character(`Cluster#`))))
+
+
+
+# --- Identify continuous and categorical variables ---
+continuous_vars <- metadata %>%
+  filter(type == "continuous") %>%
+  pull(variable)
+
+categorical_vars <- metadata %>%
+  filter(type == "categorical") %>%
+  pull(variable)
+
+# Ensure all are present in the data
+continuous_vars <- intersect(continuous_vars, names(df))
+categorical_vars <- intersect(categorical_vars, names(df))
+
+
+#
+# ============================check====================================== 
+metadata_vars <- metadata$variable
+
+# 2. Column names in your df
+df_vars <- colnames(df)
+
+# 3. Find which metadata variables actually exist in the df
+existing_vars <- metadata_vars[metadata_vars %in% df_vars]
+
+# 4. Optional: Print missing ones to console
+missing_vars <- setdiff(metadata_vars, df_vars)
+if (length(missing_vars) > 0) {
+  message("❌ Variables in metadata but missing in df:")
+  print(missing_vars)
+}
+
+# 5. Now filter your df to include only the valid metadata variables (plus cluster)
+df_filtered <- df %>%
+  select(all_of(c("Cluster#", existing_vars))) %>%
+  rename(cluster = `Cluster#`)  # Clean cluster variable for later use
+
+# ==========================================================================
+# 🟢 1. Long Summary Table with Normality + Total (like GDQS_summary_with_normality)
+# ==========================================================================
+
+long_summary <- df %>%
+  select(cluster, all_of(continuous_vars)) %>%
+  pivot_longer(-cluster, names_to = "variable", values_to = "value") %>%
+  filter(!is.na(value)) %>%
+  group_by(cluster, variable) %>%
+  summarise(
+    n = n(),
+    mean = round(mean(value), 2),
+    sd = round(sd(value), 2),
+    median = round(median(value), 2),
+    IQR = paste0(round(quantile(value, 0.25), 2), "–", round(quantile(value, 0.75), 2)),
+    min = round(min(value), 2),
+    max = round(max(value), 2),
+    normality = case_when(
+      n < 3 ~ "too few cases",
+      sd(value) == 0 ~ "identical values",
+      TRUE ~ tryCatch(
+        {
+          pval <- shapiro.test(value)$p.value
+          ifelse(pval >= 0.05, "normal", "not-normal")
+        },
+        error = function(e) "error"
+      )
+    ),
+    .groups = "drop"
+  )
+
+# Add total
+long_total <- df %>%
+  select(all_of(continuous_vars)) %>%
+  pivot_longer(everything(), names_to = "variable", values_to = "value") %>%
+  filter(!is.na(value)) %>%
+  group_by(variable) %>%
+  summarise(
+    cluster = "Total",
+    n = n(),
+    mean = round(mean(value), 2),
+    sd = round(sd(value), 2),
+    median = round(median(value), 2),
+    IQR = paste0(round(quantile(value, 0.25), 2), "–", round(quantile(value, 0.75), 2)),
+    min = round(min(value), 2),
+    max = round(max(value), 2),
+    normality = case_when(
+      n < 3 ~ "too few cases",
+      sd(value) == 0 ~ "identical values",
+      TRUE ~ tryCatch(
+        {
+          pval <- shapiro.test(value)$p.value
+          ifelse(pval >= 0.05, "normal", "not-normal")
+        },
+        error = function(e) "error"
+      )
+    ),
+    .groups = "drop"
+  )
+
+# Combine
+variable_cluster_summary <- bind_rows(long_summary, long_total)
+write_xlsx(variable_cluster_summary, "SAC_cluster_variable_summary_with_normality_and_total.xlsx")
+
+# ==========================================================================
+# 🟢 2. Wide-format mean ± SD + Kruskal-Wallis P-values (like GDQS_summary_mean_sd_wide_with_p)
+# ==========================================================================
+
+mean_sd_wide <- df %>%
+  select(cluster, all_of(continuous_vars)) %>%
+  pivot_longer(-cluster, names_to = "variable", values_to = "value") %>%
+  group_by(cluster, variable) %>%
+  summarise(
+    mean = round(mean(value, na.rm = TRUE), 1),
+    sd = round(sd(value, na.rm = TRUE), 1),
+    .groups = "drop"
+  ) %>%
+  mutate(cluster = paste0("Cluster ", cluster)) %>%
+  mutate(mean_sd = paste0(mean, " ± ", sd)) %>%
+  select(-mean, -sd) %>%
+  pivot_wider(names_from = cluster, values_from = mean_sd)
+
+# Add total column
+total_summary <- df %>%
+  select(all_of(continuous_vars)) %>%
+  pivot_longer(everything(), names_to = "variable", values_to = "value") %>%
+  group_by(variable) %>%
+  summarise(
+    Total = paste0(round(mean(value, na.rm = TRUE), 1), " ± ", round(sd(value, na.rm = TRUE), 1)),
+    .groups = "drop"
+  )
+
+# Compute Kruskal-Wallis p-values
+kruskal_p <- df %>%
+  select(cluster, all_of(continuous_vars)) %>%
+  pivot_longer(-cluster, names_to = "variable", values_to = "value") %>%
+  group_by(variable) %>%
+  summarise(
+    p_value = tryCatch(
+      round(kruskal.test(value ~ as.factor(cluster))$p.value, 3),
+      error = function(e) NA_real_
+    ),
+    .groups = "drop"
+  )
+
+# Combine all
+summary_wide_final <- mean_sd_wide %>%
+  left_join(total_summary, by = "variable") %>%
+  left_join(kruskal_p, by = "variable") %>%
+  relocate(variable, .before = everything()) %>%
+  arrange(variable)
+
+write_xlsx(summary_wide_final, "variable_summary_mean_sd_wide_with_p.xlsx")
+
+
+
+
+```
+
+
+Step 3 analysis and formatting of output tables (1-6)
+input table: C:\Users\AylinK01\OneDrive - FrieslandCampina\AfricaNutrition\Project 2 cross sectional survey\Results\Dietary_Patterns\WRA\DP_results_WRA_3Clkcaladjusted_NC.xlsx
+
+
+add chunk 2: table 1 FG per day g/intake
+add chunk: table 2 SES
+add chunk: table 3 diet and nutrient adeqaucy 
+add chunk: table 4 anthro
+add chunk: table 5 fg_cat
+add chunk: table 6 cv ses
+
+
+input table: C:\Users\AylinK01\OneDrive - FrieslandCampina\AfricaNutrition\Project 2 cross sectional survey\Results\Dietary_Patterns\WRA\DP_results_WRA_3Clkcaladjusted_NC.xlsx
+
+note: different n for cluster sizes and total, needed for sd calculations from se
+n1 <- 279
+n2 <- 80
+n3 <- 76
+n_total <- 435
+
+
+    ```{r radar chart of food groups, include=TRUE}
+library(readxl)
+library(fmsb)
+library(dplyr)
+library(tidyr)
+library(stringr)
+
+library(readxl)
+library(fmsb)
+library(dplyr)
+library(tidyr)
+library(stringr)
+
+# Define file paths
+#file_path <- "C:\\Users\\AylinK01\\OneDrive - FrieslandCampina\\AfricaNutrition\\Project 2 cross sectional #survey\\Results\\Dietary_Patterns\\WRA\\DP_results_WRA_3Clkcaladjusted_NC.xlsx"
+#output_folder <- "C:\\Users\\AylinK01\\OneDrive - FrieslandCampina\\AfricaNutrition\\Project 2 cross sectional #survey\\Results\\Dietary_Patterns\\WRA"
+
+# Get the directory of the current script or working directory
+# If running in RStudio, this will be the working directory
+base_dir <- getwd()
+
+# Build paths relative to the current directory
+file_path <- file.path(base_dir, "WRA", "DP_results_WRA_3Clkcaladjusted_NC.xlsx")
+output_folder <- file.path(base_dir, "WRA")
+
+# Check if file exists before reading
+if (!file.exists(file_path)) {
+  stop("The expected file was not found: ", file_path)
+}
+
+# Read the Excel file
+library(readxl)
+wra_data <- read_excel(file_path)
+
+# Create output folder if it doesn't exist
+if (!dir.exists(output_folder)) {
+  dir.create(output_folder, recursive = TRUE)
+}
+
+# Load data
+wra_data <- read_excel(file_path, sheet = "WRA-V")
+
+# Define conditions
+conditions <- c("2C_kcal", "3C_kcal", "4C_kcal")
+
+# Define colors per condition
+cluster_colors <- list(
+  `2C_kcal` = c("red", "blue"),
+  `3C_kcal` = c("red", "blue", "green"),
+  `4C_kcal` = c("red", "blue", "green", "purple")
+)
+
+# Loop through each condition
+for (cond in conditions) {
+  
+  # Find columns related to current condition
+  cluster_cols <- grep(paste0("^", cond, "_WRA Cluster[0-9]+$"), names(wra_data), value = TRUE)
+  if (length(cluster_cols) == 0) next  # Skip if no columns
+  
+  # Prepare radar data
+  radar_data <- wra_data %>%
+    dplyr::select(Profile, all_of(cluster_cols)) %>%
+    rename_with(~ gsub("WRA Cluster ", "Cluster ", .x), .cols = -Profile) %>%
+    drop_na()
+
+  radar_matrix <- radar_data %>%
+    column_to_rownames("Profile") %>%
+    t() %>%
+    as.data.frame()
+
+  # Filter only profile terms ending in _1 or _2
+  cols_to_keep <- grep("(_1|_2)$", names(radar_matrix), value = TRUE)
+  radar_matrix_filtered <- radar_matrix[, cols_to_keep]
+
+  # Add max and min rows
+  radar_matrix_filtered <- rbind(
+    rep(1, ncol(radar_matrix_filtered)),
+    rep(0, ncol(radar_matrix_filtered)),
+    radar_matrix_filtered
+  )
+
+  # Define colors
+  colors_border <- cluster_colors[[cond]]
+  colors_fill <- adjustcolor(colors_border, alpha.f = 0.25)
+
+  # Build output file path
+  output_file <- file.path(output_folder, paste0("Radar_", cond, ".png"))
+
+# Open PNG device
+png(filename = output_file, width = 3000, height = 2000, res = 250)
+
+# Plot radar chart
+radarchart(
+  radar_matrix_filtered,
+  axistype = 1,
+  pcol = colors_border,
+  pfcol = colors_fill,
+  plwd = 2,
+  plty = 1,
+  cglcol = "grey",
+  cglty = 1,
+  axislabcol = "grey20",
+  caxislabels = seq(0, 1, 0.25),
+  vlcex = 0.6,     # <-- Push labels outward # Shrinks label font significantly
+  title = paste("Dietary Pattern –", cond, "(only _1 and _2)")
+)
+
+legend(
+  "topright",
+  legend = rownames(radar_matrix_filtered)[3:(2 + length(colors_border))],
+  bty = "n",
+  pch = 20,
+  col = colors_border,
+  text.col = "black",
+  cex = 0.7 #text in lgend smaller
+)
+
+# Close PNG device
+dev.off()
+
+}
+
+
+    ```
+    
+    
+    
+    ```{r table 1 FG per day g/intake, include=FALSE}
+
+library(readxl)
+library(dplyr)
+library(stringr)
+library(glue)
+library(flextable)
+library(officer)
+
+# === 1. Load data ===
+file_path <- "WRA/DP_results_WRA_3Clkcaladjusted_NC.xlsx"
+
+# set the exact column headers you want
+desired_names <- c(
+  "Food group",
+  "Cluster1_Mean intake (g/day)",
+  "Cluster1_SD",
+  "Cluster2_Mean intake (g/day)",
+  "Cluster2_SD",
+  "Cluster3_Mean intake (g/day)",
+  "Cluster3_SD",
+  "Total_Mean intake (g/day)",
+  "Total_SD",
+  "Wald",
+  "p-value"
+)
+
+df <- read_excel(file_path, sheet = "3FGgdayd")
+
+# force names (prevents ...5/...7 suffixes)
+if (ncol(df) != length(desired_names)) {
+  stop("Column count (", ncol(df), ") doesn't match expected (", length(desired_names), ").")
+}
+names(df) <- desired_names
+
+# === 2. Cluster sizes (for SE to SD conversion) ===
+n1 <- 279
+n2 <- 80
+n3 <- 76
+n_total <- 435
+
+# === 3. Clean labels: rename "mean" rows to "Variable (mean ± sd)" ===
+clean_labels <- character(nrow(df))
+
+for (i in seq_len(nrow(df))) {
+  current_val <- df$`Food group`[i]
+  above_val   <- if (i > 1) df$`Food group`[i - 1] else NA
+
+  if (!is.na(current_val) && str_to_lower(current_val) == "mean") {
+    label <- above_val |>
+      str_replace_all("_", " ") |>
+      str_squish() |>
+      str_to_sentence()
+    clean_labels[i] <- paste0(label, " (mean ± sd)")
+  } else {
+    clean_labels[i] <- current_val
+  }
+}
+df$`Food group` <- clean_labels
+
+# === 4. Remove summary rows ===
+df_cleaned <- df %>%
+  filter(!str_detect(str_to_lower(`Food group`), "_sum$"))
+
+# === 5. Format numbers ===
+format_number_vec <- function(x) {
+  sapply(x, function(val) {
+    if (is.na(val)) return(NA)
+    if (val >= 100) return(round(val, 0))
+    if (val >= 10)  return(round(val, 1))
+    round(val, 1)
+  })
+}
+
+# === 6. Rename to tidy names then coerce "." -> NA -> numeric ===
+df_cleaned <- df_cleaned %>%
+  rename(
+    Mean1   = `Cluster1_Mean intake (g/day)`,
+    SE1     = Cluster1_SD,
+    Mean2   = `Cluster2_Mean intake (g/day)`,
+    SE2     = Cluster2_SD,
+    Mean3   = `Cluster3_Mean intake (g/day)`,
+    SE3     = Cluster3_SD,
+    MeanTot = `Total_Mean intake (g/day)`,
+    SETot   = Total_SD
+  ) %>%
+  mutate(
+    across(c(Mean1, SE1, Mean2, SE2, Mean3, SE3, MeanTot, SETot),
+           ~ na_if(as.character(.x), ".")),
+    across(c(Mean1, SE1, Mean2, SE2, Mean3, SE3, MeanTot, SETot),
+           as.numeric)
+  )
+
+# === 7. Convert SE to SD ===
+df_cleaned <- df_cleaned %>%
+  mutate(
+    SD1   = SE1 * sqrt(n1),
+    SD2   = SE2 * sqrt(n2),
+    SD3   = SE3 * sqrt(n3),
+    SDTot = SETot * sqrt(n_total)
+  )
+
+# === 7b. Ensure test stats are numeric ===
+df_cleaned <- df_cleaned %>%
+  mutate(
+    Wald     = as.numeric(Wald),
+    `p-value` = as.numeric(`p-value`)
+  )
+
+# === 8. Format final table ===
+df_final <- df_cleaned %>%
+  mutate(
+    Food_Group = `Food group`,
+    Cluster1 = glue("{format_number_vec(Mean1)} ± {format_number_vec(SD1)}"),
+    Cluster2 = glue("{format_number_vec(Mean2)} ± {format_number_vec(SD2)}"),
+    Cluster3 = glue("{format_number_vec(Mean3)} ± {format_number_vec(SD3)}"),
+    Total    = glue("{format_number_vec(MeanTot)} ± {format_number_vec(SDTot)}"),
+    `Wald (p-value)` = ifelse(
+      is.na(Wald),
+      "",
+      glue("{round(Wald)} ({format.pval(as.numeric(`p-value`), digits = 2, eps = 0.001)})")
+    )
+  ) %>%
+  dplyr::select(Food_Group, Cluster1, Cluster2, Cluster3, Total, `Wald (p-value)`)
+
+# === 9. Create flextable ===
+ft <- df_final %>%
+  flextable() %>%
+  fontsize(size = 10, part = "all") %>%
+  autofit()
+
+# === 10. Export ===
+output_path <- "WRA/output_LatenGold/DP_results_WRA_Table1.docx"
+
+read_docx() %>%
+  body_add_flextable(ft) %>%
+  print(target = output_path)
+
+ 
+   
+   
+   
+    ```
+    
+    
+```{r table 2 SES, include=FALSE}
+
+library(readxl)
+library(dplyr)
+library(glue)
+library(stringr)
+library(flextable)
+library(officer)
+
+# === 1. Load data ===
+file_path <- "WRA/DP_results_WRA_3Clkcaladjusted_NC.xlsx"
+df <- read_excel(file_path, sheet = "2SEDd")
+
+# === 2. Format decimal rules ===
+format_number_vec <- function(x) {
+  sapply(x, function(val) {
+    if (is.na(val)) return(NA)
+    if (val >= 100) return(round(val, 0))
+    if (val >= 10) return(round(val, 1))
+    if (val >= 1) return(round(val, 1))
+    return(round(val, 2))
+  })
+}
+
+format_percent <- function(x) {
+  sapply(x, function(val) {
+    if (is.na(val)) return(NA)
+    val <- val * 100
+    if (val >= 1) return(round(val, 0))       # whole number
+    return(round(val, 1))                     # one decimal if <1%
+  })
+}
+
+# === 3. Reconstruct Label column ===
+clean_labels <- character(nrow(df))
+current_label <- NA
+
+for (i in seq_len(nrow(df))) {
+  val <- df$...1[i]
+  
+  if (!is.na(val) && !str_detect(val, "^[0-9]+$") && !str_detect(val, "(?i)^mean$")) {
+    current_label <- val
+    clean_labels[i] <- val
+  } else if (!is.na(val) && str_detect(val, "^[0-9]+$")) {
+    clean_labels[i] <- paste0(current_label, "_", val)
+  } else if (!is.na(val) && str_detect(val, "(?i)^mean$")) {
+    clean_labels[i] <- current_label
+  } else {
+    clean_labels[i] <- current_label
+  }
+}
+df$Label <- clean_labels
+
+# === 4. Flag continuous rows (those containing Mean rows) ===
+df$is_continuous <- df$...1 == "Mean"
+
+# === 5. Split datasets ===
+df_cont <- df %>% filter(is_continuous)
+df_cat  <- df %>% filter(!is_continuous)
+
+# === 6. Format CONTINUOUS: Convert SE → SD ===
+n1 <- 279
+n2 <- 80
+n3 <- 76
+n_total <- 435
+
+df_cont <- df_cont %>%
+  rename(
+    Mean1   = Cluster1,
+    SE1     = Cluster1_SD,
+    Mean2   = Cluster2,
+    SE2     = Cluster2_SD,
+    Mean3   = Cluster3,
+    SE3     = Cluster3_SD,
+    MeanTot = Total,
+    SETot   = Total_SD
+  ) %>%
+  mutate(
+    across(c(Mean1, SE1, Mean2, SE2, Mean3, SE3, MeanTot, SETot), as.numeric),
+    
+    SD1 = SE1 * sqrt(n1),
+    SD2 = SE2 * sqrt(n2),
+    SD3 = SE3 * sqrt(n3),
+    SDT = SETot * sqrt(n_total),
+    
+    Cluster1 = glue("{format_number_vec(Mean1)} ± {format_number_vec(SD1)}"),
+    Cluster2 = glue("{format_number_vec(Mean2)} ± {format_number_vec(SD2)}"),
+    Cluster3 = glue("{format_number_vec(Mean3)} ± {format_number_vec(SD3)}"),
+    Total    = glue("{format_number_vec(MeanTot)} ± {format_number_vec(SDT)}"),
+    
+    `Wald (p-value)` = ifelse(
+      is.na(Wald), "", 
+      glue("{round(as.numeric(Wald), 0)} ({format.pval(as.numeric(`p-value`), digits = 2, eps = 0.001)})")
+    ),
+    
+    Label = paste0(Label, " (mean ± sd)")
+  ) %>%
+  dplyr::select(Label, Cluster1, Cluster2, Cluster3, Total, `Wald (p-value)`)
+
+# === 7. Format CATEGORICAL: Convert SE → 95% CI ===
+cat_labels <- character(nrow(df_cat))
+current_cat <- NA
+
+for (i in seq_len(nrow(df_cat))) {
+  val <- df_cat$`...1`[i]
+  if (!is.na(val) && !str_detect(val, "^[0-9]+$")) {
+    current_cat <- val
+    cat_labels[i] <- paste0(current_cat, " (% with 95% CI)")
+  } else if (!is.na(val) && str_detect(val, "^[0-9]+$")) {
+    cat_labels[i] <- paste0(current_cat, "_", val, " (% with 95% CI)")
+  } else {
+    cat_labels[i] <- current_cat
+  }
+}
+df_cat$Label <- cat_labels
+
+df_cat <- df_cat %>%
+  rename(
+    Mean1   = Cluster1,
+    SE1     = Cluster1_SD,
+    Mean2   = Cluster2,
+    SE2     = Cluster2_SD,
+    Mean3   = Cluster3,
+    SE3     = Cluster3_SD,
+    MeanTot = Total,
+    SETot   = Total_SD
+  ) %>%
+  mutate(across(c(Mean1, SE1, Mean2, SE2, Mean3, SE3, MeanTot, SETot), as.numeric)) %>%
+  mutate(
+    Cluster1 = glue("{format_percent(Mean1)} ({format_percent(Mean1 - 1.96 * SE1)}–{format_percent(Mean1 + 1.96 * SE1)})"),
+    Cluster2 = glue("{format_percent(Mean2)} ({format_percent(Mean2 - 1.96 * SE2)}–{format_percent(Mean2 + 1.96 * SE2)})"),
+    Cluster3 = glue("{format_percent(Mean3)} ({format_percent(Mean3 - 1.96 * SE3)}–{format_percent(Mean3 + 1.96 * SE3)})"),
+    Total    = glue("{format_percent(MeanTot)} ({format_percent(MeanTot - 1.96 * SETot)}–{format_percent(MeanTot + 1.96 * SETot)})"),
+    
+    `Wald (p-value)` = ifelse(
+      is.na(Wald), "", 
+      glue("{round(as.numeric(Wald), 0)} ({format.pval(as.numeric(`p-value`), digits = 2, eps = 0.001)})")
+    )
+  ) %>%
+  dplyr::select(Label, Cluster1, Cluster2, Cluster3, Total, `Wald (p-value)`)
+
+# === 8. Combine Tables ===
+df_table <- bind_rows(df_cont, df_cat)
+
+# === 9. Create and Save Word Table ===
+ft <- df_table %>%
+  flextable() %>%
+  fontsize(size = 10, part = "all") %>%
+  autofit()
+
+output_path <- "WRA/output_LatenGold/DP_results_WRA_Table2.docx"
+
+read_docx() %>%
+  body_add_flextable(ft) %>%
+  print(target = output_path)
+
+ 
+ 
+```
+
+fro GDQS_category  and MMDW_category you need to rename variable label manually i.e. GDQS_category_variablelabel... 
+
+    ```{r table 3 diet and nutrient adeqaucy , include=FALSE}
+library(readxl)
+library(dplyr)
+library(glue)
+library(stringr)
+library(flextable)
+library(officer)
+
+# 1. Load data
+file_path <- "WRA/DP_results_WRA_3Clkcaladjusted_NC.xlsx"
+df <- read_excel(file_path, sheet = "4aDAd_bch")
+
+# 2. Format helpers
+format_number_vec <- function(x) {
+  sapply(x, function(val) {
+    if (is.na(val)) return(NA)
+    if (val >= 100) return(round(val, 0))
+    if (val >= 10)  return(round(val, 1))
+    if (val >= 1)   return(round(val, 1))
+    return(round(val, 2))
+  })
+}
+
+format_percent <- function(x) {
+  sapply(x, function(val) {
+    if (is.na(val)) return(NA)
+    val <- val * 100
+    if (val >= 1) return(round(val, 0))
+    return(round(val, 1))
+  })
+}
+
+# 3. Reconstruct labels
+clean_labels <- character(nrow(df))
+current_label <- NA
+
+for (i in seq_len(nrow(df))) {
+  val <- df$...1[i]
+  if (!is.na(val) && !str_detect(val, "^[0-9]+$") && !str_detect(val, "(?i)^mean$")) {
+    current_label <- val
+    clean_labels[i] <- val
+  } else if (!is.na(val) && str_detect(val, "^[0-9]+$")) {
+    clean_labels[i] <- paste0(current_label, "_", val)
+  } else if (!is.na(val) && str_detect(val, "(?i)^mean$")) {
+    clean_labels[i] <- current_label
+  } else {
+    clean_labels[i] <- current_label
+  }
+}
+df$Label <- clean_labels
+
+# 4. Flag continuous rows
+df$is_continuous <- df$...1 == "Mean"
+
+# 5. Split
+df_cont <- df %>% filter(is_continuous)
+df_cat  <- df %>% filter(!is_continuous & (str_starts(Label, "GDQS_category_") | str_starts(Label, "MMDW_category_")))
+
+# 6. Format continuous (SE shown, not converted to SD)
+# === 6. Format CONTINUOUS (calculate SD from SE) ===
+n1 <- 279
+n2 <- 80
+n3 <- 76
+n_total <- 435
+
+df_cont <- df_cont %>%
+  rename(
+    Mean1   = Cluster1,
+    SE1     = Cluster1_SD,
+    Mean2   = Cluster2,
+    SE2     = Cluster2_SD,
+    Mean3   = Cluster3,
+    SE3     = Cluster3_SD,
+    MeanTot = Total,
+    SETot   = Total_SD
+  ) %>%
+  mutate(
+    across(c(Mean1, SE1, Mean2, SE2, Mean3, SE3, MeanTot, SETot), as.numeric),
+    
+    SD1 = SE1 * sqrt(n1),
+    SD2 = SE2 * sqrt(n2),
+    SD3 = SE3 * sqrt(n3),
+    SDT = SETot * sqrt(n_total),
+    
+    Cluster1 = glue("{format_number_vec(Mean1)} ± {format_number_vec(SD1)}"),
+    Cluster2 = glue("{format_number_vec(Mean2)} ± {format_number_vec(SD2)}"),
+    Cluster3 = glue("{format_number_vec(Mean3)} ± {format_number_vec(SD3)}"),
+    Total    = glue("{format_number_vec(MeanTot)} ± {format_number_vec(SDT)}"),
+    
+    `Wald (p-value)` = ifelse(
+      is.na(Wald), "", 
+      glue("{round(as.numeric(Wald), 0)} ({format.pval(as.numeric(`p-value`), digits = 2, eps = 0.001)})")
+    ),
+    
+    Label = paste0(Label, " (mean ± sd)")
+  ) %>%
+  dplyr::select(Label, Cluster1, Cluster2, Cluster3, Total, `Wald (p-value)`)
+
+
+
+# 7. Format categorical (CI from SE)
+
+df_cat <- df_cat %>%
+  rename(
+    Mean1   = Cluster1,
+    SE1     = Cluster1_SD,
+    Mean2   = Cluster2,
+    SE2     = Cluster2_SD,
+    Mean3   = Cluster3,
+    SE3     = Cluster3_SD,
+    MeanTot = Total,
+    SETot   = Total_SD
+  ) %>%
+  mutate(across(c(Mean1, SE1, Mean2, SE2, Mean3, SE3, MeanTot, SETot), as.numeric)) %>%
+  mutate(
+    Cluster1 = glue("{format_percent(Mean1)} ({format_percent(Mean1 - 1.96 * SE1)}–{format_percent(Mean1 + 1.96 * SE1)})"),
+    Cluster2 = glue("{format_percent(Mean2)} ({format_percent(Mean2 - 1.96 * SE2)}–{format_percent(Mean2 + 1.96 * SE2)})"),
+    Cluster3 = glue("{format_percent(Mean3)} ({format_percent(Mean3 - 1.96 * SE3)}–{format_percent(Mean3 + 1.96 * SE3)})"),
+    Total    = glue("{format_percent(MeanTot)} ({format_percent(MeanTot - 1.96 * SETot)}–{format_percent(MeanTot + 1.96 * SETot)})"),
+   
+    `Wald (p-value)` = ifelse(
+      is.na(Wald), "",
+      glue("{round(as.numeric(Wald), 0)} ({format.pval(as.numeric(`p-value`), digits = 2, eps = 0.001)})")
+    )
+  ) %>%
+  dplyr::select(Label, Cluster1, Cluster2, Cluster3, Total, `Wald (p-value)`)# 8. Combine tables
+df_table <- bind_rows(df_cont, df_cat)
+
+# 9. Format and save to Word
+ft <- df_table %>%
+  flextable() %>%
+  fontsize(size = 10, part = "all") %>%
+  autofit()
+
+output_path <- "WRA/output_LatenGold/DP_results_WRA_Table3.docx"
+
+read_docx() %>%
+  body_add_flextable(ft) %>%
+  print(target = output_path)
+
+
+
+    ```
+            
+labels still not working well
+    
+    ```{r table 4 anthro, include=FALSE}  
+    
+library(readxl)
+library(dplyr)
+library(stringr)
+library(glue)
+library(flextable)
+library(officer)
+
+# 1. Load Excel data
+file_path <- "WRA/DP_results_WRA_3Clkcaladjusted_NC.xlsx"
+df <- read_excel(file_path, sheet = "2Anthrod")
+
+# 2. Decimal formatters
+format_number_vec <- function(x) {
+  sapply(x, function(val) {
+    if (is.na(val)) return(NA)
+    if (val >= 100) return(round(val))
+    if (val >= 10)  return(round(val, 1))
+    if (val >= 1)   return(round(val, 1))
+    return(round(val, 2))
+  })
+}
+
+format_percent <- function(x) {
+  sapply(x, function(val) {
+    if (is.na(val)) return(NA)
+    val <- val * 100
+    if (val >= 1) return(round(val))
+    return(round(val, 1))
+  })
+}
+
+# 3. Fix label column: propagate label above each "Mean" row
+# 3. Fix label column: if row is "Mean", use label from the row above
+# 3. Reconstruct Label column: assign proper labels using previous row for "Mean"
+df$Label <- NA_character_
+current_label <- NA
+
+for (i in seq_len(nrow(df))) {
+  val <- df$...1[i]
+
+  if (!is.na(val) && tolower(val) == "mean") {
+    # Use current_label for mean rows
+    if (!is.na(current_label)) {
+      df$Label[i] <- paste0(current_label, " (mean ± sd)")
+    } else {
+      df$Label[i] <- "Unknown (mean ± sd)"  # fallback
+    }
+  } else if (!is.na(val) && !str_detect(val, "^[0-9]+$")) {
+    current_label <- val
+    df$Label[i] <- paste0(val, " (% with 95% CI)")
+  } else {
+    df$Label[i] <- NA_character_
+  }
+}
+
+
+
+df$is_continuous <- tolower(df$...1) == "mean"
+
+
+# 4. Sample sizes
+n1 <- 279; n2 <- 80; n3 <- 76
+n_total <- n1 + n2 + n3
+
+# 5. Split
+df_cont <- df %>% filter(is_continuous)
+df_cat  <- df %>% filter(!is_continuous)
+
+# 6. CONTINUOUS: Convert SE → SD and format
+df_cont <- df_cont %>%
+  rename(
+    Mean1   = Cluster1,
+    SE1     = Cluster1_SD,
+    Mean2   = Cluster2,
+    SE2     = Cluster2_SD,
+    Mean3   = Cluster3,
+    SE3     = Cluster3_SD,
+    MeanTot = Total,
+    SETot   = Total_SD
+  ) %>%
+  mutate(
+    across(c(Mean1, SE1, Mean2, SE2, Mean3, SE3, MeanTot, SETot), as.numeric),
+   
+    SD1 = SE1 * sqrt(n1),
+    SD2 = SE2 * sqrt(n2),
+    SD3 = SE3 * sqrt(n3),
+    SDT = SETot * sqrt(n_total),
+   
+    Cluster1 = glue("{format_number_vec(Mean1)} ± {format_number_vec(SD1)}"),
+    Cluster2 = glue("{format_number_vec(Mean2)} ± {format_number_vec(SD2)}"),
+    Cluster3 = glue("{format_number_vec(Mean3)} ± {format_number_vec(SD3)}"),
+    Total    = glue("{format_number_vec(MeanTot)} ± {format_number_vec(SDT)}"),
+   
+    `Wald (p-value)` = ifelse(
+      is.na(Wald), "",
+      glue("{round(as.numeric(Wald), 0)} ({format.pval(as.numeric(`p-value`), digits = 2, eps = 0.001)})")
+    ),
+   
+    Label = paste0(Label, " (mean ± sd)")
+  ) %>%
+  dplyr::select(Label, Cluster1, Cluster2, Cluster3, Total, `Wald (p-value)`)
+
+# 7. CATEGORICAL: Use 95% CI instead of ±sd
+df_cat <- df_cat %>%
+  rename(
+    Mean1 = Cluster1, SE1 = `Cluster1_SD`,
+    Mean2 = Cluster2, SE2 = `Cluster2_SD`,
+    Mean3 = Cluster3, SE3 = `Cluster3_SD`,
+    MeanTot = Total,  SETot = Total_SD
+  ) %>%
+  mutate(across(everything(), as.numeric)) %>%
+  mutate(
+    Cluster1 = glue("{format_percent(Mean1)}% ({format_percent(Mean1 - 1.96 * SE1)}–{format_percent(Mean1 + 1.96 * SE1)})"),
+    Cluster2 = glue("{format_percent(Mean2)}% ({format_percent(Mean2 - 1.96 * SE2)}–{format_percent(Mean2 + 1.96 * SE2)})"),
+    Cluster3 = glue("{format_percent(Mean3)}% ({format_percent(Mean3 - 1.96 * SE3)}–{format_percent(Mean3 + 1.96 * SE3)})"),
+    Total    = glue("{format_percent(MeanTot)}% ({format_percent(MeanTot - 1.96 * SETot)}–{format_percent(MeanTot + 1.96 * SETot)})"),
+    `Wald (p-value)` = ifelse(is.na(Wald), "", glue("{round(Wald)} ({format.pval(`p-value`, digits = 2, eps = 0.001)})")),
+    Label = paste0(Label, " (% with 95% CI)")
+  ) %>%
+  dplyr::select(Label, Cluster1, Cluster2, Cluster3, Total, `Wald (p-value)`)
+
+# 8. Combine
+df_table5 <- bind_rows(df_cont, df_cat)
+
+# 9. Output
+ft5 <- df_table5 %>%
+  flextable() %>%
+  fontsize(size = 10, part = "all") %>%
+  autofit()
+
+output_path <- "WRA/output_LatenGold/DP_results_WRA_Table4.docx"
+
+read_docx() %>%
+  body_add_flextable(ft5) %>%
+  print(target = output_path)
+
+    
+    ```
+    
+```{r table 5 fg_cat, include=FALSE}
+library(readxl)
+library(dplyr)
+library(stringr)
+library(glue)
+library(flextable)
+library(officer)
+
+# 1. Load data
+file_path <- "WRA/DP_results_WRA_3Clkcaladjusted_NC.xlsx"
+df <- read_excel(file_path, sheet = "fg_cat_d_ml")
+
+# 2. Format percent values with your logic
+format_percent <- function(x) {
+  sapply(x, function(val) {
+    if (is.na(val)) return(NA)
+    val <- val * 100
+    if (val >= 1) return(round(val, 0))    # whole number for ≥ 1%
+    return(round(val, 1))                  # one decimal for < 1%
+  })
+}
+
+# 3. Reconstruct labels
+clean_labels <- character(nrow(df))
+current_label <- NA
+
+for (i in seq_len(nrow(df))) {
+  val <- df$...1[i]
+  if (!is.na(val) && !str_detect(val, "^[0-9]+$") && !str_detect(val, "(?i)^mean$")) {
+    current_label <- val
+    clean_labels[i] <- val
+  } else if (!is.na(val) && str_detect(val, "^[0-9]+$")) {
+    clean_labels[i] <- paste0(current_label, "_", val)
+  } else {
+    clean_labels[i] <- current_label
+  }
+}
+
+df$Label <- clean_labels
+
+# 4. Rename variables
+df_cat <- df %>%
+  rename(
+    Mean1   = Cluster1,
+    SE1     = `s.e....3`,
+    Mean2   = Cluster2,
+    SE2     = `s.e....5`,
+    Mean3   = Cluster3,
+    SE3     = `s.e....7`,
+    MeanTot = Overall,
+    SETot   = `s.e....9`
+  )
+
+
+# 5. Calculate 95% CI and format %
+# 5) 95% CI + % formatting (robust to prior renames)
+df_cat <- df_cat %>%
+  { 
+    # If Mean*/SE* already exist, keep as-is; otherwise rename now
+    needed <- c("Mean1","SE1","Mean2","SE2","Mean3","SE3","MeanTot","SETot")
+    if (!all(needed %in% names(.))) {
+      se_cols <- grep("^s\\.e", names(.), value = TRUE)   # e.g., s.e....3,5,7,9
+      if (length(se_cols) < 4) stop("Couldn't find four SE columns.")
+      tot_col <- if ("Overall" %in% names(.)) "Overall" else "Total"
+
+      rename(.,
+        Mean1 = Cluster1,
+        Mean2 = Cluster2,
+        Mean3 = Cluster3,
+        MeanTot = all_of(tot_col),
+        SE1 = all_of(se_cols[1]),
+        SE2 = all_of(se_cols[2]),
+        SE3 = all_of(se_cols[3]),
+        SETot = all_of(se_cols[4])
+      )
+    } else .
+  } %>%
+  mutate(
+    across(c(Mean1, SE1, Mean2, SE2, Mean3, SE3, MeanTot, SETot), as.numeric),
+
+    # clamp CI to [0,1] so percentages don't go negative or >100
+    Cluster1 = glue("{format_percent(Mean1)} ({format_percent(pmax(0, Mean1 - 1.96 * SE1))}–{format_percent(pmin(1, Mean1 + 1.96 * SE1))})"),
+    Cluster2 = glue("{format_percent(Mean2)} ({format_percent(pmax(0, Mean2 - 1.96 * SE2))}–{format_percent(pmin(1, Mean2 + 1.96 * SE2))})"),
+    Cluster3 = glue("{format_percent(Mean3)} ({format_percent(pmax(0, Mean3 - 1.96 * SE3))}–{format_percent(pmin(1, Mean3 + 1.96 * SE3))})"),
+    Total    = glue("{format_percent(MeanTot)} ({format_percent(pmax(0, MeanTot - 1.96 * SETot))}–{format_percent(pmin(1, MeanTot + 1.96 * SETot))})"),
+
+    Wald      = suppressWarnings(as.numeric(Wald)),
+    `p-value` = suppressWarnings(as.numeric(`p-value`)),
+    `Wald (p-value)` = ifelse(
+      is.na(Wald), "",
+      glue("{round(Wald)} ({format.pval(`p-value`, digits = 2, eps = 0.001)})")
+    )
+  ) %>%
+  dplyr::select(Label, Cluster1, Cluster2, Cluster3, Total, `Wald (p-value)`)
+# 6. Flextable and export
+ft4 <- df_cat %>%
+  flextable() %>%
+  fontsize(size = 10, part = "all") %>%
+  autofit()
+
+output_path <- "WRA/output_LatenGold/DP_results_WRA_Table5.docx"
+
+read_docx() %>%
+  body_add_flextable(ft4) %>%
+  print(target = output_path)
+
+
+```   
+    
+    
+```{r table 6 cv ses, include=FALSE}    
+    
+# Load required packages
+library(readxl)
+library(dplyr)
+library(tidyr)
+library(stringr)
+library(purrr)
+library(tibble)
+
+# Custom function to compute OR and CI
+calculate_or_ci <- function(estimate, se) {
+  if (is.na(estimate) || is.na(se)) {
+    return(NA_character_)
+  }
+  
+  or <- exp(estimate)
+  lb <- exp(estimate - 1.96 * se)
+  ub <- exp(estimate + 1.96 * se)
+  
+  sprintf("%.2f (%.2f–%.2f)", or, lb, ub)
+}
+
+# Read Excel sheet (adjust path as needed)
+file_path <- "WRA/DP_results_WRA_3Clkcaladjusted_NC.xlsx"
+sheet_name <- "5aSEScv"
+
+raw_data <- read_excel(file_path, sheet = sheet_name, col_names = FALSE)
+
+# Extract covariate labels
+covariates <- raw_data %>%
+  dplyr::select(1:2) %>%
+  rename(category = 1, variable = 2)
+
+# Identify model columns
+model_starts <- grep("Step 3 Model", raw_data[1, ], ignore.case = TRUE)
+
+# Set up list of models
+models <- map(model_starts, ~ {
+  model_name <- as.character(raw_data[1, .x])
+  
+  model_data <- raw_data[-(1:2), c(1, 2, .x + 0:7)]
+  colnames(model_data) <- c("category", "variable",
+                            "cluster1", "se1",
+                            "cluster2", "se2",
+                            "cluster3", "se3",
+                            "wald", "p_value")
+  
+  model_data_clean <- model_data %>%
+    mutate(across(c(cluster1, cluster2, cluster3,
+                    se1, se2, se3,
+                    wald, p_value), as.numeric)) %>%
+    mutate(
+      cluster1_or_ci = map2_chr(cluster1, se1, calculate_or_ci),
+      cluster2_or_ci = map2_chr(cluster2, se2, calculate_or_ci),
+      cluster3_or_ci = map2_chr(cluster3, se3, calculate_or_ci)
+    ) %>%
+   dplyr::select(category, variable,
+           cluster1, cluster1_or_ci,
+           cluster2, cluster2_or_ci,
+           cluster3, cluster3_or_ci,
+           wald, p_value) %>%
+    mutate(model = model_name)
+  
+  return(model_data_clean)
+})
+
+
+# Combine all models into one long table
+final_table <- bind_rows(models) %>%
+  relocate(model, category, variable)
+
+# View result
+print(final_table)
+
+#more formatting
+
+final_table_clean <- final_table %>%
+  filter(!is.na(cluster1)) %>%
+  dplyr::select(
+    model, variable,
+    cluster1_or_ci, cluster2_or_ci, cluster3_or_ci,
+    wald, p_value
+  ) %>%
+  mutate(
+    wald_pval = sprintf("%.2f (%.3f)", wald, p_value)
+  ) %>%
+  dplyr::select(
+    model, variable,
+    cluster1_or_ci, cluster2_or_ci, cluster3_or_ci,
+    wald_pval
+  )
+
+
+# Optionally: save to Word or Excel format using `flextable` or `writexl`
+    
+    # 9. Optional: Save to Word
+output_path <- "WRA/output_LatentGold/DP_results_WRA_Table6.docx"
+
+library(flextable)
+library(officer)
+
+library(flextable)
+library(officer)
+
+# Create the flextable object first
+ft <- flextable::flextable(final_table_clean)
+
+# Define output path
+output_path <- "WRA/output_LatenGold/DP_results_WRA_Table6.docx"
+
+
+# Add table to Word doc and save
+read_docx() %>%
+  body_add_flextable(ft) %>%
+  print(target = output_path)
+
+
+    
+    ```    
+    
+STOP HERE
+
+```{r #SPADE set up, echo=FALSE}
+##make new chunk old 
+##need data in SPADE structure 
+##RC24_v3_Dem_c_na
+##RC24_v3_Dem_a_na
+
+# Load the Excel file from the data folder
+RC24_Dem_all_na <- read_excel("data/RC24_Dem_all_na.xlsx")
+
+#seperating dem (SAC and WRA)
+RC24_Dem_c_na <- RC24_Dem_all_na %>%
+ filter(substr(id,1,1) == "i")
+#names(Dem_c)[1] <- "id"
+
+RC24_Dem_a_na <- RC24_Dem_all_na %>%
+ filter(substr(id,1,1) == "a")
+#names(Dem_c)[1] <- "id"
+
+RC24_Dem_a_na$id <- as.numeric(sub("^a_", "", RC24_Dem_a_na$id))
+RC24_Dem_c_na$id <- as.numeric(sub("^i_", "", RC24_Dem_c_na$id))
+
+names(RC24_Dem_a_na)[names(RC24_Dem_a_na) == "date.x"] <- "mDay"
+RC24_Dem_a_na$mDay <- ifelse(RC24_Dem_a_na$mDay == 44197, 1, 2)
+
+
+names(RC24_Dem_c_na)[names(RC24_Dem_c_na) == "date.x"] <- "mDay"
+RC24_Dem_c_na$mDay <- ifelse(RC24_Dem_c_na$mDay == 44197, 1, 2)
+
+names(RC24_Dem_c_na) <- tolower(names(RC24_Dem_c_na)) #all lower case
+names(RC24_Dem_a_na) <- tolower(names(RC24_Dem_a_na)) #all lower case
+
+# Reorder columns to make mDay the second column
+RC24_LT_a <- RC24_Dem_a_na %>%  dplyr::select(id, mday, sex, age, kcal, protein, fat, cho, fibre, calcium, iron, zinc, thiamin, riboflavin, vitb6, vitb12, vitd, vitc, folate, niacin, rae)
+
+RC24_LT_c <- RC24_Dem_c_na %>% dplyr::select(id, mday, sex, age, kcal, protein, fat, cho, fibre, calcium, iron, zinc, thiamin, riboflavin, vitb6, vitb12, vitd, vitc, folate, niacin, rae)
+
+
+
+#variables in lower case and check 
+names(RC24_LT_c)
+names(RC24_LT_a)
+
+#load requirements
+
+EAR.men <- read.xlsx(paste0("data/EAR_male.xlsx"), sheet=1)
+names(EAR.men)[1] <- "age"
+
+EAR.women <- read.xlsx(paste0("data/EAR_female.xlsx"), sheet=1)
+names(EAR.women)[1] <- "age"
+
+
+#install.packages(SPADE.RIVM)
+#install.packages("gamlss")
+#install.packages("lme4")
+#install.packages("MASS")
+#install.packages("mfp")
+#install.packages("purrr")
+#install.packages("rpart")
+#install.packages("rpart.plot")
+#install.packages("openxlsx")
+#install.packages("survival")
+#install.packages("C:/Users/AylinK01/OneDrive - FrieslandCampina/Admin/SPADE.RIVM_4.1.38.zip",repos = NULL, type = "win.binary")
+
+#open packages 1st
+
+#library(sas7bdat)
+library(openxlsx)
+library(gamlss)
+library(lme4)
+library(MASS)
+library(survival)
+library(mfp)
+library(purrr)
+library(rpart)
+library(rpart.plot)
+library(SPADE.RIVM)
+
+```
+
+Although f.spade.subgroups() in the SPADE R package allows the estimation of usual nutrient intake distributions across subgroups defined by covariates (e.g., sex or education level), it does not support bootstrapping to calculate uncertainty measures such as confidence intervals. This is because the function models subgroup effects within a single pooled regression model, rather than fitting separate models for each subgroup. As a result, the necessary resampling procedures required to capture between- and within-subgroup variability are not implemented. Bootstrapping is only available in the base f.spade() function, which must be run separately for each subgroup. However, in the context of small subgroup sizes—particularly when the number of repeated 24-hour recalls is limited—applying f.spade() individually may lead to unreliable estimates of within-person variance. Therefore, f.spade.subgroups() was used to maximize statistical power and stability across subgroups, with the trade-off that uncertainty could not be formally estimated.
+
+Note iron to be done differently for women!
+
+```{r #SPADE PRE-PORCESSING AND BOOTSTRAPPING, echo=FALSE}
+# --- Load Required Libraries ---
+library(readr)
+library(readxl)
+library(writexl)
+library(dplyr)
+library(stringr)
+library(fs)
+library(glue)
+library(tidyr)
+library(openxlsx)
+library(gamlss)
+library(lme4)
+library(MASS)
+library(survival)
+library(mfp)
+library(purrr)
+library(rpart)
+library(rpart.plot)
+library(SPADE.RIVM)
+
+library(readxl)
+
+
+
+# --- Load Base Data ---
+spade.df <- RC24_LT_a  # WRA preprocessed dietary data
+
+# --- Assign Cluster and Simulate Sex ---
+lg.df <- read_csv("WRA/S3_WRA_C3_kcal.csv")  # update path
+spade.df$edu_level1 <- lg.df$`Cluster#`[match(spade.df$id, lg.df$id)]
+
+set.seed(1234)
+id_sex_map <- spade.df %>%
+  distinct(id, edu_level1) %>%
+  group_by(edu_level1) %>%
+  mutate(sex = rep(1:2, length.out = n())) %>%
+  ungroup()
+
+spade.df <- spade.df %>%
+  select(-sex) %>%
+  left_join(id_sex_map, by = c("id", "edu_level1")) %>%
+  select(id, mday, sex, age, kcal, protein, fat, cho, fibre,
+         calcium, iron, zinc, thiamin, riboflavin, vitb6,
+         vitb12, vitd, vitc, folate, niacin, rae, edu_level1)
+
+# Optional: Save processed data
+write.xlsx(spade.df, "WRA/output_SPADE/spade_WRA.xlsx")
+
+# --- Load EAR Reference Data ---
+EAR.men <- read.xlsx("data/EAR_male.xlsx", sheet = 1)
+names(EAR.men)[1] <- "age"
+EAR.women <- read.xlsx("data/EAR_female.xlsx", sheet = 1)
+names(EAR.women)[1] <- "age"
+
+# --- Set Parameters ---
+n_boot <- 50
+age_classes <- list(age = c(15, 50))
+prb_vec <- c(0.05, 0.10, 0.25, 0.50, 0.75, 0.90, 0.95)
+base_path <- "WRA/output_SPADE"
+nutrients <- c("calcium", "iron", "zinc", "thiamin", "riboflavin",
+               "vitb6", "vitb12", "vitd", "vitc", "folate", "niacin", "rae")
+
+set.seed(29062020)
+ids <- unique(spade.df$id)
+
+# --- Bootstrap Loop ---
+for (nutrient in nutrients) {
+  cat("\n===== Processing nutrient:", nutrient, "=====\n")
+  output_path <- file.path(base_path, paste0(nutrient, "_boot_results"))
+  dir_create(output_path)
+
+  for (b in seq_len(n_boot)) {
+    cat("  ▶ Boot", b, "\n")
+    sampled_ids <- sample(ids, replace = TRUE)
+    boot_data <- bind_rows(lapply(sampled_ids, function(id) spade.df[spade.df$id == id, ]))
+
+    frml_nutr <- as.formula(paste0(nutrient, " ~ fp(age)"))
+    boot_dir <- file.path(output_path, paste0("boot_", b))
+    dir_create(boot_dir)
+
+    tryCatch({
+      f.spade.subgroups(
+        FUN = f.spade,
+        frml.ia = frml_nutr,
+        frml.if = "no.if",
+        data = boot_data,
+        min.age = 15,
+        max.age = 50,
+        EAR.men = list(men = EAR.men),
+        EAR.women = list(women = EAR.women),
+        sex.label = "both",
+        groups.frml = ~ sex + edu_level1,
+        age.classes = age_classes,
+        prb = prb_vec,
+        spade.output.path = boot_dir,
+        seed = 29062020 + b
+      )
+    }, error = function(e) {
+      message("  ❌ Failed boot ", b, ": ", conditionMessage(e))
+    })
+  }
+}
+
+```    
+
+```{r SPADE EXTRACTING AND OUTPUT TABLES, include=FALSE}
+
+# --- Load Libraries ---
+library(readxl)
+library(dplyr)
+library(stringr)
+library(fs)
+library(glue)
+library(tidyr)
+library(readr)
+
+# --- Parameters ---
+base_path <- "WRA/output_SPADE"
+nutrients <- c("calcium", "iron", "zinc", "thiamin", "riboflavin",
+               "vitb6", "vitb12", "vitd", "vitc", "folate", "niacin", "rae")
+
+# --- Extract & Summarize ---
+for (nutrient in nutrients) {
+  cat("\n📦 Extracting:", nutrient, "\n")
+  output_path <- file.path(base_path, paste0(nutrient, "_boot_results"))
+  if (!dir_exists(output_path)) next
+
+  boot_folders <- dir_ls(output_path, type = "directory", recurse = FALSE)
+  all_results <- list()
+  total_vals <- c()
+
+  for (b in seq_along(boot_folders)) {
+    folder <- boot_folders[b]
+    excel_file <- dir_ls(
+      path = file.path(folder, "3_excel_tables"),
+      regexp = "spadeSUB.*\\.xlsx$",
+      type = "file"
+    )
+
+    if (length(excel_file) == 0 || is.na(excel_file[1])) next
+
+    file <- excel_file[1]
+    sheet_names <- excel_sheets(file)
+
+    cluster_sheets <- grep("edu_level1=", sheet_names, value = TRUE)
+    for (sheet in cluster_sheets) {
+      dat <- read_excel(file, sheet = sheet, .name_repair = "minimal")
+      if (!"men.EAR.p" %in% names(dat)) next
+      perc_val <- dat$`men.EAR.p`[1]
+      pattern_id <- as.integer(str_extract(sheet, "\\d+$"))
+
+      all_results[[length(all_results) + 1]] <- data.frame(
+        boot = b,
+        nutrient = nutrient,
+        pattern = pattern_id,
+        perc_below_EAR = perc_val
+      )
+    }
+
+    if ("Total" %in% sheet_names) {
+      dat_total <- read_excel(file, sheet = "Total", .name_repair = "minimal")
+      if ("men.EAR.p" %in% names(dat_total)) {
+        total_vals <- c(total_vals, dat_total$`men.EAR.p`[1])
+      }
+    }
+  }
+
+  if (length(all_results) == 0 && length(total_vals) == 0) {
+    message("⚠ No valid bootstrap data found for ", nutrient)
+    next
+  }
+
+  summary_ci <- if (length(all_results) > 0) {
+    bind_rows(all_results) %>%
+      group_by(nutrient, pattern) %>%
+      summarise(
+        mean_inadequacy = mean(perc_below_EAR, na.rm = TRUE),
+        se = sd(perc_below_EAR, na.rm = TRUE),
+        lower = quantile(perc_below_EAR, 0.025, na.rm = TRUE),
+        upper = quantile(perc_below_EAR, 0.975, na.rm = TRUE),
+        n_boots = n(),
+        .groups = "drop"
+      )
+  } else {
+    tibble()
+  }
+
+  if (length(total_vals) > 0) {
+    total_summary <- tibble(
+      nutrient = nutrient,
+      pattern = 0,
+      mean_inadequacy = mean(total_vals, na.rm = TRUE),
+      se = sd(total_vals, na.rm = TRUE),
+      lower = quantile(total_vals, 0.025, na.rm = TRUE),
+      upper = quantile(total_vals, 0.975, na.rm = TRUE),
+      n_boots = length(total_vals)
+    )
+    summary_ci <- bind_rows(summary_ci, total_summary) %>% arrange(pattern)
+  }
+
+  write.csv(summary_ci,
+            file.path(output_path, paste0(nutrient, "_inadequacy_summary.csv")),
+            row.names = FALSE)
+  cat("✅ Saved summary for:", nutrient, "\n")
+}
+
+# --- Final Table Combination ---
+cat("\n🔄 Combining summaries...\n")
+summary_files <- dir_ls(base_path, regexp = "_inadequacy_summary\\.csv$", recurse = TRUE)
+
+combined_summary <- bind_rows(lapply(summary_files, read_csv)) %>%
+  arrange(nutrient, pattern)
+
+write.csv(combined_summary,
+          file.path(base_path, "summary_all_nutrients.csv"),
+          row.names = FALSE)
+
+cat("✅ Combined summary saved.\n")
+
+# --- Format into Display Table ---
+summary_formatted <- combined_summary %>%
+  mutate(
+    formatted = ifelse(
+      is.na(lower),
+      glue("{round(mean_inadequacy, 1)}%"),
+      glue("{round(mean_inadequacy, 1)}% ({round(lower, 1)}–{round(upper, 1)})")
+    )
+  )
+
+summary_wide <- summary_formatted %>%
+  mutate(pattern = ifelse(pattern == 0, "Total", paste0("Cluster ", pattern))) %>%
+  pivot_wider(
+    id_cols = nutrient,
+    names_from = pattern,
+    values_from = formatted
+  ) %>%
+  select(any_of(c("nutrient", "Cluster 1", "Cluster 2", "Cluster 3", "Total")))
+
+write.csv(summary_wide,
+          file.path(base_path, "formatted_inadequacy_table.csv"),
+          row.names = FALSE)
+
+cat("🎉 Final table saved as formatted_inadequacy_table.csv\n")
+
+```    
+
+
+```{r clear, include=FALSE}
+    # Remove all objects from the environment
+rm(list = ls(envir = globalenv()), envir = globalenv())
+
+# Unload all non-base packages
+pkgs <- setdiff(loadedNamespaces(), c("base", "methods", "utils", "stats", "graphics", "grDevices", "datasets"))
+invisible(lapply(pkgs, function(pkg) try(detach(paste0("package:", pkg), character.only = TRUE, unload = TRUE))))
+
+# Clear plots (if in interactive session with plots)
+if (dev.cur() != 1) dev.off()
+
+# Optional: Clear console (only works in RStudio)
+cat("\014")
+    ```

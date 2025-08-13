@@ -1,0 +1,58 @@
+//LG6.1//
+version = 6.1
+infile 'C:\Users\AylinK01\OneDrive - FrieslandCampina\AfricaNutrition\Project 2 cross sectional survey\Results\Dietary_Patterns\SAC\summarized_data_corrected_versioncgdqs.csv' delim = comma quote = double
+
+
+model
+title 'model 2 kcal + 3 res(1)';
+options
+   maxthreads=8;
+   algorithm 
+      tolerance=1e-08 emtolerance=0.01 emiterations=250 nriterations=50 ;
+   startvalues
+      seed=0 sets=1560 tolerance=1e-05 iterations=250;
+   bayes
+      categorical=1 variances=1 latent=1 poisson=1;
+   montecarlo
+      seed=0 sets=10 replicates=500 tolerance=1e-08
+      allchi2 lldiff alpha=0.05;
+   quadrature  nodes=10;
+   missing  excludeall;
+   output      
+      parameters=effect  betaopts=wl standarderrors profile profile=posterior
+      probmeans=posterior loadings bivariateresiduals classification estimatedvalues=model
+      reorderclasses;
+variables
+   dependent citrus_fruits nominal, deep_orange_fruits nominal, other_fruits nominal,
+      dark_green_leafy_vegetables nominal, other_vegetables nominal, legumes nominal,
+      nuts_and_seeds nominal, liquid_oils nominal, fish_and_shellfish nominal,
+      poultry_and_game_meat nominal, eggs nominal, high_fat_dairy nominal,
+      red_meat nominal, refined_grains_and_baked_goods nominal, sweets_and_ice_cream nominal,
+      sugar_sweetened_beverages nominal, juice nominal, white_roots_and_tubers nominal;
+   independent Kcal;
+   latent
+      Cluster nominal 2;
+equations
+   Cluster <- 1 + Kcal;
+   citrus_fruits <- 1 + Cluster + Kcal;
+   deep_orange_fruits <- 1 + Cluster + Kcal;
+   other_fruits <- 1 + Cluster + Kcal;
+   dark_green_leafy_vegetables <- 1 + Cluster + Kcal;
+   other_vegetables <- 1 + Cluster + Kcal;
+   legumes <- 1 + Cluster + Kcal;
+   nuts_and_seeds <- 1 + Cluster + Kcal;
+   liquid_oils <- 1 + Cluster + Kcal;
+   fish_and_shellfish <- 1 + Cluster + Kcal;
+   poultry_and_game_meat <- 1 + Cluster + Kcal;
+   eggs <- 1 + Cluster + Kcal;
+   high_fat_dairy <- 1 + Cluster + Kcal;
+   red_meat <- 1 + Cluster + Kcal;
+   refined_grains_and_baked_goods <- 1 + Cluster + Kcal;
+   sweets_and_ice_cream <- 1 + Cluster + Kcal;
+   sugar_sweetened_beverages <- 1 + Cluster + Kcal;
+   juice <- 1 + Cluster + Kcal;
+   white_roots_and_tubers <- 1 + Cluster + Kcal;
+    liquid_oils <-> nuts_and_seeds ;
+   red_meat <-> fish_and_shellfish ;
+   sweets_and_ice_cream <-> high_fat_dairy ;
+end model

@@ -1,0 +1,36 @@
+Package: SPADE.RIVM
+Type: Package
+Title: SPADE Statistical Program to Assess Dietary Exposure
+Version: 4.1.52
+Date: 2024-10-12
+Author: Arnold Dekkers, Janneke Verkaik-Kloosterman and Marga Ocke'
+Maintainer: Arnold Dekkers <Arnold.Dekkers@rivm.nl>
+Description: SPADE is an R package for estimating habitual intake distributions
+    based on 2 or more 24h recalls per person.
+    SPADE handles the following types of intakes
+    (1) daily intakes, 1-part model f.spade
+    (2) episodical intakes 2-part model f.spade
+    (3) intakes from dietary supplements, f.spade.supplements
+    (4) episodical intakes with never-consumers, f.spade.neverconsumers
+    (5) intakes from one food source and one dietary supplement, f.spade3
+    (6) intakes of micronutrients from several food sources and-or one fortified
+    food with never-consumers and-or one dietary supplement, f.spade4
+    (7) for all these models dedicated bootstrap versions are provided
+    (8) A wrapper around f.spade, called f.spade.subgroups, which allows to run
+        f.spade for men/women separately together with all levels of one user 
+        defined stratified variable in the data, giving the results for the 
+        totals (per strata) and the strata
+    Actually, SPADE uses only age as covariable but allows survey weights, to
+    take into account day of the week, season, SES etc.
+    Results are reported per age unit or in user-defined age classes.
+    For a full description of SPADE, visit: www.spade.nl or www.rivm.nl/spade
+Depends: R (>= 3.5.0), openxlsx, gamlss, MASS, mfp, rpart, rpart.plot,
+        lme4, purrr
+Encoding: UTF-8
+License: GPL-2
+ByteCompile: true
+URL: http://www.spade.nl/
+Suggests: testthat
+RoxygenNote: 7.3.2
+NeedsCompilation: yes
+Packaged: 2024-12-10 15:08:16 UTC; dekkersa

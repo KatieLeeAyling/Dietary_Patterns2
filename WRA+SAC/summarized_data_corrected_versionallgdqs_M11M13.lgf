@@ -1,0 +1,757 @@
+ data ='C:\Users\AylinK01\OneDrive - FrieslandCampina\AfricaNutrition\Project 2 cross sectional survey\Results\Dietary_Patterns\WRA+SAC\summarized_data_corrected_versionallgdqs.csv' delim = comma quote = double;
+
+model  cluster 1 /
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=429026  nseedboot=429026
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+covariate participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+attr participant_type nominal  ;
+
+end;
+model  cluster 2 /
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=415124  nseedboot=72908
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+covariate participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+attr participant_type nominal  ;
+
+end;
+model  cluster 3 /
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=1545921  nseedboot=457688
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+covariate participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+attr participant_type nominal  ;
+
+end;
+model  cluster 4 /
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=444047  nseedboot=180370
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+covariate participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+attr participant_type nominal  ;
+
+end;
+model  cluster 5 /
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=1548233  nseedboot=484434
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+covariate participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+attr participant_type nominal  ;
+
+end;
+model  cluster 1 /
+  mmncfac=0  cfnde=10 mmnclass=2
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=1228449  nseedboot=382923
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+mlx  0 <- __intercept__;
+groupid participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+
+end;
+model  cluster 2 /
+  mmncfac=0  cfnde=10 mmnclass=2
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=168819  nseedboot=89308
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+mlx  0 <- __intercept__;
+groupid participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+
+end;
+model  cluster 3 /
+  mmncfac=0  cfnde=10 mmnclass=2
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=1856081  nseedboot=349085
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+mlx  0 <- __intercept__;
+groupid participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+
+end;
+model  cluster 4 /
+  mmncfac=0  cfnde=10 mmnclass=2
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=420423  nseedboot=196767
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+mlx  0 <- __intercept__;
+groupid participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+
+end;
+model  cluster 5 /
+  mmncfac=0  cfnde=10 mmnclass=2
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=384578  nseedboot=332888
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+mlx  0 <- __intercept__;
+groupid participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+
+end;
+model:'Model11 CV M3 FGsR, 2 res'  cluster 3 /
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=2194947  nseedboot=371326
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+covariate participant_type;
+resid sweets_and_ice_cream:juice refined_grains_and_baked_goods:white_roots_and_tubers;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+attr participant_type nominal  ;
+
+end;
+model  cluster 4 /
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=198622  nseedboot=25660
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+covariate participant_type;
+resid sweets_and_ice_cream:juice refined_grains_and_baked_goods:white_roots_and_tubers;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+attr participant_type nominal  ;
+
+end;
+model:'Model13 GC M3 FGsR 2 res'  cluster 3 /
+  mmncfac=0  cfnde=10 mmnclass=2
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=1562475  nseedboot=88832
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+mlx  0 <- __intercept__;
+resid sweets_and_ice_cream:juice
+ refined_grains_and_baked_goods:white_roots_and_tubers;
+groupid participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+
+end;
+model  cluster 4 /
+  mmncfac=0  cfnde=10 mmnclass=2
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=1940793  nseedboot=139639
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+mlx  0 <- __intercept__;
+resid sweets_and_ice_cream:juice
+ refined_grains_and_baked_goods:white_roots_and_tubers;
+groupid participant_type;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+
+end;
+model  cluster 3 /
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=2624525  nseedboot=512823
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+covariate participant_type kcal;
+resid sweets_and_ice_cream:juice
+ refined_grains_and_baked_goods:white_roots_and_tubers;
+attr kcal ordinal  ;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+attr participant_type nominal  ;
+
+end;
+model  cluster 3 /
+  mmncfac=0  cfnde=10 mmnclass=2
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=2331167  nseedboot=285640
+  nrand=0
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+covariate kcal;
+mlx  0 <- __intercept__;
+resid sweets_and_ice_cream:juice refined_grains_and_baked_goods:white_roots_and_tubers;
+groupid participant_type;
+attr kcal ordinal  ;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+
+end;
+model  cluster 3 /
+  mmncfac=0  cfnde=10 mmnclass=2
+  maxthreads=8  toler=1e-08  tolem=0.01  tolran=1e-05  bayes=1  bayess2=1  bayeslat=1
+  bayespoi=1
+  iterem=250  iternr=50  itersv=250
+  iterboot=500
+  setsboot=0
+  nseed=0  nseedboot=0
+  nrand=1560
+  usemiss=No
+  sewald=yes  dummy=no
+ outsect=0x00001cb7 outsect2=0x00000010
+ betaopts="wm"
+;
+indicator citrus_fruits deep_orange_fruits other_fruits other_vegetables
+ legumes liquid_oils fish_and_shellfish poultry_and_game_meat eggs
+ high_fat_dairy red_meat processed_meat refined_grains_and_baked_goods
+ sweets_and_ice_cream sugar_sweetened_beverages juice white_roots_and_tubers
+ purchased_deep_fried_foods 'cruciferous-and-deep-orange-vegetables'
+ 'nuts-and-seeds-and-wholegrains';
+covariate kcal;
+mlx  0 <- __intercept__;
+resid sweets_and_ice_cream:juice refined_grains_and_baked_goods:white_roots_and_tubers;
+groupid participant_type;
+attr kcal ordinal  ;
+attr citrus_fruits nominal  ;
+attr deep_orange_fruits nominal  ;
+attr other_fruits nominal  ;
+attr other_vegetables nominal  ;
+attr legumes nominal  ;
+attr liquid_oils nominal  ;
+attr fish_and_shellfish nominal  ;
+attr poultry_and_game_meat nominal  ;
+attr eggs nominal  ;
+attr high_fat_dairy nominal  ;
+attr red_meat nominal  ;
+attr processed_meat nominal  ;
+attr refined_grains_and_baked_goods nominal  ;
+attr sweets_and_ice_cream nominal  ;
+attr sugar_sweetened_beverages nominal  ;
+attr juice nominal  ;
+attr white_roots_and_tubers nominal  ;
+attr purchased_deep_fried_foods nominal  ;
+attr 'cruciferous-and-deep-orange-vegetables' nominal  ;
+attr 'nuts-and-seeds-and-wholegrains' nominal  ;
+
+end;

@@ -1,0 +1,2474 @@
+\=======================================================================
+SPADE.RIVM version 4.1.52                        for  R-4.4.2
+date: 2024, December 10
+ - f.spade3 : added case backtrans.nr = 3 after HI.pseudo is made
+ - f.spade.maxfort 
+   the default value of argument fraction.energy is set to NULL
+   so, this argument can still be used, but by default it is not
+   used. This because the appoach for further calculations is
+   depending on the compount and can be very different
+   (from meeting with Janneke en Arnold)
+ - f.spade3 and f.spade4 
+   the statement to remove all inbetween objects in these two 
+   functions is improved by changing in f.spade3 and f.spade4
+   # removes unintetionally objects with 'results' in their names
+    ls(pat = "su", pos = 1) 
+   into the next lines 4 lines 
+   	# 20241210 This removes res.su, but not res.subgroups!
+	   tmpRm <- ls(pat = "\\.su", pos = 1)
+	   tmpRm <- tmpRm[substring(tmpRm, nchar(tmpRm)-2) == ".su"]
+	   rm.exist(tmpRm)
+	  which removes only objects with name ending with '.su'
+\=======================================================================
+SPADE.RIVM version 4.1.51                        for  R-4.4.1
+date: 2024, October 29
+ - The function f.catSink is added to the NAMESPACE.
+   this function is used in the function f.amounts.table
+   of package SPADE.RIVM.VCP
+\=======================================================================
+SPADE.RIVM version 4.1.50                        for  R-4.4.1
+date: 2024, October 8
+ - f.spade.maxfort gave large differences between the (weighted)
+   observed mean and the mean of the HI's for both weights and 
+   without weights. The error was in f.spade4, where the data
+   in object dt.spade where all the data in case of 
+   fun.name != "spade4". This is repaired in the three lines just
+   before calculating sam.mean (at the moment lines 543-545).
+\=======================================================================
+SPADE.RIVM version 4.1.49                        for  R-4.4.1
+date: 2024, September 5
+ - f.spade.maxfort 
+   * error two time data replaced by dt.spade
+   * if no supplement model is present, calculation 2d
+     i not carried out 
+\=======================================================================
+SPADE.RIVM version 4.1.48                         for  R-4.4.1
+date: 2024, September 5
+ - error in f.spade when checking if the covariables have
+   unique values (reported by Lisa Tostrams).
+   # Check if the covariables are unique for each person
+	  if (!nocovariables){
+		   if (sum(table(table(unique(data[, allVarNames[-1]])$id)) > 1) > 0)
+			    stop("f.spade: not all covariables are unique for each person")
+   changed into
+   # Check if the covariables are unique for each person
+	  if (!nocovariables){
+		   if (sum(ifelse(table(unique(data[, allVarNames[-1]])$id) == 1, 0, 1)) > 0)
+			    stop("f.spade: not all covariables are unique for each person")
+			See JIRA SPAR 206
+	}
+\=======================================================================
+SPADE.RIVM version 4.1.47                          for  R-4.4.1
+date: 2024, August 30
+ - f.spade spade.HI.mean.per.age is changed into spade.HI.AM.page
+ - f.spade4 added argument save.last.spade.ok this argument saves
+   for all parts (multi, never, supp) the appropriate .Last_spade
+   if a part is not present, the list has one element indicating
+   that this part was not in the analysis
+   To speed up the program each part is first saved as
+   last.spade.x.RDS with x = multiple / never / supp
+ - f.spade.multiple and f.spade.neverconsumers are adapted so
+   that their .Last_spade(s) is saved in the corresp. RDS file
+ - f.spade.subgroups is changed
+   .last.spade.list.gender contains men / women lists
+   .last.spade.list exists only if 2nd term in groups.frml
+    and contains the resuls of sex x levels_extra_factor_variable
+ - REFACTORING spade.AM.HI is everywhere changed into spade.HI.AM
+               and spade.AM.HI.page into spade.HI.AM.page
+\=======================================================================
+SPADE.RIVM version 4.1.46                          for  R-4.4.1
+date: 2024, August 29
+  - f.spade3 added argument save.last.spade.ok this argument saves
+    for all 4 parts (part1, part2, part3a and part3b) the .Last_spade
+    in .Last_spade_spade3 
+    also added save of spade.HI.AM and spade.HI.AM.page (per age)
+  - f.spade.subgroups is changed for the construction (DISC) of
+    .last.spade.list.gender (men/women, groups.frml = ~ sex)
+       contains .Last_spade (fun = "spade") or 
+                .last.spade.list.spade3 (fun == "spade3")
+    and of 
+    .last.spade.list ( groups.frml = ~ sex + factor with sex*levels)
+\=======================================================================
+SPADE.RIVM version 4.1.45                          for  R-4.4.1
+date: 2024, August 20
+ - added function spade.news to the NAMESPACE
+ - fraction.energy.name is substituted by numerical vector
+   fraction.energy (default seq(0.05, by = 0.05, to = 0.95)
+   so that in 1 run all the 3 outcomes based on each of these
+   values is produced
+ - argument fraction.energy.name is substiteted by a numerical
+   vector called fraction.energy. This allows to do a lot of
+   simple calculation on the pseudo sample 
+   the check functions (f_check_arguments, f_fun_formula) are 
+   also adapted.
+ - f.spade4 is changed on two places so that the function 
+   works well by using only f.spade4 as well as used by
+   f.spade.maxfort by a correct definition of HI.pseudo.
+\=======================================================================
+SPADE.RIVM version 4.1.44                          for  R-4.4.1
+date: 2024, August 19
+ - f.spade.maxfort (under construction) 
+    * help improved after meeting and corrections with Janneke
+    * the initial check functions are implemented and at the end
+      spade_INFO is printed and also message telling that this  
+      function is stull under construction
+    * assigned HIpsample.maxfort with extra columns for 
+      final calculations
+ - f_check_data adapted for f.spade.maxfort (is close to f.spade4)
+ - f.spade4 
+    * variable name 'tmp' changed into 'dt.pseudo'
+    * get stament used to import the basic info for HI.pseudo,
+      columns 'id' 'age' 'sex' 'spade.weights' 'UL_x' 
+              'MaxDosaSupp_x' 'fraction.energy_x' where x 
+              stands for a compound
+    * In constructing HI.pseudo, the first column is explicitely
+      called "age", if not, this caused an error
+ - f.spade.supplement changed condition 
+   if (!subgroups.ok & !bootstrap.ok)
+   into
+   if (!subgroups.ok & !bootstrap.ok & fun.name == "spade.supplement")
+ - f.spade.subgroups : from now on the coumpound.name should be the
+    name of a column in the data (f.spade4). 
+    If not an error will be given. This is strictly, not necessary
+    but requires some work to make everything working.
+ 
+ - package made under R-4.4.1
+\=======================================================================
+SPADE.RIVM version 4.1.43                          for  R-4.3.3
+date: 2024, July 3
+ - f.spade.subgroups(bootstrap) both functions give an error
+   if FUN = f.spade.neverconsumers or FUN = f.spade.supplement
+   asking the user to use f.spade4 with the corresponding part.
+ - f.spade.maxfort (under construction) 
+   old version inb f.spade.maxfortOLD
+\=======================================================================
+SPADE.RIVM version 4.1.42                          for  R-4.3.3
+date: 2024, May 21
+ f.bootstrap.calc and f.spade.subgroups.bootstrap
+  Error message 
+  ***
+    stop("n.class == 1 is not yet implemented")
+  ***
+ is substituted by a message with clear explanation and an error
+  ***
+		  message("Attention, due to a technical problem in R\n",
+		   "you need to define at least 2 age classes\n",
+			  "e.g. change one age class = c(0, 10) into",
+		   "two age classes = c(0, 5, 10)", 
+     "and use only (0, 10] the first row.")
+		  stop("Only one age class is not yet implemented")
+	 ***
+	 - f.spade only layout changes during the description of the
+	   implementation for the SPADE transfer
+\=======================================================================
+SPADE.RIVM version 4.1.41                           for  R-4.3.3
+date: 2024, April 2
+ - NAMESPADE changed: the functions to export are now 
+                      specified
+\=======================================================================
+SPADE.RIVM version 4.1.40                           for  R-4.3.3
+date: 2024, March 26
+ - TWO changes asked from the scenario project
+ - f.spade : 
+   - for scenario calculations the the transformed (positive) 
+     intake amounts are saved as column "intake.trans"
+     of list item "resid.mfp" in .Last_spade, obviously 
+     only in case save.last.spade.ok = TRUE
+   - in case save.last.spade.ok = TRUE and backtrans.nr == 3
+     the overall mean of the HIs is saved in .Last_spade
+     as item spade.HI.AM
+   - extra: the mean per age of the HIs is saved as
+     as item spade.HI.mean.per.age 
+\=======================================================================
+SPADE.RIVM version 4.1.39                           for  R-4.3.3
+date: 2024, March 19
+ - the help files and comments are changed for the functions
+   f_check_arguments
+   f_check_data
+   f_fun_formula
+   f.spade.bootstrap
+ - zzz.R R version is changed to R-4.3.3
+ - F changed into FALSE and T into TRUE
+\=======================================================================
+SPADE.RIVM version 4.1.38                           for  R-4.3.2
+date: 2024, February 29
+ - f.spade.maxfort has a more detailed help file
+     f.spade.maxfort can now be used in f.spade.bootstrap
+     therefor (small) changes are made in the functions
+     f_check_arguments / f_fun_formula / f_make_spade_INFO
+     f.spade.bootstrap / f.spade.maxfort / f.spade.multiple
+ - f.spade.bootstrap.calc (CHANGE IN OUTPUT 3rd *)
+   * boot.alpha = 0.05 in the code is changed into 
+     boot.alpha = boot.alpha
+   * new parameter only.positive.values.ok = TRUE, but not
+     for maxSupplement table from f.spade.maxfort!
+   * LB[LB < 0] <- 0 is changed into 
+     if (only.positive.values.ok){
+			   lst <- LB < 0 
+			   lst.quant <- !is.na(boot_LB)
+			   if (sum(lst & lst.quant) > 0)
+				   LB [lst & lst.quant] <- boot_LB[lst & lst.quant]
+			   LB [LB < 0] <- 0
+		}
+     which is more accurate
+ - example added to many help descriptions in functions
+   or the example section was removed
+   Attention: these examples are not yet complete and can not
+              be ran as should
+\=======================================================================
+SPADE.RIVM version 4.1.37                           for  R-4.3.2
+date: 2024, February 16
+ - f.spade.maxfort is updated (last update was 2010)
+   - argument seed is added
+   - frml.ia and frml.if accept one formula or vector of formulas
+   - to make f.spade.multiple working, also internally two other
+     arguments are made: frml.ia.multi and frml.if.multi, which
+     consists in c(frml.ia, frml.ia.Energy) and c(frml.if, frml.if.Energy)
+     spade_INFO$frml.ia.multi and spade_INFO$frml.if.multi
+     are needed in f.spade.multiple, but are not printed in the
+     Excel INFO sheet.
+   - arguments are rearranged so that the function specific arguments
+     are followed by the common arguments as in f.spade.(multiple)
+   - LOGBOOK.flnm and DETAILS.flnm are set
+   - f.write.xlsx is updated for f.spade.maxfort
+     special: EAR.names / AI.names / UL.names get the comment
+       -  not possible for f.spade.maxfort
+ - f.spade.maxfort.table is adapted to the new SPADE standards
+   - cat is substituted by f.catSink and wh2pr is set also
+ - f.spade.multiple arguments are rearranged as in f.spade
+ - f.set.output.name : added option f.spade.maxfort gives now
+                       as prefix "spadeMAXFORT_"
+ - the 4 initial functions f_check_arguments / f_check_data / 
+                           f_fun_formula / f_make_spade_INFO
+                           are updated for f.spade.maxfort
+                           
+ - f.test.difference.with.bootstrap
+     is updated so that it handles also the arrays of two 
+     f.spade.bootstrap functions with both only one array.
+     In this case age.class.names = "" and table.names = c("", "")
+     
+   NEW argument save.last.spade.ok
+ - f.spade.neverconsumers / f.spade.multiple / f.spade3 / f.spade4
+   f.spade.supplement have NEW argument >> save.last.spade.ok <<
+   with DEFAULT value FALSE    
+ - f.spade.(subgroups.)bootstrap do not have this argument
+   NOTE: The arguments are now present, BUT it has still to be
+         checked for these functions if the .Last_spade is really
+         saved 
+ 
+ - f.spade.bootstrap added the lines about dt.pop.name
+\=======================================================================
+SPADE.RIVM version 4.1.36                           for  R-4.3.2
+date: 2024, January 29
+ - f.write.xlsx comments and help are more complete
+ - f.spade : 1) new ARGUMENT save.spade.list.ok (default = FALSE)
+                if TRUE .Last_spade is not removed at the end of the function
+                At the beginning, when f.spade calls itself, .Last_spade i
+                removed
+             2) .Last_spade contains also a data frame called resid.mfp
+                with columns id sex age weights resid
+                where resid are the residuals of the mfp model
+ - f.spade.subgroups :  1) new ARGUMENT save.spade.list.ok (default = FALSE)
+                if TRUE two lists of .Last_spade list are generated
+                .last.spade.list.gender (for men / women)
+                .last.spade.list.levels (for sex & second factor)
+   The changes in f.spade and f.spade.subgroups are for the scenario
+   calculations. It enables to make the qq-plot and plot of 
+   the residuals against age inside the scenario oftware.          
+\=======================================================================
+SPADE.RIVM version 4.1.35                           for  R-4.3.2
+date: 2023, November 7
+ - f.spade.subgroups.bootstrap : one debugging statement wasn't
+   removed in the previous version.
+ - SPADE.RIVM build under R-4.3.2 (file zzz is also updated)
+\=======================================================================
+SPADE.RIVM version 4.1.34                           for  R-4.3.1
+date: 2023, October 23
+ - DESCRIPTION file is updated, since MASS is not loaded
+   automatically anymore by package gamlss (version 5.4.20)
+ - first version under R-4.3.1 (file zzz is also updated)
+ - help f_check_arguments is improved with details and examples
+ - f.spade.times is IMPROVED, to guarantee that for each subgroup
+                 in total n.ppa * n.persons is generated
+                 see lines 80-88 (comment) and change code 
+                 test for calcium DNFCSmanual didn't show great
+                 differences
+ - the help files of some SPADE functions are updated for the
+   SPADE 'transfer'
+\=======================================================================
+SPADE.RIVM version 4.1.33                           for  R-4.2.3
+date: 2023, July 18  
+ - f.spade.subgroups : because of a weird error this function
+                       checks now on missing values in y.var.name     
+\=======================================================================
+SPADE.RIVM version 4.1.32                           for  R-4.2.3
+date: 2023, July 11  
+ - f.catSink argument out.name is now used in the right way and
+   if (at default) output.name = NULL, DETAILS.flnm is used.
+   This doesn't cause any change in the SPADE.RIVM output
+ - f.spade.bootstrap.calc
+   Check on EAR and UL > 100% contained a bug for n.class = 1
+   In this case the UL's are named vectors and the check is
+   done as a vector
+\=======================================================================
+SPADE.RIVM version 4.1.31                           for  R-4.2.3
+date: 2023, May 15
+ - f.spade3 : if used by f.spade.subgroups, f.spade3 doesn't restart
+    to write to the DETAILS.txt file, but contiunues appending
+    writing model results
+\=======================================================================
+SPADE.RIVM version 4.1.30                           for  R-4.2.3
+date: 2023, May 11
+ - f.spade3: the summarys of part3a and part3b are now given in
+             DETAILS.flnm (boot3.ok = TRUE, in call part3a of 
+             f.spade was wrong).
+ - f.spade.bootstrap and f.spade.subgroups(.bootstrap):
+     removed options(warn = 2) with all other assignments
+     Reason: usualy only warnings in gamlss for fit of BB
+     where sigma = 10E-4, and this warning is no problem
+ - f.spade : moved check on number of zeroes in case 2-part model
+             moved to f.spade.data.prep, directly on the observations
+             solving a small bug. Check is now directly on y.var.name 
+ - f.spade.subgroups with f.spade4: improved a previous solution
+     changed the name of the total sum of intakes from compound.name 
+     into HIcompound.name in order to have always different sheet
+     names, even when compound.name is equal to one of the compounds 
+     in the analysis.     
+\=======================================================================
+SPADE.RIVM version 4.1.28                           for  R-4.2.3
+date: 2023, May 4
+ - f.spade, f.spade.bootstrap, 
+   f.spade.subgroups and f.spade.subgroups.bootstrap: 
+   BUG: the bootstrap stops if a run doesn't converge, solved now:
+   1) options (warn = 2) (warning becomes then an error) is followed
+      by on.exit(options(warn = warn.old), add = TRUE) and after the 
+      bootstrap it is set back to options(warn = warn.old)
+   2) class(res2)[[1]]!="try-error")  replaced by
+      !inherent(res2, "try-error") etc.
+ - f.spade.maxfort, f.summary.gamlss, f.spade.bootstrap same change
+ - f.spade.boot.calc en f.bootstrap.calc (subgroups): 
+      UL > 100% are changed into UL = 100% (only for EAR.p and UL.p)
+ - f.spade.data.prepare : resolved column selection based on all used
+   variables and omits now "cs1", since this is not a variable
+ - f.compare.excel.tables is update to make the automatic comparison
+   able between a new run of the manual scripts and the old scripts
+   this function can also be ran interacftively (1 table at a run)
+ 
+\=======================================================================
+SPADE.RIVM version 4.1.27                            for  R-4.2.3
+date: 2023, May 1
+ - bug removed in bootstrap loop in functions
+   If a run of f.spade doesn't converge the try still give a valid
+   outcome: NULL. So there is now a double check on try and on is.null
+   after a single bootstrap run.
+   f.spade.bootstrap
+   f.spade.subgroups.bootstrap
+   
+This is not yet checked with use of f.spade3 and f.spade4
+\=======================================================================
+SPADE.RIVM version 4.1.26                            for  R-4.2.3
+date: 2023, April 19 (finished April 24)
+ - f.spade the function mfp uses now directly the survey weights 
+     with argument weights.
+     The previous way was in a special case too rigid at the beginning 
+     and/or at the end. It seems that the within and between variances
+     and so also the backtransformation remain almost the same. 
+     
+See SPADE.RIVM version 4.1.03 for calculations of AI, still to do      
+    >>> This is not yet the case for function f.spade.pseudo.calc <<<
+\=======================================================================
+SPADE.RIVM version 4.1.25                            for  R-4.2.2
+date: 2023, April 3
+ - f.spade.subgroups all tmp.data substituted by data, repair
+                     of bug introduced on March 31 !
+\=======================================================================
+SPADE.RIVM version 4.1.24                            for  R-4.2.2
+date: 2023, March 31
+ - f.spade3 : if f.spade3 is used by subgroups, not only the means
+              are compared, but also the estimated variances for 
+              part1 (non-users) and part2 (users) are reported 
+              with their ratio
+ - f.spade.subgroups : BUG reported number of participants was
+              not correct with grps.frml ~ sex. This is corrected. 
+              The calculations where carried out on the right
+              age range, because the results for ~ sex and sex + bmi2
+              where the same for men and for women in both cases
+\=======================================================================
+SPADE.RIVM version 4.1.23                            for  R-4.2.2
+date: 2023, March 30
+ - f.spade3 : checked without need number of zeroes in supplements
+              for supplements changed in call to f.spade 
+              boot3.ok = TRUE and boot3.ok is checked in f.spade
+ - f.spade :  in the if-statement where the zeroes are checked
+              added boot3.ok = boot3.ok          
+\=======================================================================
+SPADE.RIVM version 4.1.22                            for  R-4.2.2
+date: 2023, March 28
+ - f.spade.subgroups it is possible (e.g. alcohol with only the
+   neverconsumer part) that compound.name is equal to y.var.name
+   In making the Excel sheets this is now checks so that there the
+   names of the Excel sheets are unique
+\=======================================================================
+SPADE.RIVM version 4.1.21                            for  R-4.2.2
+date: 2023, February 13
+ - f.spade.bootstrap needs bt.nr = 2 for f.spade3 and f.spade4 instead
+                     of bt.nr = 3 (a bug)
+\=======================================================================
+SPADE.RIVM version 4.1.20                            for  R-4.2.2
+date: 2022, December 12
+ - f.spade.subgroups.bootstrap: added f_check_arguments(...) in order 
+   to get a nice error if coumpound.name is missing
+ - in many functions paste(..., sep == "") is changed into paste0(...)
+ - where needed if(.) and for(.) are changed in if (.) and for (.) 
+ - the following functions are tested on removing all intermediate 
+   results: f.spade  / f.spade.neverconsumers / f.spade.supplement / 
+            f.spade3 / f.spade4 / f.spade.bootstrap /
+            f.spade.subgroups / f.spade.subgroups.bootstrap
+   (This is done for the options in the manual, NOT for ALL options)
+                       
+See SPADE.RIVM version 4.1.03 for calculations of AI, still to do      
+    >>> This is not yet the case for function f.spade.pseudo.calc <<<    
+\=======================================================================
+SPADE.RIVM version 4.1.19                            for  R-4.2.2
+date: 2022, December 06
+ - f.spade4 : can now handle correctly also one compound in 
+              the multipart model part
+              argument backtrans.nr == 3 works now also and returns
+              the HI.pseudo, the pseudo.sample with the HI's per
+              each compound in the model
+              can now handle also no survey weights and use of dt.pop
+              by eliminating a small bug in f.spade.supplement
+ - f.spade.supplement : handles now correctly the case with dt.pop
+                        and NO survey weights
+                        
+See SPADE.RIVM version 4.1.03 for calculations of AI, still to do      
+    >>> This is not yet the case for function f.spade.pseudo.calc <<<                        
+\=======================================================================
+SPADE.RIVM version 4.1.18                            for  R-4.2.2
+date: 2022, December 01
+ - f.test.difference.with.bootstrap is rewritten so that it works
+   interactively as well as in batch, 
+\=======================================================================
+SPADE.RIVM version 4.1.17                            for  R-4.2.2
+date: 2022, November 24
+ - f.spade3 didn't work for 1-part model, due to HI.psuedo.nonsu
+   with 2 columns and not 4 as in 2-part model,  
+ - f.spade.subgroups the only "Total "changed into "Total"
+\=======================================================================
+SPADE.RIVM version 4.1.16                            for  R-4.2.2
+date: 2022, November 23
+ - f.spade: one new line caused an error in f.spade.bootstrap
+   and f.spade.subgroups.bootstrap in case no survey weights 
+   are used
+ - f.spade3 lines 173-180 outcommented, gave an error
+   (the comment seems to be wrong or a condition is missing)
+ - every function sets f.set.seed only once, of the call to the
+   function is NOT from bootstrap or subgroups otherwise the
+   seed is set in f.spade.bootstrap or f.spade.subgroups.bootstrap
+   and in this case only the results for men (original) 
+   should be equal for 
+   f.spade.subgroups and f.spade.subgroups.bootstrap
+ - at the moment only f.spade.subgroups(.bootstrap) give a clear
+   error if both survey weights and population data are used
+
+Known error f.spade4 doesn't work yet with only one component in 
+   multipart part (solved in 4.1.19 2022-12-06)
+ - check if all intermediate objects are removed at the end
+See SPADE.RIVM version 4.1.03 for calculations of AI, still to do      
+    >>> This is not yet the case for function f.spade.pseudo.calc <<<
+\=======================================================================
+SPADE.RIVM version 4.1.15                            for  R-4.2.1
+date: 2022, October 20
+ - f.test.difference.with.bootstrap
+   new: if one file name is given: two table.names should be given
+        if two file names are given : only one table.names allowed
+\=======================================================================
+SPADE.RIVM version 4.1.13                            for  R-4.2.1
+date: 2022, September 20
+ - f.spade.subgroups f.spade4 all sheet names have now a white spaces 
+   between Total/men/Women - the compound name - the level name
+\=======================================================================
+SPADE.RIVM version 4.1.12                            for  R-4.2.1
+date: 2022, September 15
+ - f.spade.subgroups.bootstrap for f.spade there was still data[...]
+   in oneplace instrad of dt.spade[...]. Is corrected
+ - All output names are right except the Excel ones,where the names
+   of the age classes were missing. This is corrected now
+ - The length of the compound names and the names of a factor is still
+   an issue, since the meximal lenght of a sheet names is 32 characters
+\=======================================================================
+SPADE.RIVM version 4.1.11                            for  R-4.2.1
+date: 2022, September 12
+ - f.spade.subgroups: error w.r.t. previous version
+   the name of the xlsx output file had not the extension with
+   the name of the age.class, this is now repaired
+ - f.spade.subgroups: white spaces at beginning/end of sheet names are
+   removed with trimws function (base R)
+\=======================================================================
+SPADE.RIVM version 4.1.10                            for  R-4.1.3 
+date: 2022, August 24
+ - f.spade.subgroups.bootstrap: is working by eliminating bug in
+   f.spade.multiple (this function wasn't used in previous VCP)
+\=======================================================================
+SPADE.RIVM version 4.1.09                            for  R-4.1.3 
+date: 2022, august 16
+ - f.spade.subgroups also fit of BetaBinomialmodel with cubic-splines 
+   is reported in _logbook,txt and _details.txt file
+ - All output in _details.txt and (if verbose) in _logbook.txt
+   start with next lines (example), to improve reproducibility
+     SPADE.RIVM version : 4.1.9 (packaged on 2022-08-16)
+     Data used          : DNFCSmanual  (version September 2021)
+ - f.spade.subgroups.bootstrap gives fits of models on original data
+   in the _details.txt file (was given elsewhere)
+\=======================================================================
+SPADE.RIVM version 4.1.08                            for  R-4.1.3 
+date: 2022, august 15
+ - f.spade.subgroups did not work for two factors. 
+   data frame data.lbl wasn't assigned in pos = 1. Now: solved
+ - warning for to few zeroes in 2-part model was only visible on the
+   screen. This is now also save in the logbook and details files
+\=======================================================================
+SPADE.RIVM version 4.1.07                            for  R-4.1.3 
+date: 2022, august 1
+ - IMPORTANT improvement of reproducibility of SPADE.RIVM
+   the date of data file or other comment will be REPORTED in INFO
+   sheet. The procedure is:  first import (from SAS or Excel) 
+   the data file, then give a comment to the data object in R. 
+   
+   Example of importing the data file in R but outside SPADE.RIVM
+   
+      DNFCS <- read.xlsx("TEST_data.xlsx")
+      comment(DNFCS) <- as.character(file.mtime("TEST_data.xlsx"))
+   
+ - f.set.paths, the end message checks if spade.output.path is
+   relative or absolute, and adapts the final message with resp.
+   a relative of absolute path
+\=======================================================================
+SPADE.RIVM version 4.1.06                            for  R-4.1.3 
+date: 2022, July 18
+ - f.spade4 is improved with a new argument called extra.output.tables
+   here the use can define a vector of formulas of extra output tables
+   added to the output tables of the compounds used in the formula(s).
+   e.g. extra.output.tables = c(~ vitd + sup_vitd)
+ - f.test.difference.with.bootstrap is rewritten and works now 
+   interactively and in batch. Handles 3 types of bootstrap arrays
+   a) file is a bootstrap array, f.spade.bootstrap(FUN = f.spade, ...)
+   b) files is a list of bootstrap arrays 
+      f.spade.bootstrap(FUN = f.spade3, ...)
+   c) file is a list of age.classes, which are on their turn an array 
+      or a list of arrays  type help(f.test.difference.with.bootstrap)
+      for further information.
+   
+\=======================================================================
+SPADE.RIVM version 4.1.05                            for  R-4.1.3 
+date: 2022, July 4
+ - f.spade.subgroups.bootstrap is improved
+   in __array.bin the names of the age.classes and the names
+   of the 'sheets' are saved in __array.bin, which makes the use
+   of the tests after the bootstrap easier 
+\=======================================================================
+SPADE.RIVM version 4.1.04                            for  R-4.1.3 
+date: 2022, June 30
+ - the changes in f.spade3 makes that f.spade.subgroups.bootstrap
+   get too long sheet names (> 31 characters)
+ - f.spade.subgroups.bootstrap handles a user defined output name
+   in the correct way:
+   if there is only one age class: boot_fun.name_output.name.xlsx
+   if there are more age classes e.g. AC and BD: 
+     boot_fun.name_output.name_AC.xlsx
+     boot_fun.name_output.name_BD.xlsx
+ - the Excel info file of f.spade.subgroups(.bootstrap) is improved 
+   and the used DRI values are saved in the second last sheet, called
+   "Dietary Reference Values"
+\=======================================================================
+SPADE.RIVM version 4.1.03                            for  R-4.1.3 
+date: 2022, June 27
+ - to report in f.spade.subgroups the three outcomes (columns)
+   of f.spade3: HI, food.fit and supp.fit [, "HI"] is substituted by
+   [, 2] in f.sg.table.both/one, f.dri.AI.both/one and f.dri.both/one
+ - f.spade.subgroups (and also f.spade.subgroups.bootstrap) reports
+   now the 7 possible outcomes for f.spade3. 
+ - f.compare.excel.tables is changed in order to handle easily the
+   comparison of the 7 outcome files of f.spade3 and f.spade.subgroups
+   with f.spade3
+ - f.spade.subgroups : if there is ONE AI-value for an age class, the
+   median is calculated (Total/men/women) for that age class and used
+   
+    >>> This is not yet the case for function f.spade.pseudo.calc !<<<
+\=======================================================================
+SPADE.RIVM version 4.1.02                            for  R-4.1.3 
+date: 2022, June 08
+ - SPADE can now also handle tibbles (which are converted to data 
+   frames) since many non-expert R users use the import GUI of RStudio
+ - f.spade3 gives now all 7 (users/non.users) or 3 (only users in 
+   sample) output tables in Excel / plots / results on screen and 
+   works also correctly with f.spade.bootstrap
+ - The Excell files of f.spade.subgroups(.bootstrap) have in the first
+   row and first column the name class, which is not the case in
+   the Excell sheets of f.spade/f.spade3/f.spade4. This is repaired
+   in f.spade.subgroups(.bootstrap) itself, since these functions
+   don't use f.write.xlsx
+ - default f.spade.comparison.means had digits = 3, this is changed 
+   digits = digits and in all calls digits = dgts
+ - f.spade / f.spade3 give the same results as used in 
+   f.spade.subgroups
+ - f.spade4 gives SAME PSEUDO SAMPLE as in f.spade.subgroups but the
+   table output is slightly different (THIS SHOULD BE CORRECTED ?)
+ - the setting of the seed in the functions is checked
+   all calls to functions in a function have seed = seed
+       only for f.spade.tree the seed is set in the previous line of
+       the call by f.set.seed(seed = seed, verbose = FALSE)
+ - f.spade4 / f.spade.subgroups(FUN = f.spade4 ...) are now also 
+   working for 1 age.class
+ - Their bootstrap functions work for more than 1 age.class!
+ - f.spade.bootstrap and f.spade.subgroups.bootstrap save (and get)
+   the 'bootstap random seed' .Random.seed in .spade.Random.seed
+ - f.spade.bootstrap for f.spade4 works now also for one component,
+   note that in this case compound.name should be equal to the name of the
+   dependent variable in the model
+      
+   ***   1) the output on the screen, in the logbook and details, 
+   ***      should still be completed for f.spade3 
+\=======================================================================
+SPADE.RIVM version 4.1.01                            for  R-4.1.3 
+date: 2022, March 22
+ - f.spade.bootstrap debugged
+   frml.if ~ cs1 : cs1 is now removed from columns2select
+ - f.test.difference.with.bootstrap
+   can now be used interactively and batch for both 
+   - one binary file with two sheets (f.spade.subgroups.bootstrap)
+   - two binary files with the same sheet in both analyses
+\=======================================================================
+SPADE.RIVM version 4.1.00                            for  R-4.1.1 
+date: 2021, September 28
+ - START of SPADE.RIVM 4.1.00 as SPADE.RIVM instead of SPADE.RIVMNwCore
+ - change 211104 f.test.difference.with.bootstrap works now also
+                 on one boot_spadeSUB file to compare subgroups
+\=======================================================================
+SPADE.RIVM version 4.1.00                            for  R-4.1.1 
+date: 2021, September 23
+ - NEW VERSION for SPADE.RIVM_4.1.00
+   f.calc.EAR.or.UL 
+   - took DRI values from 2nd column instead of y.var.name is fixed now, 
+     used in f.spade with backktrans.nr = 2
+   - From each age class the dri of the FIRST age is reported
+   - The values of each dri norm are replaced in each bootstrap table
+   - f.dri.AI.both is now also working, missing ages in small age 
+     classes is now handled correctly
+   - main functions checked that all objects made during calculations
+     are removed at the end.
+   f.spade.subgroups.bootstrap improved
+   -  array.bin and table.bin are now correct 
+   -  table.bin is save again
+     
+   KNOWN BUGS
+ - f.spade.supplement
+   message("There is a bug ... with only supplement users 20210610")
+ - f.dri.AI.both gives always an answer even with missings in DRI
+\=======================================================================
+SPADE.RIVM version 4.0.98                             for  R-4.1.1 
+date: 2021, September 12
+ - f.spade.subgroups 
+   added f.set.seed before call to FUN, to ensure that results from this
+   function corresponds with results of f.spade for men and for women 
+   ran apart 
+   if sex.label set to "both" nothing is reported, since DETAILS.flnm
+   doesn't exist yet
+ - f.spade4 AI.p = 2 writes only to AI2.csv for the HI and not for 
+   the intermedia results to avoid errors in the _AI2.csv file
+ - the final results don't contain anymore the smoothing 
+   (smooth.ok = FALSE)
+ - F and T replaced by FALSE and TRUE in all SPADE functions
+ - improved f.spade and f.spade3 with respect to 
+    sex.label and sex.label.txt: if subgroups.ok then use the sex.label
+    from the call for sex.label and sex.label.txt instead of INFO$...
+ - f.spade3 saves now all the plots of part1, part2, part3a and part3b
+ - all data sets with DRI values start now with age = 0
+ - f.comparison.means bug solved: even if w.sample.mean was present in
+   sample stats only sample.mean (unweighted) was used.
+\=======================================================================
+SPADE.RIVM version 4.0.96                             for  R-4.1.0 
+date: 2021, July 22
+ - in SPADE.RIVM/Data are the data sets of SPADE.RIVM available
+ - f.spade.tree "leave" where needed corrected in "leaf"
+ - f.spade4: argument AS.ok moved towards the end of the arguments
+ - f.spade.subgroups and f.spade.subgroups.bootstrap
+    the arguments have now the same order as f.spade(.bootstrap)
+    added argument dt.pop = NULL in f.spade.subgroup.bootstrap
+ - f.spade.bootstrap/f.spade.boot.calc/f.spade.boot.plots are now also
+   working if there is only one age.class
+ 
+ 
+    TO DO 
+   * f.spade.subgroups(FUN = f.spade3 doesn't work for AI norms
+     if groups.frml = sex + edu_class (some years are missing)
+   * f.spade4 pdf part3a is missing
+   * f.spade.supplement : only.users.ok = T doesn't work properly
+     * also make default supp.user.name =  "user" working even 
+       if "user"is NOT in data set by only.users.ok = T
+\=======================================================================
+SPADE.RIVM version 4.0.95                             for  R-4.1.0 
+date: 2021, May 31
+ - new function since f.spade.boot.summary is not working
+   f.spade.boot.plots 
+    * can be used stand alone (default) and also in f.spade.bootstrap
+    * makes some qq-plots and the final HI plots with CIs
+    * works for one set of HI-LB-HB and one boot.array
+    * f.spade3: only the first plot with CI for HI contains the (weighted)
+                mean intakes per age. The ohers (for users/non-users...)
+                 are not yet implemented, since priority to write the manual
+   
+ - f.spade.boot.calc : calculation of relative bias improved and changed
+                       into an internal function (f.rel.bias), 
+                       since it is needed in two places.
+ - R.ok is no longer an argument in 
+        f.spade, f.spade.neverconsumers, f.spade.supplement, f.spade3, 
+        f.spade.multiple, f.spade4, f.spade.bootstrap
+ - f.spade.supplement 
+     bug eliminated: user defined output name was not update before
+ - f.spade.bootstrap : 
+     * changed the order of the arguments
+     * for f.spade4: for pdf output make a new output.name_final.pdf file
+ - f.spade3 : the final plots are reprogrammed and if there are never-users
+              of supplements, there are five final plots analoguous to the
+              five output sheets in Excel
+ - f.spade4 
+     * bugs solved for running f.spade.supplement only
+     * typo solved in handling UL.names
+        
+   TO DO 
+   * f.spade.subgroups(FUN = f.spade3 doesn't work for AI normen
+     als groups.frml = sex + edu_class (er ontbreken jaren!)
+   * f.spade4 pdf part3a is missing
+\=======================================================================
+SPADE.RIVM version 4.0.93                             for  R-4.0.5 
+date: 2021, April 23
+ - f.spade: changed dt into dt.data; condition warning on number of zeroes 
+   for 2-part model is enlarged to frml.if != "no.if" & !bootstrap.ok
+ - f.spade4 is ready and can also be used for only
+            multiple part, or neverconsumers or supplements, 
+            and all combinations, also EAR/AI/UL are working fine
+ - f.spade4: changed default AS.ok = FALSE now instead of TRUE, since the 
+             comparisonof both methods first-shrink-then-add (SA) with 
+             first-add-then-shrink (AS) is not of primary interest
+             backtransformation.par: now 
+             also ratio var-inner/var-between is reported
+             During backtransformation also relative difference between
+             (weighted) mean obs and mean HI's is reported   
+ - f.spade4: for shrink-add added 4_ECDF plot 
+             for add-shrink added 4_ECDF and 4_ECDF_details plot
+ - f.spade4: f.spade.pseudo.calc for AS added "_AS" to output name for AI.csv
+ - f.spade.bootstrap works now also for f.spade4
+ - f.set.where2print: new function to set two print parameters
+   wh2pr (used in f.catSink) and wh4compare (used in f.comparison.means,
+   which is used in f.spade, f.spade3 and.f.spade.subgroups)
+   This function reduces in many functions the definition of wh2pr and 
+   wh2comp,    which depend on verbose, subgroups.ok and bootstrap.ok
+ - f.spade.supplement and f.spade.neverconsumers: 
+   use of f.catSink corrected
+ - f.catSink improved to handle the results of f.spade4, which can be
+   a single list with HI/LB/UB 
+   or
+   a lists of such a list. Only list[[1]] should be printed! 
+     The results in these lists can be data.frames or matrices  
+ - f.write.xlsx legenda provided for f.spade.bootstrap: all functions
+ - f.spade.boot.calc (f.spade.bootstrap) and 
+   f.bootstrap.calc (f.spade.subgroups.bootstrap) calculation of relative
+   bias gives a NA if HI < 0.001 & boot_mean < 0.001
+   f.bootstrap.calc gives zero for all LB with LB < 0 (to review in future?)   
+ - f.spade3: gives an error if column supp.user.name does not consists in 
+             only 0 and 1
+ - f.spade.neverconsumers : removed arguments eps.prob and eps.norm and
+   corrected the print of the users-only tables in the details.txt logbook
+ - f.spade.supplement
+   corrected the print of the users-only tables in the details.txt logbook
+ - general: colors.ok changed into UK colours.ok
+    
+   TO DO 
+   * f.spade.subgroups(FUN = f.spade3 doesn't work for AI normen
+     als groups.frml = sex + edu_class (er ontbreken jaren!)
+   * f.spade3 plots missing for part 2 and final part
+   * f.spade4 pdf part3a is missing
+\=======================================================================
+SPADE.RIVM version 4.0.92                             for  R-4.0.3 
+date: 2021, March 09
+ - f.spade: added a warning when there are <5% zeroes in call to 
+            2-part model as promised in the manual
+ - f.spade.subgroups and f.spade.subgroups.bootstrap 
+   ... (three dots) move from last place in arguments to second  
+                    place after FUN, a more logical place
+   sex.label is internally set to "both", even if the user defines another value
+   These improvements were discovered and made, when writing the manual
+ - f.spade.subgroups.bootstrap
+   a lot of small issues fixed, also what exactly will be the saved output
+ - f.spade.subgroups:
+   * f.catSink implemented
+   * Info sheet in Excel improved and seed added
+   * saveRDS put into comment, is not used anymore
+ - EAR.distr and EAR.vc are removed everywhere and in 
+   f.spade.backtrans they are changed into comments
+ - NEW f.sg.output.name and f.set.sg.output.name put into a new 
+   function f.sg.set.output.name, which adds spadeSUB, or 
+   spade3SUB or spade4SUB as a prefix of the output name 
+   (eventually added boot_)
+ - f.spade.subgroups.bootstrap improved, now also two or more sets
+   of age.classes are handled correctly
+ - f.spade3: removed outlier.ok and automatic.ok. 
+             The latter wasn't used at all. Adapted in all calls.
+             and the former is set to F in the f.spade calls
+ - f.set.output.name improved w.r.t. f.spade3: 
+   prefix spade3 is only added if output.name does not
+   start with boot or spade3
+ - f.spade.pseudosampling: omitted print of (weighted) means, 
+   since this is reported also a few lines later             
+   
+   TO DO 
+   * f.spade3 plots missing for part 2 and final part
+\=======================================================================
+SPADE.RIVM version 4.0.91                             for  R-4.0.3 
+date: 2021,  February 22
+ - f.dri.check.list and ... are generalized in order to make
+   age = 0 possible and to allow that there are ages missing in the data
+ - f.dri.both, f.dri.one and f.dri.AI.both and f.dri.AI.one 
+   ARE GENERALIZED: SPDE handles now for f.spade.subgroups 
+   (1) age = 0 
+   (2) missing ages in [min.age, max.age] 
+ - f.check.arguments improved by checking if the user gives arguments
+   which are not in f.spade.subgroups (this is possible by ...)
+ - f.spade.pseudo.calc (only for 2-part also backtrans.nr = 1 possible)
+   (1) age = 0 is allowed
+   (2) missing ages are allowed
+ - bug fixed in f.mfp.predict in case age = 0 (for backtrans.nr = 1)
+   (age2predict + shift)/scale (the plus sign was before a wrong minus sign)
+ - f.spade.subgroups.bootstrap produces now 3 Excell sheets 
+    (original / LB / UB sheet)  for each original analyses group sex + ...
+ - f.spade.table.both changed into f.sg.table.both
+ - f.spade.table.one  changed into f.sg.table.one 
+ - f.spade.pseudosampling changed into f.spade.pseudo.sampling (extra dot)
+ - f.spade.sim.calc changed into f.spade.pseudo.calc
+ - f.spade.neverconsumers: the sheet names of the Excel output file are
+   changed into HI, HI_users_only, frequency_users_only and amount_users_only
+   and the output.name gets the prefic spadeNEVER_
+ - f.spade.data.prep : 
+   * if y.var.name not in a DRI object, a new DRI object
+     is made with alle ages and y.var.name column equal to NA
+   * warning number of zeroes was 0.01 (how??), should be 0.05, repaired
+ - f.spade.supplement and f.age.distr.plot improved
+   
+  STILL to do 
+  b) for 2-part model with backtrans = 1 check if yrs2predict is
+     working with f.spade.pseudo.calc
+  c) use f.catSink if age.classes is changed due to missing years
+     for backtrans.nr = 2 (prepare age.classes before f.spade.pseudo.calc) 
+\=======================================================================
+SPADE.RIVM version 4.0.90                             for  R-4.0.3 
+date: 2021,  February 4
+ - f.spade / f.spade3 / f.spade4 / f.spade.supplements : 
+   changed the order of the arguments: seed and lambda come after sex
+   and before weights.name etc.
+ - f.spade.supplements: the first four are specific for the function
+ - all paste(..., sep="") substituted by paste0(...)
+ - f.spade.tree is checked and works as decribed in manual
+ - f.test.difference.with.bootstrap is extended with three extra sheets
+   all the n.boot bootstrap realisations of column.name in flnm.x
+   all the n.boot bootstrap realisations of column.name in flnm.y
+   all the n.boot differences of column.name in flnm.x - flnm.y
+   where flnm.x = filename for bootstrap x and flnm.y for y
+\=======================================================================
+SPADE.RIVM version 4.0.89                             for  R-4.0.3 
+date: 2021,  January 22
+ - f.test.diffecence.with.bootstrap works now also for 3-part model
+   with a menu structure based on 1-part and or 2-part and 3-part output
+   * also the default value from dgts.distr changed from 0 into 5
+ - f.spade.tree solved a typo issue
+ - f.spade.bootstrap solved an issue about output names
+ - f.spade3 eliminated a typo and improved the output (first table about
+   the number of never-users and users with the percentage.
+\=======================================================================
+SPADE.RIVM version 4.0.88                             for  R-4.0.3 
+date: 2021,  January 12
+ - f.spade.supplements
+   - issue with getting "tree_model", this is now the standard output
+     of f.spade.tree if fun.name = "spade.supplements"
+   - issue with LOGBOOK.flnm and DETAILS.flnm : added relative path
+   - some cosmetic improvements in layout output
+ - f.spade.tree 
+   - issue with saving the results depending on when f.spade.tree is used
+     depending on fun.name = "spade.supplements" resp. fun.name = "spade3"
+     a) in f.spade.supplements: then output in "tree_model"
+     b) in f.spade3           : then in "\'output.name\'.part3b_model"
+        where \'output.name\' is substituted with outputname from f.spade3
+ - f.spade / f.spade.supplements / f.spade3 : remove .spade.plot.nr
+   in order to get right numbering plots for the manual
+\=======================================================================
+SPADE.RIVM version 4.0.87                             for  R-4.0.3 
+date: 2021,  January 7
+ - Issue with number of digits in final tables
+   The digits can be set or in f.catSink or in f.round.table
+   It turns out that in almost all cases f.round.table is used, before 
+   the print statement with f.catSink
+ - f.spade: added a f.catSink for Results modelling intake amounts
+\=======================================================================
+SPADE.RIVM version 4.0.86                              for  R-4.0.3 
+date: 2020,  December 31
+ - f.spade.comparison  solved an issue with f.catSink
+ - f.spade.tree        model.name is now used, to make f.spade3 run
+ - f.spade3            - some minor changes to solve some issues
+                       - f.catSink is completely integrated and 
+                       _logbook.txt reflects the output in the Console
+ - f.spade.bootstrap is finished for f.spade and f.spade3
+ - f.write.xlsx 
+     1) added case  f.spade3  with only HI sheets, 
+        in case 2-part models: no amounts and frequnecies are reported
+     2) added legenda for f.spade.bootstrap and use with HI" 
+        "as results file and boot.mean/boot.sd/rel.bias as +logbook.xlsx
+ - f.spade.multiple is now f.catSink proof
+ - f.spade.multiple makes dt.spade (with new columns spade.weights) and 
+   uses this object for the modelling with f.spade for each compound
+    * _logbook.txt contains only the final results for each table
+    * _details.txt is per compound the complete results of the analysis 
+ - f.spade.final.stats simple issue solved with f.catSink and classic
+   sink in DETAILS.flnm of tmp.tbl.
+ - NEW: f.summary.gamlss substitutes function summary.gamlss from gamlss
+        and is only used in f.spade to avoid printing in Console
+        
+ - STILL TO DO : f.spade.subgroups(.bootstrap) w.r.t. f.catSink
+                 f.spade4 and f.spade.bootstrap for f.spade4
+\=======================================================================
+SPADE.RIVM version 4.0.85                               for  R-4.0.3 
+date: 2020,  December 16
+ - f.spade.bootstrap: if argument age.classes = NULL
+   f.spade.bootstrap makes the age.classes immediately after f.select 
+\=======================================================================
+SPADE.RIVM version 4.0.84                               for  R-4.0.3 
+date: 2020,  November 25
+ - f.catSink calls directly LOGBOOK.flnm, and DETAILS.flnm
+   was before LOGBOOK.flnm resp. DETAILS.flnm
+   After each cat/print the files are closed again by a sink()
+   This makes that capture.output works properly
+ - f.spade.backtrans / f.spade.backtrans2 / f.gamlss.diagnostocs /
+   f.spade.neverconusmers / f.spade.supplement are now f.catSink proof
+\=======================================================================
+SPADE.RIVM version 4.0.83                               for  R-4.0.3 
+date: 2020,  November 24
+ - f.spade.supplement is adapted to the new way of saving the output 
+   nsusu.var is changed everywhere into supp.user.name
+   The logbook gives at least what is printed in the Console
+   All objects made by f.spade.supplement are removed at the end
+ - f.spade on.exit sink is changed in on exit sink only when f.spade is
+   ran with fun.name = "spade". If not, no sink() is done at the end
+   to avoid that the rest of the analysis is written to screen
+   this yields for f.spade.neverconsumers and f.spade.bootstrap
+ - f.write.xlsx is improved, with better layout
+   
+   This version is NOT yet finished 
+ * f.spade.multiple don't have yet f.catSink
+ * f.round.table has to be put in SPADE.RIVM for roundig tmp  
+\=======================================================================
+SPADE.RIVM version 4.0.82                               for  R-4.0.3 
+date: 2020,  November 12
+ - f.output.name removed from R folder!
+ - term nonconsumers is replaced by neverconsumers
+ - f.spade.neverconsumers (NEW) replaces f.spade.with.nonconsumers
+   other functions adapted in the mean time to make everything running
+   + f.catSink 
+   + f.gamlss.diagnostics prints the diagnostics AND returns it (.Last_spade)
+ - f.round.table (NEW) rounds the final table(s)
+ - f.write.xlsx LEGEND is now function specific with automatic layout
+    
+  This version is NOT yet finished 
+ * f.spade.supplements / f.spade.multiple don't have yet f.catSink
+ * f.round.table has to be put in SPADE.RIVM for roundig tmp
+\=======================================================================
+SPADE.RIVM version 4.0.81                               for  R-4.0.3 
+date: 2020,  November 06
+ - f.set.paths: 0_SPADEresults replaced by 0_SPADE_OUTPUT
+ 
+ This version is NOT yet finished 
+ * f.spade.neverconsumers / f.spade.multiple don't have yet f.catSink
+\=======================================================================
+SPADE.RIVM version 4.0.80                               for  R-4.0.3 
+date: 2020,  November 05
+ - The extra AI information csv files are saved in folder 3_excel_tables
+ - The Excel output files, columns 4-5 show the explanation of the
+                           sheet names
+ - f.set.paths is adapted. In .MESSAGE_FOLDERS the complete path of
+   SPADE.OUTPUT.PATH is reported instead of SPADE.OUTPUT.PATH only
+ - f.spade.data.prep and f.spade.final.stats are updated: they 
+   explicitely report the number of persons involved in variance 
+   estimation (persons with at least two positive intakes)
+   Also the tables with zeros etc. are now printed in _logbook.txt
+This version is NOT yet finished 
+ * f.spade.neverconsumers / f.spade.multiple don't have yet f.catSink
+\=======================================================================
+SPADE.RIVM version 4.0.79                               for  R-4.0.3 
+date: 2020,  November 02
+ - f.test.difference.with.bootstrap can be run from a script file
+ - f.spade.data.prep is changed, nr.obs.per.person and nr.of.zeros
+   are added to .Last_spade  and 
+   writing to .Last_spade in f.spade is adapted for these outcomes
+ - f.spade.multiple can be run separately from f.spade4 (for UFRGS, VBL)
+ - f.spade.backtrans / f.spade.backtrans2 are corrected: now also
+   the amounts and frequencies tables are written in Excel and _table.bin
+ This version is NOT yet finished 
+ * f.spade.neverconsumers / f.spade.multiple don't have yet f.catSink
+\=======================================================================
+SPADE.RIVM version 4.0.78                                for  R-4.0.3 
+date: 2020,  October 12
+ - > > > NEW NEW NEW writing to csv files is R E M O V E D < < <
+ - f.test.difference.with.bootstrap added to NAMESPACE
+ - f.spade + f.spade.bootstrap + f.spade.subgroups: 
+   at the end remove DETAILS.flnm
+ - f.spade: added output.name + seed to .Last_spade + output.name_model.bin
+ - f.spade.subgroups file.remove error if f.spade.subgroups was called
+   by f.spade.subgroups.bootstrap. This error is repaired by the 
+   following lines which use boot.dt.name for the call from
+   f.spade.subgroups.bootstrap that adds "boot_" to the file name.
+        if(is.null(boot.dt.name))
+         file2remove <-paste0(output.name, nms.agecl[ii])
+        else if(boot.dt.name == "data.bs")
+        file2remove <-paste0("boot_", output.name, nms.agecl[ii])
+ - f.spade.subgroups saves the final tables in 
+   4_r_binaries/subgroups.output.name_AGECLASSTYPE_table.bin
+   AGECLASSTYPE is name of the age_classes in age.classes list
+\=======================================================================
+SPADE.RIVM version 4.0.77                                for  R-4.0.2 
+date: 2020,  October 08
+ - NEW function:  f.test.difference.with.bootstrap.R
+   function to compare the differences of two f.spade.bootstrap runs
+   e.g. for men and women and look if they results are 
+        significantly different
+ - f.spade.bootstrap repaired DETAILS.flnm was not made after
+   f.set.output.name
+\=======================================================================
+SPADE.RIVM version 4.0.76                                for  R-4.0.2 
+date: 2020,  October 08
+ - f.spade.bootstrap: save the final bootstrap array for further use
+   Further use is e.g. with f.test.difference.with.bootstrap
+   The save is in output.name_array.bin, where output.name is
+   boot_output.name in case the user defines himself the output name.
+\=======================================================================
+SPADE.RIVM version 4.0.75                                for  R-4.0.2 
+date: 2020,  October 08
+ - f.spade: amounts part plots are reordered in right sequence
+\=======================================================================
+SPADE.RIVM version 4.0.74                                for  R-4.0.2 
+date: 2020,  October 01
+ - f.spade.bootstrap delivers like f.spade.subgroups.bootstrap
+   HI / mean.boot / LB / UB / boot.sd / rel.bias
+ - f.dri.AI.both / f.dri.AI.one / f.dri.both / f.dri.one / are corrected
+   the check that age starts with 1 was wrong. This is repaired and
+   the functions give an error telling that age should be 1:max.age.
+ - In all calls to f.set.seed and f_check_data verbose = FALSE
+\=======================================================================
+SPADE.RIVM version 4.0.73                                for  R-4.0.2 
+date: 2020,  September 29
+ - Solved error in f.catSink
+   printing tables of one row was not programmed. Now it is.
+ - In f.spade mentioned f.spade.bootstrap and in
+   f.spade.subgroups mentioned f.spade.subgroups.bootstrap for CI's
+      
+  - STILL to be done: prepare f.spade.subgroups with f.catSink
+\=======================================================================
+SPADE.RIVM version 4.0.72                                for  R-4.0.2 
+date: 2020,  September 28
+ - f.spade.subgroups(.bootstrap) extended: population data can be
+   used under the condition that no survey weights are used. 
+   This condition is checked and if both are given f.spade.subgroups will
+   give an error.
+   The population data will be used for a post-stratification after the
+   model fit based on the original data without weights.
+   In the call to SPADE dt.pop = dt.pop is added in both calls
+ - f.spade.subgroups plots for verbose = T the results on the screen
+ 
+  - STILL to be done: prepare f.spade.subgroups with f.catSink
+\=======================================================================
+SPADE.RIVM version 4.0.71                                for  R-4.0.2 
+date: 2020,  September 25
+ - f.spade3 doesn't work if the users have always at least one positive
+            supplement intake
+ - f_check_data handles now well presence of cs1 (2 times check, not only once!)
+ - actual help functions are also provided now
+ - f.spade.subgroups(.bootstrap) repaired for weights and without weights
+   call to f.spade: 
+   if all weights 1, set in call weights.name = NULL or weights == 1
+ - f.spade.subgroups.bootstrap seems to be ready for f.spade (1- and 2- part)
+   checked with f.spade / f.spade.subgroups + both the bootstrap versions
+   without and with survey weights.
+   
+ - For all functions new default prb = c(5, 10, 25, 50, 75, 90, 95)/100 
+   These percentiles are reported in Tooze (2010) and Haubrock MSM paper
+   
+   This version is packaged for FAO-NCI-RIVM project
+   1) The output has still to be revised for the **new manual**
+   2) f.spade3 has to be tested for f.spade.bootstrap and f.spade.subgroups
+      and f.spade.subgroups.bootstrap
+\=======================================================================
+SPADE.RIVM version 4.0.70                                for  R-4.0.2 
+date: 2020,  September 03
+
+ - f.spade.bootstrap + f.spade.backtrans/backtrans2 are updated 
+   * for first run of original spade model before the bootstrap cycle
+     bootstrap.ok = FALSE && !is.null(boot.dt.name) (in order to return 
+     only table) during cycle only bootstrap.ok is needed
+   * print and cat statements changed into f.catSink in order to write 
+     to different output. ATTENTION f.catSink(txt,...) 
+     for more lines use txt = paste0(line1, line2 etc) 
+ - f.catSink added printing list of tables with dgts.distr and dgts.dri
+ - f.spade checks now if the covariables in the model are unique for each
+   participant. This was needed for f.spade3 in the call of cs(age) + ...
+\=======================================================================
+SPADE.RIVM version 4.0.69                                for  R-4.0.2 
+date: 2020,  September 01
+ - f.check.data : changed verbose = T into verbose = FALSE in order 
+                  to avoid the message that all tests are passed
+ - f.set.seed : changed verbose = = T into verbose = FALSE to avoid message
+ - f.spade.subgroups error from previous version wasn't saved, 
+                     now it works fine
+ - A first version of the new raw data files are added to
+   SPADE.RIVM / inst / extsdata
+   The files are DNFCSmanual.xlsx, population2014.xlsx and
+   in csv and xlsx versions: HC2018_AI/EAR/UL_men/women
+\=======================================================================
+SPADE.RIVM version 4.0.68                                for  R-4.0.2 
+date: 2020,  August 24
+ - f.spade.subgroups: groups.frml ~ sex + SPEC, with SPEC a split for
+   ONLY women, not for men! This is an extension of this function 
+   NOTE: women/lactating doesn't exists for men and so no total can be given
+         this is checked for sex and for sex*other levels
+ - f.spade.subgroups line 632 contained still "/2_excel_tables/"
+   instead of SAPDE.FOLDERS[3]
+\=======================================================================
+SPADE.RIVM version 4.0.67                                for  R-4.0.2 
+date: 2020,  August 6
+ - VERBOSE.EXTRA removed in f_check_data (caused an error)
+ 
+  - For 2-part model : still to be checked !!
+  ==== This version is still in development and internal RIVM ====
+\=======================================================================
+SPADE.RIVM version 4.0.66                                for  R-4.0.2 
+date: 2020,  July 23
+ - For 1-part model the txt output is as follows
+   screen  : minimum to check the model etcetera
+   logbook : same output as screen with headings
+   details : all the output as before on the screen
+ - New function f.catSink, which offers possibility to write once to
+   three devices: 1= Screen, 2 = logbook (short output) 3 = details (long)
+ - All zeroes are replaced by zeros
+ 
+ - For 2-part model : still to be checked !!
+\=======================================================================
+SPADE.RIVM version 4.0.65                                for  R-4.0.2 
+date: 2020,  July 20
+ - f.spade.pseudo.sampling : 2x f.write.csv removed write.csv is now used
+   once at the end of f.spade.backtrans and f.spade.backtrans2 
+ - f.spade.spearman.rho and f.spearman.rho eliminated: not informative
+\=======================================================================
+SPADE.RIVM version 4.0.65                                for  R-4.0.2 
+date: 2020,  July 20
+ - f.spade: the check on nocovariables had a small bug when age was
+            not in the formula. Now it is allowed to have only other
+            variables an no  age at all
+\=======================================================================
+SPADE.RIVM version 4.0.064                                 for  R-4.0.2 
+date: 2020,  July 4
+ - The screen output for the 1-part model with backtrans.nr = 1 and 2
+   is ready
+ - Since backtrans.nr = 2, also new default for n.ppa = 100
+ - .spade.plot.nr is now used to make distinct jpg / wmf plots (it works!)
+ - p_5, p_10 is now changed into the more used P5, P10 etc.
+ 
+ - in development for new txt output
+   - on screen and in LOGBOOK : the minimum of model results
+   - in LOGBOOK_full : all actual output
+\=======================================================================
+SPADE.RIVM version 4.0.063                                 for  R-4.0.2 
+date: 2020,  June 28
+ - f.spade works with missing ages in sample for backtrans.nr = 1 + 2
+ - new function f.gamlss.diagnostics (was part of f.gamlss.plot) gives 
+   moments of the gamlss residuals which should have specific values. 
+   (To be programmed)
+ - in development for new output
+   - on screen and in LOGBOOK : the minimum of model results
+   - in LOGBOOK_extra : all actual output
+\==============================================================================
+SPADE.RIVM version 4.0.062                                 for  R-4.0.1 
+date: 2020,  June 26
+ - added to all SPADE functions: check if SPADE.OUTPUT.PATH exists
+   if not automatically 0_SPADE_OUTPUT will be set
+ - some bugs caused by typo's are eliminated
+ 
+   VERSION AFTER CHANGING ORDER of SUBFOLDERS to
+   1_plots / 2_logbooks / 3_excel_tables / 4_csv_tables / 5_r_binaries
+   
+   Tested for 1- and 2-part model without Dietary Intake References
+\==============================================================================
+SPADE.RIVM version 4.0.061                                 for  R-4.0.1 
+date: 2020,  June 23
+ - NEW: difference between backtrans.nr = 1 and = 2 in case 
+        some ages are  completely missing in the survey
+        bt.nr = 1: still gives HI-distribution for each age in min.age:max.age
+        bt.nr = 2: gives only HI distribution for ages present in survey
+   To achieve this the next functions are adapted
+ - f.spade.data.prep and f.rmMissingAges which prepare all the data, i.e.
+   spade.dt.pop, spade.EAR.1/2, spade.AI, spade.UL.1/2
+   These data sets are different for backtrans.nr = 1 and = 2
+ - f.spade needs backtrans.nr in call to f.spade.data.prep
+ - f.spade.backtrans reset to old approach: yrs = min.age:max.age,
+   this is also used in the Fortran functions 
+   Population data are split on age for age classes and remain data frames
+   with age and population data
+ - f.spade.pseudo.sampling: respects the non-present ages in the survey in
+   min.ahe - max.age
+ - f.spade : call to f.spade.data.prep backtrans.nr = backtrans.nr added
+   yrs2predict are bt.nr = 1: min.age:max.age bt.nr > 1 only the ages
+   present in the survey
+ - f.spade.pseudo.calc extra backtrans.nr = 2 in call to f.rmMissingAges
+   for the age classes
+\\==============================================================================
+SPADE.RIVM version 4.0.060                                 for  R-4.0.1 
+date: 2020,  June 18
+ - .spade.rivm4.version is not used any more, but 
+   packageVersion("SPADE.RIVM") (which should be changed into SPADE.RIVM)
+ - new way of making a package .onLoad in zzz.R is not needed anymore
+ - since the implementation for missing ages in case backtrans.nr == 1 is
+   not finished, now default is backtrans.nr = 2!
+\==============================================================================
+SPADE.RIVM version 4.0.059                                 for  R-4.0.0 
+date: 2020,  June 9
+ -f.spade.bootstrap: put try on (was turned off)
+ - there are still some errors in f.spade.backtrans due to missing years
+\==============================================================================
+SPADE.RIVM version 4.0.058                                 for  R-4.0.0 
+date: 2020,  June 4
+ - f.set.paths still gave a warning for "test//". To avoid these warnings,
+   the option showWarnings = FALSE is used in dir.create for spade.output.path
+ - f.spade.sample.stats is again improved using weights.name.original instead
+   of weights.name itself.
+   So if(is.null(weights.name.original) & !is.null(dt.pop)
+   the weighing is done with use of dt.pop. In all other cases no weighing is
+   done or only with use of the survey weights
+ - f.spade.sampling had a split without drop = TRUE, this bug is corrected
+ - f.spade checks now for covariables and on 
+   substring(spade_INF$survey.weights, 1, 9) != "no survey") since this
+   is a secure check if the original weights.name = NULL 
+ - the local mfp functions are added again, probably needed for models
+   like compound ~ age + factor(sex), but this should be checked!!
+    
+   Attention: we suppose that the survey weights correct also for age
+\==============================================================================
+SPADE.RIVM version 4.0.057                                 for  R-4.0.0 
+date: 2020,  June 2
+ - f.set.paths is improved, now spade.output.path = "test" or "test/"
+   are handled correctly
+ - prediction is not any more on min.age:max.age but on the ages in in
+   the dataset, mostly put into yrs2predict or sometimes in yrs
+ - f.rm is not needed anymore and is removed 
+\==============================================================================
+SPADE.RIVM version 4.0.056                                 for  R-4.0.0 
+date: 2020,  May 29
+ -  this version is R-4.0.0 proof
+ -  f.spade.boot.calc improved wrt LB and UB based on se==boot.se
+ -  f.spade gives now an error in case survey.weights and a model with
+    extra personal covariables: in this case or surveyweigths and only ~fp(age)
+    or covariables and no surveyweight, due to mfp
+ -  f.spade.sample.weights revisited: only weighted mean intake even if
+    dt.population is given, >>assuming that the weights include age<<!
+ -  outlier detection is repaired for the new SPADE4 approach, since now
+    each outlier can be removed immediately, without removing other intakes
+    of the same person
+\==============================================================================
+SPADE.RIVM version 4.0.055                                 for  R-3.6.3 
+date: 2020,  May 20
+ -  bug fixed in f.spade.sample.stats fixed : case weights.name == NULL
+ -  if SPADE.OUTPUT.PATH does not exists and spade.output.path is not defined
+    there was a bug. This is now solved
+ -  f.spade.sample.stats put on the right place in f.spade.neverconsumers
+    and saved in sample.stats.WNC which is used at the end of the function
+\==============================================================================
+SPADE.RIVM version 4.0.054                                 for  R-3.6.3 
+date: 2020,  May 18
+ -  two new functions warn.off and warn.on
+    warn.off saves in workingdirectory warn.default and sets warn = -1
+    warn.on  takes warn.default and sets options(warn = warn.default)
+    this is used in write.csv, f.spade4(bootstrap), f.spade.maxfort
+ -  predict.gamlss before: warn.off and after warn.on since the warning
+    gave sometime errors
+ -  Today a lot of small changes to make run f.spade, f.spade3 and also
+    f.spade.bootstrap and f.spade.subgroups for f.spade and f.spade3
+\==============================================================================
+SPADE.RIVM version 4.0.053                                 for  R-3.6.3 
+date: 2020,  May 12
+ -  f.spade.bootstrap is now working fine for f.spade and f.spade3
+    spade_gamlss (initial guess for gamlss-fit it removed. It caused an error.
+\==============================================================================
+SPADE.RIVM version 4.0.052                                 for  R-3.6.3 
+date: 2020,  May 06
+ -  f.spade changed the mfp fit and now takes into account the survey
+    weights by taking the weighted mean per age. This is fast and takes
+    the weights into account. It is important to do FIRST the Box-Cox transf. 
+\==============================================================================
+SPADE.RIVM version 4.0.051                                 for  R-3.6.3 
+date: 2020,  April 11
+ -  f.spade.bootstrap : replaced sampling with RAO by old approach
+    THe bias is now as before and the confidence intervals are different
+    
+\==============================================================================
+SPADE.RIVM version 4.0.050                                 for  R-3.6.3 
+date: 2020,  April 6
+ -  f.spade.bootstrap stops immedeately, since the bootstrap is still
+    under construction ...
+\==============================================================================
+SPADE.RIVM version 4.0.049                                 for  R-3.6.3 
+date: 2020,  March 30
+ -  f.spade.subgroups didn't work since dt was used instead of data
+ -  f.spade.subgroups, the age classes are now adapted in the right way 
+    in case max.age is less than the last classes of age.class. This is
+    done at the end, when per type of age.classes the tables are made 
+ -  If an Excel file is still open, and this file should be removed to
+    for the results of a new analysis, f.spade.subgroups checks if the
+    file is open and gives an error with the message to close the file
+\==============================================================================
+SPADE.RIVM version 4.0.048                                 for  R-3.6.3 
+date: 2020,  March 30
+ -  checked if everywhere is used spade.output.path <- f.set.paths(...)
+ -  in use of todo_list percentiles = prb
+ -  todo_list surevey.weights is either NULL or "NULL"
+ -  rm_exist changed into rm.exist (start to change all names with dots)
+ -  f.rm() changes remove into rm.exist to check of an object exists
+ -  f.spade.boot.calc / f.write.csv / f.write.xlsx
+    are revisited in such a way that they all three handle one age class
+    as a data frame of one row (special case in R) 
+    * the Excel output is exact the same as for a real data frame(*)
+    * the csv output has 'class' as a header for the age class
+ -  the above functions are now fully implemeted in f.spade.bootstrap
+ -  in f.write.xlsx the layout of the output tables is improved
+    the column with the age classes is now right outlined en the headings
+    of the columns are centered and both are printed bold
+ -  all intermediate results of f.spade and f.spade.bootstrap(f.spade,...)
+    are removed after a run
+ 
+ -  the implementation in f.spade3 and f.spade4 is to be revisited
+    (*) f.write.xlsx has a nice internal function spade.writeData
+        where in case of one row,  class (x,y] is writen as a string in A2
+        and then the named outcome vector as a numercal with names in B1   
+        
+ -  ATTENTION: f.spade.bootstrap doesn't work properly for f.spade   
+               f.spade.subgroups doens't work due to new weights.name approach 
+\==============================================================================
+SPADE.RIVM version 4.0.047                                  for  R-3.6.3 
+date: 2020,  March 21
+ -  f.output.name changed in f.set.output.name 
+ -  f.sg.output.name changed in f.sg.set.output.name
+ -  sex.lab is not a clear varable name, so it is changed into sex.label
+ -  New function: 
+    f.set.weights: which sets always weights and as actual name "spade.weights". 
+    The original weights name is available as weights.name.original
+ -  f.spade.neverconsumers works now stand alone
+ -  FAO_NCI_RIVM: age = 0 doesn't work vor backtrans.nr = 1
+    this was an error in f.mfp.predict, never discovered, but the minus sign
+    before scale[1] = shift should be a +. Explanation: with age = 0 there 
+    is automatically a shift of age + 1 in mfp.
+ -  check on age.classes now put more above in the !subgroups & !bootstrap.ok 
+    part & improved the check is some ages in age class > max.age
+    at the end age.classes = c(min.age -1, ..., max.age) if the original
+    minimum was < min.age and the origian maximum > max.age.
+  
+    === STILL TO DO: === f.spade4 and f.spade.subgroups(f.spade4 ...) 
+\==============================================================================
+SPADE.RIVM version 4.0.046                                  for  R-3.6.3 
+date: 2020,  March 12
+ -  f.spade.bootstrap improved (bugs from Sciensano)
+    spade_INFO was not known: solved by putting f.set.paths before the checks
+    of the arguments and so on.
+ -  spade.output.path declared by user and not ending with "/" is not a 
+    problem anymore, since the forward slash is added in f.set.paths
+ -  survey.weights changes in spade.weights, but reported by spade_INFO
+    weights.name.original by the todo_list
+\==============================================================================
+SPADE.RIVM version 4.0.045                                  for  R-3.6.3 
+date: 2020,  March 11
+ - f.dataOne is changed into f.data.one.obs.pp (more clear)
+ - although this function is used only once in the data preparation it is
+   an epxported function as a tool
+ - f.spade_data_prep is changed into f.spade.data.prep
+\==============================================================================
+SPADE.RIVM version 4.0.044                                  for  R-3.6.3 <<=
+date: 2020,  March 6
+ - warning about deprecated csv.output.path and ia.method is put into the
+   function f.set.paths() and all functions with f.set.paths are changed
+ - improvement of Excel output, changed labels (meeting 20200120)
+   SPADE.OUTPUT.PATH added (in two parts basename and dirname)
+ - new function: f.set.seed to simplify the code in all f.spade functions
+   f.set.seed is used only when it's called from the main function and
+   not from a function which uses the function, such as f.spade.subgroups
+   In this way set.seed is only used once
+\==============================================================================
+SPADE.RIVM version 4.0.043                                  for  R-3.6.2
+date: 2020,  January 16
+ - f.spade.bootstrap corrected: removed the sys.calls tric since this is not
+   working in Rmarkdown. main.fun.name = "f.spade.bootstrap" is now directly
+   set in the call to f_make_spade_INFO, where main.fun.name is an argument
+\==============================================================================
+SPADE.RIVM version 4.0.042                                  for  R-3.6.2
+date: 2019,  December 30
+ - f.spade.subgroups is working also for f.spade3
+ - f.spade.bootstrap is working for 
+    -- f.spade  (1 x 6 sheets) 
+    -- f.spade3 (5 x 6 sheets) or (if n.boot >= 1000 5x 8 sheets)
+    -- taking the mean of only NA's returns NaN instead of NA.
+       in order to get nice Excel tables check on is.nan and change into NA
+ - f.write.xlsx works in functions, but can now also be used outside SPADE
+    -- it prints one table a list of tabels (f.spade3 e.g.) or a list of lists
+       results of f.spade.bootstrap(f.spade3 ...)
+    -- Last sheet with sessionInfo
+    
+ * f.spade.subgroups.bootstrap doesn't work yet
+ * f.write.csv make that for f.spade/f.spade3 the same tables are produced
+   as with f.write.xslx.
+\==============================================================================
+SPADE.RIVM version 4.0.041                                  for  R-3.6.2
+date: 2019,  December 19
+ - f.spade.subgroups, f.sg.output.tables, f.sg.output.tables2 changed
+   use of package "xlsx" by use of package " openxlsx" 
+ - f.spade / f.spade3 / f.spade.subgroups / f.spade.bootstrap
+   seed mandatory in function call + Info page in Excel restyled
+   
+ - still to do a) f.spade.subgroups.bootstrap + f.spade4
+               b) add final Excel sheet about sessionInfo
+\==============================================================================
+SPADE.RIVM version 4.0.039                                  for  R-3.6.2
+date: 2019,  December 16
+ Same version as  4.0.038, but now  for R-3.6.2
+\==============================================================================
+SPADE.RIVM version 4.0.038                                  for  R-3.6.1
+date: 2019,  December 12
+ - f.spade3 and f.spade.tree are working for different numbers of intakes
+   per person in a survey
+ - spade_INFO and the INFO page in Excel are working for f.spade, f.spade3
+   and f.spade bootstrap (for f.spade/f.spade3)
+ - spade_INFO is made at the beginning of the functions and assigned
+ - The function f.write.xlsx uses spade_INFO and makes the INFO page
+   which depends per function on only a few items, since most items return
+   in every function (like min.age, max.age)
+   The specific function argument like frml.ia etc are saved in the frml_list. 
+   
+ Also still to complete
+  + change xlsx:: into openxlsx::
+  + f.spade4 and the other functions should be checked
+\==============================================================================
+SPADE.RIVM version 4.0.037                                  for  R-3.6.1
+date: 2019,  December 05
+ - start with replacing xlsx by openxlsx
+ - first sheet is INFO sheet as with f.spade.subgroups
+ - last sheet is new: contains sessionInfo()  (NOT YET)
+ - start with function f.spade for 1- part ok INFO + HI sheet
+ - change old p.0.01 into p_1, p.0.10 into p_10 etcetera
+ - The INFO sheet is now okay for f.spade and f.spade.bootstrap(f.spade...
+   For the latter .Last.spade.boot is made to save the necessary 
+   original settings like dt.name and weights.name before data.bs is used.
+ - f.spade.backtrans2 changed: also frequency and amount tables are reported in
+   Excel for both backtrans.nr = 1 and backtrans.nr = 2
+ Also still to do
+  + change xlsx:: into openxlsx::
+  + add sessionInfo()
+\==============================================================================
+SPADE.RIVM version 4.0.036                                  for  R-3.6.1
+date: 2019,  November 28
+ - f.spade.bootstrap : 
+   in the last version I introduced an error. For the first call to f.spade
+   fun.name = fun.name is needed (with also a second check of the data)
+\==============================================================================
+SPADE.RIVM version 4.0.035                                  for  R-3.6.1
+date: 2019,  November 26
+ - f.spade.bootstrap improved, some small errors solved
+   important the first table is the same as calculated with f.spade3
+   since the .Random.seed is saved in the right place.
+\==============================================================================
+SPADE.RIVM version 4.0.034                                  for  R-3.6.1
+date: 2019,  November 25
+ - f.spade3 works with norms also for verbose = FALSE (see previous news)
+   the new norm files spade.EAR.1 etc where eliminated in f.spade
+   for verbose = FALSE, now there is an extra check before on.exit:
+   if(fun.name == "spade") rm.exist all files else only spade.dt.ia etc.
+   but not the new norm files
+ - f.spade.bootstrap RENEWED, works for f.spade and f.spade3 (f.spade4 to do)
+   Still to be tested with more datasets
+\==============================================================================
+SPADE.RIVM version 4.0.032                                  for  R-3.6.1
+date: 2019,  November 14
+ - f.spade3 handles now also the norms: EAR (2x) AI (1x) and UL(2x)
+ - f.spade and f.spade_prep_data have both a new argument norms.ok,
+   In f.spade3 in the first call (nonusers) and the third call (supplement)
+   norms.ok = FALSE and the norms are not considered. In the second call (users)
+   norms.ok = TRUE and now the EAR.xyz goes to spade.EAR.1 etc.
+   ATTENTION: f.spade3 doesn't handle well the norms for verbose = TRUE
+              f.spade works perfectly for all  backtrans / verbose options  
+\==============================================================================
+SPADE.RIVM version 4.0.031                                  for  R-3.6.1
+date: 2019,  November 12 
+ - removed f.check.data, since f.spade.check.data will be used
+ - changed f.spade.check.data:added fun.name, since check on survey weights
+           needed for "spade" but not for "spade3", since split in supplement
+           and non-supplement users.
+ - f.spade3 seems to work, changed all dots "." in file names into "_"
+           added adjustment (if needed) for min.age and max.age for the
+           supplement users and supplement non-users data sets 
+ - f.spade.boot.calc is now also exported and available for the user
+\==============================================================================
+SPADE.RIVM version 4.0.030                                  for  R-3.6.1
+date: 2019,  November 8 
+ - f.spade: corrected: in modelling the fractional polynomials with survey
+            weights, these weights were not used. Since this is not possible
+            in mfp, the weights are used to make another data.frame with
+            10 * weights persons for each individual. 
+            Thanks to Sciensano, Karin De Ridder, who discovered some
+            discrepancies with SPADE output from 2017      
+ - f.spade.subgroups uses f.spade with backtrans.nr = 3
+   added in f.spade just before returning HI.dens, 
+   the function.f.comparison.means, which compares the means of the original
+   intakes and the HI's in HI.dens. The result is written to LOGBOOK.flnm 
+ - all functions of mfp-package in SPADE.RIVM are removed, since mfp
+   is now used again with the new correction / approach  
+\==============================================================================
+SPADE.RIVM version 4.0.029                                  for  R-3.6.1
+date: 2019,  October 29            still in progress towards SPADE 4.0.0
+ - new function: f.spade.check.data (substitutes f.spade.check)
+   this function tests for age/sex/individual covars/weights
+   if every person has a unique value for each of these variables
+   i.e. for sex : or 1 (male) or 2 (female) 
+ - f.spade.subgroups for a 2-part model is working, since the persons
+   with only one observations are not eliminated anymore!
+\==============================================================================
+SPADE.RIVM version 4.0.028                                   for  R-3.6.1
+date: 2019,  October 18 still in progress
+ - changed name f_spadeDataPrep.R in f.spadeDataPrep.R
+ - f.spade.boot.calc changed:
+    bootstrap t-CI's changed in normal CI's orig +/- (Z_alpha) * Bootstrap.sd
+    the function calculates now se1000 (if n_boot >= 1000) and se based on
+    the first 200 bootstrap samples
+ - f.spade.bootstrap.new gives now also the results in Excel with several
+   pages. The first page is an info page, like in f.spade.subgroups
+ - f.set.paths is now the place where the 5 subfolders of SPADE.OUTPUT.PATH
+   are defined. Two GENRAL objects are made SPADE.FOLDERS and .MESSAGE_FOLDERS
+   The first one is used by all functions for writing and plotting, the last
+   object is the final message where all ouptut can be find
+   i.e. 1_plots is substituted by SPADE.FOLDERS[1] and 
+        3_csv_tables by SPADE.FOLDERS[4]
+   This means that many functions ar revised
+ - NOTE: SPADE uses (only in f.spade) the function mfp and not fp 
+ 
+ - *** f.spade.subgroups for a 2-part model still doesn't work yet ***
+\==============================================================================
+SPADE.RIVM version 4.0.027                                   for  R-3.6.1
+date: 2019,  September 12
+ - first version of a complete f.spade.bootstrap.new
+ - f.spade.boot.calc uses
+   percentile CI's for n.boot >= 1000 (bs_{alpha/2}, bs_{1-alpha/2}
+   or bootstrap t-CI's for n < 1000 (default n.boot = 200)   
+\==============================================================================
+SPADE.RIVM version 4.0.026                                   for  R-3.6.1
+date: 2019,  September 05
+ - devellop / test parallel for bootstrap
+\==============================================================================
+SPADE.RIVM version 4.0.025                                   for  R-3.6.1
+date: 2019,  September 04
+ - f.spade.bootstrap further developped
+ - all paths adapted and changed into e.g. 
+   paste0(spade.output.path, "1_plots") into 
+   paste0(spade.output.path, "/1_plots") etcetera also for writing csv or
+   Excel files
+\==============================================================================
+SPADE.RIVM version 4.0.024                                   for  R-3.6.1
+date: 2019,  August 29
+ - f.spade.bootstrap.new is in development with RAO apporach
+   completed the roxygen2 tags in the header
+\==============================================================================
+SPADE.RIVM version 4.0.023                                   for  R-3.6.1
+date: 2019,  August 13
+ - folder 4_r_pseudo_binaries is called now 4_r_binaries
+\==============================================================================
+SPADE.RIVM version 4.0.022                                   for  R-3.6.1
+date: 2019,  August 08
+ - New development, actualy adapting 
+ SPADE.RIVM/tests/testthat/f_00_RUN_scripts_manual.R
+ and ".spade.rivm.version" changed into the packe into ".spade.rivm4.version"
+\==============================================================================
+SPADE.RIVM version 4.0.021                                   for  R-3.6.1
+date: 2019,  August 01
+ - Same version of SPADE.RIVM 4.0.020 but since R has new internals
+   this version is compiled under R-3.6.2
+ - one new function to print the output of RMD
+   f.print.output.table
+=======
+SPADE.RIVM version 4.0.021                                   for  R-3.6.1
+date: 2019,  August 01
+ - Same version of SPADE.RIVM 4.0.020 but since R has new internals
+   this version is compiled under R-3.6.2
+\==============================================================================
+SPADE.RIVM version 4.0.020                                   for  R-3.4.3
+date: 2018,  February 28
+ - f.set.paths makes if needed the 4 subdirectories in SPADE.OUTPUT.PATH
+   SPADE.OUTPUT.PATH (if not present or given, makes a standard one)
+   and the sub folders "1_Plots" "2_Tables" "3_Logbooks" "4_R_binaries"  
+\==============================================================================
+SPADE.RIVM version 4.0.019                                   for  R-3.4.1
+date: 2017,  July 20
+- f.spade is improved
+          In case BCNfpLfp, only backtrans.nr == 2 works. So a message is
+          given in case of "BCNfpLfp" and backtranbs.nr==1
+- f.spade stops if the between person variance < STOP_bpVAR 
+  which has actual value 1E-4, but can be changed by the uses
+\==============================================================================
+SPADE.RIVM version 4.0.018                                   for  R-3.4.1
+date: 2017,  July 20
+- f.spade introduced a BUG by putting in 
+          in a function argument  >>> verbose=verbose <<<
+  THIS LEADS to a RECURSIVE ERROR      
+  FURTHERMORE: by changing a name in a function definition, DO NOT
+  automatically change the new in the new name, since in a function call
+  to another function the old name is NOT CHANGED
+  
+  SPADE.RIVM is tested against SPADE.RIVM3.1 and is ok
+  4 differences since now NA is written in output and not a "."
+  also over-all EAR and UL are filled in if for all ages the same!
+\==============================================================================
+SPADE.RIVM version 4.0.017                                   for  R-3.4.1
+date: 2017,  July 19
+- f.spade the BBcs and Lfp fit of the model is now reported in the logbook
+          and works also fine for personalized covariables
+\==============================================================================
+SPADE.RIVM version 4.0.016                                   for  R-3.4.1
+date: 2017,  July 18
+- Lfp part (logit Normal model with fp) is automatically scaled as follows
+- if model.type is BCNfpLfp 
+  - f.spadeDataPred puts column ageScaled in spade.dt.if and spade.dt.pred
+  - f.spade changes automatically age int ge Scaled in frml.if.char[3]
+    at the beginning of modelling the the frequencies with Lfp in BCNfpLfp
+\==============================================================================
+SPADE.RIVM version 4.0.015                                   for  R-3.4.1
+date: 2017,  July 18
+- f.spade all checks on the lme4 version are eliminated and only
+          lme4 version 1.x.y can be used
+- f.spade.by produces now also the total habitual intake distribution results
+
+  WE now use also ByteCompile  (Desription file ByteCompile: true
+\==============================================================================
+SPADE.RIVM version 4.0.014                                   for  R-3.4.0 
+date: 2017,  May 26
+ - f.spade.backtrans, f.spade.bootstrap, f.spade, f.spadeDataPrep, f.write.csv 
+   are all improved during testing the previous version. 
+ - Now f.spade gives only the percentages or AI or the ones defined by the user
+ - f.spade calculates spearman.rho only once during the bootstrap
+ - the LB and UB boot.csv have now the correct filenames (not .csv.csv)
+ - this version of SPADE.RIVM passes the manual tests
+\==============================================================================
+SPADE.RIVM version 4.0.013                                   for  R-3.4.0 
+date: 2017,  May 23
+ - situation at start of tests for 1-part and 2-part model in manual
+   For VCP version 4.0.008 is used
+\==============================================================================
+SPADE.RIVM version 4.0.012          for R 3.0.1 / R-3.3.2 
+date: 2017,  May 8
+ - f.select and f.spadeDataprep are improved in the sense that age is
+   not longer mandatory. This is for the use in SPADE.COVARS
+ - the actual tests in SPADE.RIVM are all passed
+\==============================================================================
+SPADE.RIVM version 4.0.011           for R 3.0.1 / R-3.3.2 
+date: 2017, April 19
+ - Some minor changes to f.spade and f.spade.bootstap
+   A T T E N T I O N                                       A T T E N T I O N
+   f.spade.bootstrap works for 1-part model, (backtrans.nr=1 checked)
+   but still to check for backtrans.nr=2; does not work yet for 2-part model !! 
+\==============================================================================
+SPADE.RIVM version 4.0.010           for R 3.0.1 / R-3.3.2 
+date: 2017, April 18
+ - changed f.spade.sampling, f.spade.bootstrap and f.data.one.obs.pp
+ - f.spade.sampling (with tests) is completely renewed, in the sense that
+   individuals (id's) may have different number of observations.
+   Default f.spade.sampling uses age as stratum, but every stratum in the
+   data can be used for stratified sampling
+ - f.data.one.obs.pp is improved. f.data.one.obs.pp returns a data set with the first 
+   observation of each individual (id)
+ - f.spade.bootstrap uses again f.spade.sampling for the bootstrap sampling
+   on *individuals*, without taking survey weights into account
+   A T T E N T I O N                                       A T T E N T I O N
+   f.spade.bootstrap works for 1-part model, but not yet for 2-part model !! 
+\==============================================================================
+SPADE.RIVM version 4.0.009           for R 3.0.1 / R-3.3.2 
+date: 2017, March 28
+ - REFACTORING ITEMS
+ * output.name: date and time removed
+ * if.mdl.type changed into model.type with the following
+   string options
+   BCNfp     = 1-part model Normal distribution with fractional polynomials
+   BCNfpBBcs = 2-part model for amounts Normal with fp 
+                          for freq. Beta-Binomial Logistic with cubic splines
+   BCNfpBBcs = 2-part model for amounts Normal with fp
+                          for freq. Logistic model with fractional polynomials
+ - NEW FUNCTIONS
+   f.data.one.obs.pp a function with takes the first observation per id from data                        
+             this function will be used to make a data set with for each
+             individual one observation, needed for backtrans.nr=2
+   f.spadeDataPrep and f.rmMissingAges are improved (during testing!) 
+   A lot of other small details are changed in various functions.
+\==============================================================================
+SPADE.RIVM version 4.0.008           for R 3.0.1 / R-3.3.2 
+date: 2017, February 28
+ - In case backtrans.nr=1 population data are needed and in case
+   backtrans.nr=2 with age in the weights population data are NOT ALLOWED
+   To make f.spade.bootstrap work, we construct in f.spade.bootstrap
+   dt.pop=NULL, a fake population, with for all age population number 50
+ - For backtrans.nr=1 there are still problems with the norms!
+\==============================================================================
+SPADE.RIVM version 4.0.007           for R 3.0.1 / R-3.3.2 
+date: 2017, February 27
+ - f.spade and f.spade.bootstrap work now for backtrans.nr=1, with and
+   without given population numbers. If not given, f.spade considers the
+   numbers per age in the data as the population numbers
+\==============================================================================
+SPADE.RIVM version 4.0.006           for R 3.0.1 / R-3.3.2 
+date: 2017, February 23
+ - f.spade.bootstrap is now working with ONLY option >>> backtrans.nr=2 <<<,
+   even when there are no persons in the data for some ages!
+   The bootstrap will not work for very small age classes (e.g. every year)
+   if there are only a few persons for certain ages and some of them have 
+   only zero intakes. This will result in a bootstrap sample without that age
+   and the bootstrap stops. Larger age classes will resolve this data problem
+   
+ - f.spade.bootstrap DOES NOT WORK YET FOR OPTION backtrans.nr = 1
+\==============================================================================
+SPADE.RIVM version 4.0.005           for R 3.0.1 / R-3.3.2 
+date: 2017, February 23
+ - f.spade works perfectly on data with missing ages in it (eg no women age 69)
+ - ATTENTION: f.spade.bootstrap has to be revised
+   The idea is to make the program maybe a bit slower but better to
+   maintain (LEAN)
+\==============================================================================
+SPADE.RIVM version 4.0.004            for R 3.0.1 / R-3.3.2 
+date: 2017, February 22
+ - f.spade and f.spade.bootstrap corrected for backtrans.nr==2
+   obs.per.age is now made in the right way
+ - still to be done: construct obs.per.age for backtrans.nr==2 in
+   such a way that missing years are allowed 
+   (or build in a check on missing years)
+\==============================================================================
+SPADE.RIVM version 4.0.003            for R 3.0.1 / R-3.3.2 
+date: 2017, February 7
+ - f.age.distr.plot.R adapted (problem NOT RESOLVED) for
+   smoothed curves in last plot: dimensions of data.dt are wrong
+   STILL TO BE RESOLVED
+\==============================================================================
+SPADE.RIVM version 4.0.002            for R 3.0.1 / R-3.3.2 
+date: 2016, December 30
+ - If no population data are used (since the weights correct for age)
+   the mean model result over all ages should be compared with the
+   weighted sample mean of the original data.
+   This is corrected in f.spade.final.stats and already used in 
+   the new VCP study
+\==============================================================================
+SPADE.RIVM version 4.0.001            for R 3.0.1 / R-3.3.2 
+date: 2016, December 29
+ - Start new development branch for a new core (ia.method not needed!) 
+ - The description of SPADE.RIVMN in man does not contain the date and 
+   version number anymore. A question of LEAN, and everything is still working
+ - In the R working directory is a f.setPkg function made
+   to set pkg to SPADE.RIVM of SPADE.RIVM
+ - ONLY f.spade and f.spade.bootstrap are working and the data
+   spade.dt.if / spade.dt.ia /spade.dt.pred are made by
+   f.spadeDataPrep
+ - ATTENTION the file NAMESPACE is the old one, since the devtools
+             version does not include the Fortran code (at the moment)
+\==============================================================================
+SPADE.RIVM version 3.1.08             for R 3.0.1 / R-3.3.2 
+date: 2016, December 15
+ - in some functions f.write.xlsx added.
+ - the manual script and the function f.test.scripts.manual
+   for testing the manual    with this version, is working with tolerance = 0.5
+\==============================================================================
+SPADE.RIVM version 3.1.07              for R 3.0.1 / R-3.3.2 
+date: 2016, December 12
+ - f.write.csv improved by changing write.csv into write.table 
+   now the tables in the csv files are again compatible with version 3.1
+ \==============================================================================
+SPADE.RIVM version 3.1.06              for R 3.0.1 / R-3.3.2 
+date: 2016, November 22
+ - This version is version 3.1.05 but now for the new R release R-3.2.2
+\==============================================================================
+SPADE.RIVM version 3.1.05              for R 3.0.1 / R-3.3.1 
+date: 2016, October 31
+ - This version works also under LINUX on the RIVM R-server
+   a) use devtools::build(pkg) with pkg the path to SPADE.RIVM
+   b) the resulting build SPADE.RIVM_3.1.05.tar.gz should be copied to
+      S:\R\dekkersa
+   c) start R-server and install local package from
+      /s-schijf/dekkersa/SPADE.RIVM_3.1.05.tar.gz 
+\==============================================================================
+SPADE.RIVM version 3.1.04              for R 3.0.1 / R-3.3.1 
+date: 2016, October 4
+ - f.consump is exported for use in f.spade.bootstrap and f.spade
+\==============================================================================
+SPADE.RIVM version 3.1.03              for R 3.0.1 / R-3.3.1 
+date: 2016, September 7
+ - f.spade and f.spade.bootstrap are improved
+   f.spade.bootstrap works now also for extra covariables like sex and ffq
+   so ONLY PERSONALIZED covariables (not season, DOW etc)
+   f.spade and f.spade.bootstrap work now also with these covariables
+   and without fp/cs(age)
+ - f.spade gives now an error it the between person variance is less than 1e-6
+   f.spade.bootstrap has now a try around the call to f.spade during the
+   bootstrap.
+\==============================================================================
+SPADE.RIVM version 3.1.02              for R 3.0.1 / R-3.3.1 
+date: 2016, September 5
+ - use of truehist:  call truehist is changed into MASS::truehist in
+   * f.spade.multiple (2x)
+   * f.spade (6x)
+   * f.spaed.neverconsumers (1x)
+ - f.spade.bootstrap corrcted small typo, now f.spade.boostrap is also working
+   for PERSONAL covariates like sex (and age). 
+   PERSONAL covariates are covariates which can have only ONE value per person
+   NON-PERSONAL covariates can have more values (like season or dow, and then
+                f.spade.newdata and f.spade.covars should be used.
+ - f.spade.bootstrap gives now an error if extra covariables are present
+   and backtrans.nr==1 is used with the message that 
+   option backtrans.nr=2 should be used explicitly in the call
+\==============================================================================
+SPADE.RIVM version 3.1.01              for R 3.0.1 / R-3.3.1 
+date: 2016, August 30
+  - in all bootstrap functions maximum 500 instead of 250 extra bootstraps
+    will be carried out if necessary.
+\==============================================================================
+SPADE.RIVM version 3.1              for R 3.0.1 / R-3.2.2 
+date: 2015, November 10 
+  - the name of this file is changed from NEW into NEWS
+  - f.spade.pseudo.calc comments are improved, i.e. HI.pseudo should be a
+    data.frame of two columns, 1-st is called "age" and 2-nd can be HI, or
+    amounts, frequencies, the name of the 2-nd column is not used explicitly
+  - f.spade.sampling is improved and now more than 2 observations per person
+    are allowed. The only restriction is that all persons have the same number
+    of observations. The output is now also dt.boot.dt or an equivalent
+  - NEW f.spade.sampling.extra for f.spade.bootstrap, works the same as
+    f.spade sampling, but gives also the LST of indexes in the output-list
+  - f.spade.bootstrap with a new function f.spade.sampling.extra since
+    f.spade.bootstrap is programmed with efficiently use of spade.dt.if in
+    case of use.gamlss
+  - f.spade.maxfort.bootstrap
+  - f.spade3.bootstrap
+  - f.spade4.bootstrap      
+    are all 4 adapted to the change in f.spade.sampling
+  - since it essential that the data of a person (same id) are en bloc
+    dt is ordered at the beginning on $id
+  - f.spade.wnc.boostrap is NOT CHANGED and is only valid for 2 obs. per person
+  - f.spade.backtrans is improved and now the options EAR.distr and EAR.vc
+    are handled in the right way. (
+    This is still to be done for f.spade.backtrans2 !!
+  - f.spade is improved, since a check on the total length of the
+    spade.model.txt name including the path is carried out. If nchar > 125
+    then f.spade stops with a clear message that the name is too long
+\==============================================================================
+SPADE.RIVM version 3.1              for R 3.0.1 / R-3.2.2 (new)
+date: 2015, September 16
+  - f.spade.neverconsumers: the following bug is repaired
+    before this bug was repaired, population numbers were used separately
+    for user and non-users to calculate the number of pseudo persons for
+    each person in the sample. In the actual version this is done at once 
+    for all persons together (users and non-users), which leads to the correct
+    number of pseudo persons per person. Correct means: that the numbers per
+    age in the pseudo sample correspond with the numbers per age in the 
+    population    
+  - f.spade.times: three old lines are removed, changes only the case that
+    dt.pop is used and no survey weights are used
+  - f.spade is changed, f.spade.neverconsumers,f.spade3 and f.spade4
+    work now, besides fp(age) and/or cs(age) in the right hand formula's
+     also with constants 1 and cs1 respectively.
+  - NOTE: a not documented change in SPADE.RIVM versions 3.01-3.04 
+    mfp not weighted for amounts is changed back in the old version,
+    although the weighting is not as intended, it seems better to use
+    this weighting w.r.t. to do any weighting in the use of mfp 
+\==============================================================================
+SPADE.RIVM version 3.04              for R 3.0.1 / R-3.2.0
+date: 2015, June 8
+  - f.spade the condition for the 2-part model for cs1 is changed in
+    If ~cs(age) in frml.if and less than 5 observations an error is given
+    that only ~cs1 is allowed OR fp(age,1) (a fractional polynomial of order
+    1 with gamlss, which gives no convergence problems in case of 2 age units.
+  - f.spade3.bootstrap is improved
+  		in the bootstrap part, the call to f.spade contained 2 minor mistakes
+  		weights.name=weights.name is now corrected into weights.name="boot.weights"
+  		and nsusu.var="user" is corrected into nosusu.var=nonsusu.var 
+\==============================================================================
+SPADE.RIVM version 3.03              for R 3.0.1 / R-3.2.0
+date: 2015, June 6
+  - SPADE works now with only one or two age units in most cases
+    in the 2-part model at least 4 age units are needed to use ~cs(age).
+    if not, ~cs1 should be used.
+  - n.pop is now made in the right way, if there are only 2 age units
+  - f.smooth is now only used if there are at least 5 age units present
+  - f.spearman.rho together with f.spade is improved: if there are in a 2-part
+    model only positive or only zero intakes a clear error is given that 
+    says that the user should look at his data
+\==============================================================================
+SPADE.RIVM version 3.02              for R 3.0.1 / R-3.1.2
+date: 2015, January 23
+  - in the previous version age with one unit, e.g. all subjects have age=1 
+    was not handled well. This version allows for f.spade and f.spade.bootstrap
+    that only one age unit is present in the data. 
+    Note there are still diagnostic plots, but plots with age are not present
+  - functions which are adapted are
+    f.HI2table
+    f.spade.backtrans and f.spade.backtrans2
+    f.spade.bootstrap and f.spade.boot.summary
+    f.spade.pseudo.sampling
+    f.write.csv
+\==============================================================================
+SPADE.RIVM version 3.01              for R 3.0.1 / R-3.1.2
+date: 2015, January 8
+  - f.spade is changed, to handle the case var.between.ia = 0 (zero)
+    this degenerated case is now handled by setting var.between.ia
+    to 1e-08 and dgts.distr = 8
+    In this case the user can see that the HI-distribution has almost
+    no variance. This change is made for the simulation study at the UFRGS
+    of Porto Alegre (Greice Laureano)
+\==============================================================================
+SPADE.RIVM version 3.0              for R 3.0.1 / R-3.1.2
+date: 2014, November 25
+  - Some typo's are corrected and the CITATION file
+
+\==============================================================================
+SPADE.RIVM version 3.0              for R 3.0.1 / R-3.1.2
+date: 2014, November 13
+		= SPADE.RIVM with only the main functions exported
+\==============================================================================
+SPADE.RIVM version 3.0              for R 3.0.1 / R-3.1.2
+date: 2014, November 11
+  - f.spade.backtrans and f.spade.pseudo.calc are improved:
+    The CSV file which contains the changes in the AI-nrom and results
+    starts with sep=;
+\==============================================================================
+SPADE.RIVM version 3.0              for R 3.0.1 / R-3.1.1
+date: 2014, November 7
+  - NEW: small corrections for handling xxx.names.male and xxx.names.female
+         if sex is not used as covariable, EAR.name, AI.name etc. are
+         set correctly in f.spade.by before the call to f.spade.
+\==============================================================================
+SPADE.RIVM version 2.33.01          for R 3.0.1 / R-3.1.1
+date: 2014, September 11
+  - NEW: citations to article and manual R: citation("SPADE.RIVM")
+  - NEW: the course data (see manual) are now available in the package
+          and the old vcp3 data are removed
+  - NEW: the content of R statement help(SPADE.RIVM) is updated 
+  - NEW: the content of the description file is updated
+  - f.write.csv is improved by adding in the output on the first line
+    sep=;. Now the csv files can be opend directly in Excel by double clicking
+  - In f.spade.supplement and f.spade3 some pdf-files and one txt file
+    where not written in SPADE.OUTPUT.PATH due to a missing slash "/".
+\==============================================================================
+SPADE.RIVM version 2.32.12          for R 3.0.1 / R-3.1.1
+date: 2014, September 9
+  - f.spade3, f.spade3.plot, f.spade.tree f.spade.summary,
+    f.spade.final.stats and f.spade are debugged and the new layout is ready
+    for the manual, version 1.01
+  - .spade.version and .spade.VERSION (f.spade) are changed into
+    .spade.rivm.version and .spade.rivm.VERSION 
+    in f.spade3 etc only .spade.version is changed into .spade.rivm.version
+\==============================================================================
+SPADE.RIVM version 2.32.11          for R 3.0.1 / R-3.1.1
+date: 2014, September 4
+  - f.spade.by improved, since the previous version did not work with
+    dt.pop (error in f.age.distr.plot)
+    The solution is to use only backtrans.nr = 2 and n.ppa = 250
+\==============================================================================
+SPADE.RIVM version 2.32.10          for R 3.0.1 / R-3.1.1
+date: 2014, September 2
+  - f.spade.by improved by a) now detecting in the right way the minimum
+    and maximum age of a group-level by first cutting the grouplevel age
+    from min.age-max-age and then detecting the actual min.group.age and mga
+  - also the variable age.classes is adapted if max.group.age < max.age
+    This step is only done for max.group.age > age.classes[nac-2]
+    here nac is length of age.classes
+  - some minor changes in f.spade4.bootstrap and f.spade.boot.summary
+    neveruser.name in f.spade4.bootstrap was not used in right way
+\==============================================================================
+SPADE.RIVM version 2.32.09          for R 3.0.1 / R-3.1.1
+date: 2014, September 1
+  - The previous version had a lot of wrong SPADE calls instead of SPADE.RIVM
+    all these points are solved now
+\=============================================================================
+SPADE.RIVM version 2.32.08          for R 3.0.1 / R-3.1.1
+date: 2014, August 27
+  - f.spade.by is updated 
+    a) if a split in subgroup causes that a person has only one observation
+       in two different subgroups (so, one obs in a subgroup) this observation
+       is eliminated to guarantee that all persons have at least TWO obs.
+    b) the resulting tables are saved (one per sheet) in en Excel file
+       with the first sheet called "General info", subsequent sheets have
+       the name of group with the level name and min.group.age max.group.age
+    c) missing years are handled correctly
+  - to plot correctly the final plots with the distributions per year
+    in case of missing years also f.spade.backtrans and f.age.distr.plot 
+    are updated   
+\==============================================================================
+SPADE.RIVM version 2.32.07          for R 3.0.1 / R-3.1.1
+date: 2014, August 20
+  - f.spade.by improved, f.spade.by allows the user to analyse a data set
+    for men and women at once, but with two different models.
+    by stands for the SAS BY options
+    eg by.names="gewest" with gewest 4 levels north, east, south and west
+    gives four different analyses in gewest_north gewest_east etc.
+\==============================================================================
+SPADE.RIVM version 2.32.06          for R 3.0.1 / R-3.1.1
+date: 2014, July 01
+  - numerical problem with Box-Cox transformation solved for very small
+    lambda e.g. 1*10^(-16) for lambda < 0.0001 lambda is set to zero
+    since Box-Cox transformation dividing by lambda gives wrong results.
+  - heading f.spade.boot.summary option to.plot=2 title improved 
+\==============================================================================
+SPADE version 2.32.05          for R 3.0.1 / R-3.1.0
+date: 2014, June 27
+  - extra check on use f.GQlogit.inverse (still to do logistic with fp(age))
+  - f.spade3 and f.spade3.bootstrap some small improvements
+  - f.spade.supplement and f.spade4: eliminated small bugs
+\==============================================================================
+SPADE version 2.32.04           for R 3.0.1 / R-3.1.0
+date: 2014, June 16
+  - extra check on use f.GQlogit.inverse
+\==============================================================================
+SPADE version 2.32.04           for R 3.0.1 / R-3.1.0
+date: 2014, June 13
+  - f.spade improved: logistic regression is now available under newest
+    lme4 library (only for backtrans.nr=2, backtrans.nr=1 is still to do)
+  - also f.spade.backtrans, f.spade.final.stats and f.GQ.logit.inverse
+    are improved (also to avoid unnecessary warnings) 
+\==============================================================================
+SPADE version 2.32.03           for R 3.0.1 / R-3.1.0
+date: 2014, June 11
+  - f.spade is improved by handling lme4.version
+  - f.dev.on has now option plot.dev = 5 for printing in Journal of Nutrition
+  - some other minor changes have been made
+\==============================================================================
+SPADE version 2.32.02           for R 3.0.1 / R-3.1.0
+date: 2014, June 04
+  - SPADE (at least for 1- and 2-part models can handle missing ages 
+    therefore f.spade.backtrans2 and f.spade.final.stats and
+    f.spade.boot.sumamry are changed
+\==============================================================================
+SPADE version 2.32.01           for R 3.0.1 / R-3.1.0
+date: 2014, April 27
+  - SPADE is build under R-3.1.0                            build under R-3.1.0
+		- f.spade4 final plot revised now ecdf of AS and SA are plotted correctly
+		- f.spade.supplement changed summary(res.BB) into 
+		  summary(res.BB,type="qr", robust=T) since summary.gamlss R-3.1.0 is changed
+\==============================================================================
+SPADE version 2.32.01           for R 3.0.1 / R-3.0.3
+date: 2014, April 24
+  - This version is used for the manual of SPADE version 1.0
+		- xlsx is now automatically loaded
+\==============================================================================
+SPADE version 2.32.01           for R 3.0.1 / R-3.0.3
+date: 2014, April 23
+		- f.spade changed summary(res.BB) changed in 
+		  summary(res.BB,type="qr",robust=T) to avoid unnecessary warnings
+\==============================================================================
+SPADE version 2.32.01           for R 3.0.1 / R-3.0.3
+date: 2014, April 22
+		- f.spade.summary is a new function to make a summary with final table
+		  from bin_results/spade*model.bin and spade*table.bin for spade and spade3
+		- f.spade, f.spade3 and f.spade.final.stats are changed for f.spade.summary 
+\==============================================================================
+SPADE version 2.31.08           for R 3.0.1 / R-3.0.3
+date: 2014, April 17
+  - f.spade eliminated 3 typo's, now outlier.ok is working well
+\==============================================================================
+SPADE version 2.31.08           for R 3.0.1 / R-3.0.3
+date: 2014, April 14
+		- f.spade4 and f.spade4.bootstrap changed the formula arguments in line
+		  with the formula arguments of the other SPADE functions, i.e.
+		  multi.frml.ia non.frml.ia and supp.frml.ia are changed into
+		  frml.ia.multi frml.ia.non and frml.ia.supp  idem for *.if
+		- f.spade.supplements improved, now the *999.txt file is written correctly
+		- f.spade and f.spade.maxfort.bootstrap is now writing *.000.txt to file again
+		  ***a small part of f.spade should be rewritten to avoid any writing***
+\==============================================================================
+SPADE version 2.31.07           for R 3.0.1 / R-3.0.3
+date: 2014, April 11
+  - new function f.spade.boot.calc for extracting output tables from
+    res.boot, the n.boot result tables of the bootstrap
+    f.spade.boot.calc handles tables with more than 1 row but also with 1 row
+    f.spade.boot.calc is only used in f.spade.maxfort.bootstrap and
+    has to be used also in the earlier bootstrap and in f.spade.boot.summary
+  - f.spade and f.spade pseudo sampling are improved and do not give any
+    output in external files or on the Console during a bootstrap
+  - also f.spade.maxfort. f.spade.maxfot.bootstrap, f.spade.boot.summary are
+    improved
+\==============================================================================
+SPADE version 2.31.06           for R 3.0.1 / R-3.0.3
+date: 2014, April 10
+  - f.spade.maxfort.bootstrap improved: writes now the results of
+    COMPOUND, ENERGY en MAXSUPP to **different** csv files 
+    with in the names _1C _2E end _3MS
+\==============================================================================
+SPADE version 2.31.05           for R 3.0.1 / R-3.0.3
+date: 2014, April 10
+  - f.spade.boot.summary final plot (to.plot=2) with confidence interval(s)
+    works now also for only ONE class
+\==============================================================================
+SPADE version 2.31.04           for R 3.0.1 / R-3.0.3
+date: 2014, April 9
+  - f.spade.maxfort and f.spade.maxfort.bootstrap are improved by adding 
+    some lines to remove all generated output in .Rdata (equal to "pos=1")
+\==============================================================================
+SPADE version 2.31.03           for R 3.0.1 / R-3.0.3
+date: 2014, April 8
+  - problems with differences between lme4 versions 0.99999-x en 1.0-x
+    solved by checking the first version digit ("0" resp. "1") and not
+    therefore Rversion is replaced bij lme4.version.
+    Note that lme4-1.0-5 runs under R-3.0.1-R-3.0.3
+\==============================================================================
+SPADE version 2.31.02           for R 3.0.1 / R-3.0.3
+date: 2014, April 7
+  - small changes in console output of f.spade.supplement
+\==============================================================================
+SPADE version 2.31.01           for R 3.0.1 / R-3.0.3
+date: 2014, April 3
+  - the following functions are new and can be used for estimating the
+    free level for supplement fortification
+    f.spade.maxfort for estimating the free space for supplement fortification
+    f.spade.maxfort.table to make the tables for COMPOUND ENERGY and MAXSUPP
+    f.spade.maxfort.bootstrap to do the bootstrap for all three types
+    f.spade.maxfort.boot.summary analogous to f.spade.boot.summary
+  - the next functions are improved
+    f.spade.boot.summary / f.spade.multiple / f.spade.pseudo.calc
+\==============================================================================
+SPADE version 2.30.07           for R 3.0.1 / R-3.0.3
+date: 2014, April 1
+  - f.spade.maxfort is improved and works also for only one food source
+  - f.spade.maxfort.table is developed to be used in f.spade.maxfort and
+    in f.spade.maxfort.bootstrap, which is still under development 
+\==============================================================================
+SPADE version 2.30.06           for R 3.0.1 / R-3.0.3
+date: 2014, March 28
+  - NEW FUNCTION *** f.spade.maxfort ***
+    for estimation maximum fortification level for supplements, 
+    based on f.spade.multiple (not on f.spade4)
+  - f.spade.multiple changed but still a pdf file is opened with plot.dev=1
+  - f.dev.on changed hidden variable .RStudio.ok is eliminated
+    The check for use of RStudio is done with Sys.getenv("RSTUDIO")
+    which is 1 of RStudio is used and "" if not
+\==============================================================================
+SPADE version 2.30.05           for R 3.0.1 / R-3.0.3
+date: 2014, March 27
+  - f.spade improved lines 1302-1303 to get the degrees of freedom
+    for the mfp residuals. The bug appeared only by using f.spade4
+\==============================================================================
+SPADE version 2.30.04           for R 3.0.1 / R-3.0.3
+date: 2014, March 26
+  - f.spade.supplement / f.spade.tree are changed w.r.t. the output to the 
+    console. This output is now more conform the output of f.spade
+  - f.spade / f.spade.final.stats are changed w.r.t. printing nr.zeros
+    in the actual version a data.frame dt.zeros is made and printed
+\==============================================================================
+SPADE version 2.30.03           for R 3.0.1 / R-3.0.3
+date: 2014, March 25
+		- f.spade.supplement: output in console is changed, according to the output
+		  of f.spade for episodical intakes (see description in change folder)
+\==============================================================================
+SPADE version 2.30.02           for R 3.0.1 / R-3.0.3
+date: 2014, March 24
+  - f.spade is now working for R-3.0.1 and higher
+  - a small bug is eliminated from f.spade.boot.summary. The last plot of 
+    in f.spade.bootstrap with the confidence intervals is now plotted.
+\==============================================================================
+SPADE version 2.30.01           for R 3.0.1 and R-3.0.2
+date: 2014, February 3
+  - f.spade: is updated and can handle lme4 for R-3.0.1 and R-3.0.2
+    Changed are:
+    @REmat[x,y] for the within and between variances is changed into
+    v.inner <- attr(VarCorr(res.2pos),"sc")^2
+    v.between <- c(VarCorr(res.2pos)$id)
+    @dims["n"] is changed into @devcomp$dims["n"]
+    @fixed is changed into the use of function fixef  fixef(dt.lme.ia)
+    For backwards compatibility variabele Rversion is made: "3.0.1"or "3.0.2" 
+\==============================================================================
+SPADE version 2.29.04           for R 3.0.1 (since RIVM uses still 3.0.1)
+date: 2013, December 13
+  - f.spade4: some more objects are removed at the end and f.dev.off
+    should close all graphics if plot.dev > 1
+\==============================================================================
+SPADE version 2.29.03           for R 3.0.1 (since RIVM uses still 3.0.1)
+date: 2013, December 12
+  - f.spade.neverconsumers 
+    line 174 call to f.spade was lambda.orig=lambda.orig changed into
+             lambda = lambda.orig
+  - same mistake solved in f.spade.by
+  - The change from lambda.orig to lambda in f.spade.supplement was not 
+  	saved in the library. This is corrected now.
+\==============================================================================
+SPADE version 2.29.02           for R 3.0.2
+date: 2013, December 3
+  - f.spade is changed since plot 5 was not made under backtrans.nr == 4
+    which is used by f.spade.multiple
+  	>> plot 5 (qq-plot and histogram of the residuals of the amounts model) 
+		Solution: the actual plot 5 is copied in the if-statement 
+		if(backtrans.nr == 4) before return(...)
+	- f.spade.multiple is improved, now all plots are plotted!  
+\==============================================================================
+SPADE version 2.29.01            for R 3.0.2
+date: 2013, October 28
+	- R 3.0.2 with 64-bits and 32 bits library
+	- f.spade stops when a 2-part model is defined but a 1-part is needed 
+	  and gives a more clear statement back to the user
+	  this is important for f.spade4 where sometimes happens that all
+	  (non)users of a supplement have daily intakes instead of episodically
+	- f.spade.bootstrap: produces also one xlsx file with
+	  3 sheets: habitual intakes table, 
+	            lower bounds table 
+	            upper bounds table
+	- Output on screen and in csv files is improved (AI = NA for bootstrap) in
+	  * f.spade 
+	  * f.spade.bootstrap
+	  * f.spade3.bootstrap
+	  * f.spade.boot.summary
+	- Some typo's are removed
+	- f.spade saves the output table in the working directory
+	- in all functions with argument lambda.orig, lambda.orig is replaced by 
+	  lambda, and first statement is lambda.orig <- lambda in these functions
+\==============================================================================
+SPADE version 2.28            for R 2.15.3
+date: 2013, June 24
+  - f.spade and f.spade3.bootstrap are improved: output of f.spade3.bootstrap
+    is now conform f.spade.bootstrap and avoids printing the trace of gamlss
+\==============================================================================
+SPADE version 2.28            for R 2.15.3
+date: 2013, June 20
+  - f.spade and f.spade3 are improved in order to avoid printing the trace
+    of gamlss in f.spade3.bootstrap
+  - a typo causing an error is corrected in f.spade.wnc.bootstrap
+\==============================================================================
+SPADE version 2.28            for R 2.15.3
+date: 2013, June 18
+	- f.spade.wnc.bootstrao corrected for some minor mistakes
+	- f.spade changed sink() into if(sink.number()>0) sink()
+	- f.spade3.bootstrap adapted to handle 1 age.class like in VCPelderly
+\==============================================================================
+SPADE version 2.28            for R 2.15.3
+date: 2013, May 30
+	- improvements of f.smooth and f.age.distr.plot for 2-part model
+		and backtrans.nr == 1 (amounts went wrong before)
+	- f.spade.bootstrap handles now also xxx ~ cs1 for the frequency part
+	    (was a small bug in f.spade line 709)
+\==============================================================================
+SPADE version 2.28            for R 2.15.3
+date: 2013, April 04
+	- f.spade.neverconsumers is changed such that the range of users
+	  may be smaller than the range of all users with option
+	  bootstrap.ok = T
+\==============================================================================
+SPADE version 2.27             for R 2.15.3
+date: 2013, March 19
+	- SPADE works well under R.2.15.3
+	- f.spade.neverconsumers, f.spade.supplement and f.spade4 
+          are changed and improved:
+          non-users get for amounts in the transformed scale NA instead of 0
+          this is used in f.spade.withnonconsumers and f.spade4
+\==============================================================================
+SPADE version 2.26             for R 2.15.3
+date: 2013, March 8
+	- SPADE works well under R.2.15.3
+	- f.spade.bootstrap and f.write.csv are corrected for the changes
+	  of v.2.25 to f.spade.boot.summary
+\==============================================================================
+SPADE version 2.25             for R 2.15.2
+date: 2013, February 26
+	- f.spade.boot.summary : improved, now also the model name between quotes
+	  can be used in the call and then the binary version will be loaded 
+	  automatically and handles in the right way
+	- f.spade3.bootstrap and f.spade4.bootstrap do now deliver _HI instead 
+          of _AM for the bootstrap tabel of the modelresults
+\==============================================================================
+SPADE version 2.25             for R 2.15.2
+date: 2013, February 19
+	- f.spade4.bootstrap runs now also when several age units are missing
+	  in a bootstrap sample
+        - this is fixed with bootstrap.ok=T around two checks of age in f.spade
+          and for the last plot length(yrs) and nrow(output.nc) is checked
+	- note that f.sapde is NOT RUNNING outside f.spade4.bootstrap with 
+	  bootstrap.ok=T and length(yrs) != ncol(output.nc) since 
+          f.spade.finale.stats does not run in this case! (which is not used in
+          the bootstrap functions
+\==============================================================================
+SPADE version 2.24             for R 2.15.2
+date: 2013, February 14
+	SPADE v2.24 corrected completely:
+	= contains now a first version of f.spade4.bootstrap
+	= improved exists("filename",where=1,inher=F) looks only on.GlobalEnv
+\==============================================================================
+SPADE version 2.23             for R 2.15.2
+date: 2013, February 8
+	SPADE v2.23 corrected completely:
+	- (weighted) mean model predictions over age is now compared with
+		population weighted mean of sample means over age
+	- backtrans.nr = 1 and no population data: sample is representative for
+	  population and thus dt.pop set to nobs per age in sample
+	- daily intakes for backtrans.nr = 1 overall line in table is now o.k.
+	- episodical intakes for backtrans.nr = 1, revisited and the percentiles
+	  are now corrected for population numbers
+	- all functions with backtrans.nr = 2 use now the provide population data
+	  for dt.pop=NULL nothing has to be done
+	- predict.gamlss contains a bug, since newdata=spade.dt.pred does not work
+	  we avoided this by sorting spade.dt.if on age like spade.dt.pred
+	  this makes that in the frequency part of f.spade3, f.spade4 and
+	  f.spade.supplement also the FFQ information can be used, since the 
+	  predictions are made by predict(res.BB,type="response")
+	- f.spade4.bootstrap still has to be finished
+\==============================================================================
+SPADE version 2.22             for R 2.15.2
+date: 2013, January 11
+ SPADE v2.22 f.spade.times is corrected for backtrans.nr=2, in case no 
+ population data are provided. In this case the population numbers per age are 
+ set to be equal in order to be in line with backtrans.nr = 1.
+\==============================================================================
+SPADE version 2.21             for R 2.15.2
+date: 2012, December 14
+ SPADE v2.21 f.spade.times is corrected, since the weights do not necessary
+ contain a correction for age, also for backtrans.nr = 2 the weights are
+ corrected for age if population numbers are provided by dt.pop
+\==============================================================================
+SPADE version 2.20             for R 2.15.2
+date: 2012, November 12
+ SPADE v2.20 f.spade.bootstrap and f.spade.boot.summary are improved
+ f.spade.bootstrap uses weighted sampling when weights are present
+ and uses also stratified sampling if a vector with strata is given
+ by strata.name. Furthermore all Normal-QQ-plots are given
+ f.spade.boot.summary is further developed and gives now also tables
+ with mean bias, percentage of mean bias and standard deviation
+ smooth.ok in f.spade.boot.summary is now default F
+ f.spade.with.noncosumers is improved by eliminating all variables
+ which are not used in the analysis.
+\==============================================================================
+\=== SPADE version 2.18 and 2.19 do not exist
+\==============================================================================
+SPADE version 2.17             for R 2.15.1
+date: 2012, October 18
+ SPADE v2.17 A lot of functions are adjusted and simplified. For two part model the 
+ distribution tables for the amounts and frequencies are saves as .csv files
+\==============================================================================
+SPADE version 2.16             for R 2.15.1
+date: 2012, September 21
+SPADE v2.16 improved f.spade3, and all other function for 3-part modelling
+f.spade.tree replaces f.spade3.plot, since it is used in f.spade3 and 
+f.spade.supplements (modelling only supplements) and contains also a tree plot.
+\==============================================================================
+SPADE version 2.15             for R 2.15.1
+date: 2012, September 20
+\***
+NOTE: ON CVG disk is a non-registry version of R 2.15.1Pathced installed and
+used in RStudio, since SPADE_v2.15 did not work (2-part model) under R.2.15.0.
+Improved f.spade, f.spade.backtrans and f.spade.backtrans2, 
+\***
+f.spade.bootstrap.
+The comparisons of the predicted means (for the whole population as well as 
+the population weighted mean of means per age) are made consistently for 
+the 1-part and 2-part models.
+The exported CSV files are now opened automatically in EXCEL and can be used
+in SAS 9.3 since the first columns of the tables have a column name "class"
+\==============================================================================
+SPADE version 2.14             for R 2.15.1
+date: 2012, August 20
+f.spade3 and f.spade3.tree are updated:
+- no imputation anymore but only simulations for supplement users with zero's
+  to allow for more variation than only by predicting the class mean.
+- weights.name may now be NULL (in earlier versions weights were always needed
+  as is the case in the Dutch National Food and Consumption Survey (DNFCS)
+f.spade4 replaces f.spade.iodine and is changed slightly
+  uses f.spade.multiple + f.spade.neverconsumers and f.spade.supplement
+  but one of the three parts may be omitted and f.spade.supplement models ONLY
+  the supplements
+f.spearman.rho a new function which estimates the association between the
+  several non-transformed dependent variables with Spearman's rho, which is
+  invariable under a (Box-Cox) transformation
+\==============================================================================
+SPADE version 2.14             for R 2.15.1
+date: 2012, June 28
+Started with replacing all arguments dt by data
+\==============================================================================
+SPADE version 2.12             for R 2.14.2
+date: 2012, March 22
+f.spade works now also fine under RStudio. All plots are put into the plot tab.
+If there still are popping up new plot-windows as under R, then give the next
+command in the Console:  .RStudio.ok <- T.
+In f.spade two diagnostic plots are added: the qq-plot and the histogram of
+the model residuals of the transformed amounts.
+f.spade.backtrans3 is changed into f.spade.backtrans2, since this function
+	is used in case backtrans.nr == 2
+f.spade.backtrans and f.spade.backtrans2 are improved:
+ 	in case of age classes: the requested percentiles and percentages are given
+  also for the overall age class (min.age-1,max.age]
+f.spade3 has a new options only.users.ok to allow a "3-part" model for only
+	supplement users, withou the non-supplement users.
+f.spade.bootstrap3 is changed also and some minor improvements are made here
+f.spade.supplement and f.spade.iodine allow for supplements only the supplement
+	users and no non-users using argument only.supp.users.ok=T
+\==============================================================================
+SPADE version 2.11             for R 2.14.0
+date: 2012, January 17
+
+f.check.data is added, to check the data on missings and other irregularities.
+The frequency modelling is extended to a logistic model without age as a co-variable.
+The expected intake probabilities for glmer are obtained also for co-variables
+===============================================================================
+SPADE version 2.10
+date: 2012, January 12
+
+Version 2.10 for R 2.14.0 
+The frequency part modelling is extended from only the Beta-Binomial model with cubic 
+splines to also logistic normal models with a constant or truncated polynomials 
+(package amer is used).
+At this moment only the a logistic normal model with fp is not ready for use.
+
+===============================================================================
+SPADE version 2.07
+date: 2011, December 1
+
+Version 2.09 for R 2.14.0 had a problem with hidden function summary.mer in lme4.
+This is solved in f.spade by lme4.summary <- get("summary",asNamespace("lme4"))
+Version 2.09 contains further some new functions, which still have to be 
+described (1-12-2011).
+
+===============================================================================
+SPADE version 2.07
+date: 2011, October 12
+
+Version 2.07 can be used also for co-variables without age present.
+Furthermore version 2.07 contains f.spade.neverconsumers a function for modelling
+the habitual intakes based on two daily intakes for consumers and the non-consumers
+are indicated by column nonconsumers.name.
+
+===============================================================================
+SPADE version 2.06
+date: 2011, August 26
+
+Version 2.06 contains two new functions: 
+ 1) f.spade.by, a wrapper around f.spade to apply f.spade several times to a
+    dataset, namely for all combinations of the levels of one or more factors
+ 2) f.spade.one.obs development version of f.spade, suitable for data with also 
+    one observation per individual as in the IDEFICS project and a subset with 
+    at least two observations per individual
+ 3) f.spade is cleaned up: all interactive questions are eliminated etc.
+
+
+===============================================================================
+SPADE version 2.05
+date: 2011, August 9
+
+f.spade3 and f.spade3.bootstrap are changed with respect to 
+version 2.04 and has the following, new option: supp.only.ok,
+which means the habitual intake distribution is estimated
+for >>only supplements<<.
+supp.only.ok is a BOOLEAN. The default option is FALSE,
+which means that f.spade3 is the same as in version 2.04.
+If supp.only.ok = TRUE, all predicted HI's from food, for users
+and for non-supplement-users are set to zero. This implies
+that some models are unnecessarily fitted, but in this way
+without much programming effort, the weights are taken into
+account in the right way.

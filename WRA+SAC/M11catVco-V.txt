@@ -1,0 +1,1190 @@
+catV - L� = 177.5832
+Step3-Covariate-Proportional-ML 3-Cluster Model	
+						
+Number of cases	414.0000					
+Number of parameters (Npar)	180					
+Robustness Effect	0.0465					
+Random Seed	195231					
+Best Start Seed	195231					
+						
+Chi-squared Statistics						
+Degrees of freedom (df)	234	p-value				
+L-squared (L�)	177.5832	1.00				
+X-squared	226.5561	0.62				
+Cressie-Read	191.6732	0.98				
+BIC (based on L�)	-1232.4694					
+AIC (based on L�)	-290.4168					
+AIC3 (based on L�)	-524.4168					
+CAIC (based on L�)	-1466.4694					
+SABIC (based on L�)	-489.9326					
+Dissimilarity Index	0.1997	 				
+						
+Log-likelihood Statistics						
+Log-likelihood (LL)	-264.2237					
+Log-prior	-10.4516					
+Log-posterior	-274.6753					
+BIC (based on LL)	1613.1034					
+AIC (based on LL)	888.4475					
+AIC3 (based on LL)	1068.4475					
+CAIC (based on LL)	1793.1034					
+SABIC (based on LL)	1041.9212					
+						
+						
+Classification Statistics						
+Classification errors	0.0638					
+Reduction of errors (Lambda)	0.8785					
+Entropy R-squared	0.8475					
+Standard R-squared	0.8504					
+Classification log-likelihood	-329.8572					
+Entropy	65.6334					
+CLC	659.7144					
+AWE	3369.0261					
+ICL-BIC	1744.3702					
+						
+Classification Table	Modal					
+Latent	Cluster1	Cluster2	Cluster3	Total		
+Cluster1	74.6145	4.2350	3.1211	81.9706		
+Cluster2	3.1974	124.6935	7.6162	135.5071		
+Cluster3	2.1881	6.0714	188.2627	196.5222		
+Total	80.0000	135.0000	199.0000	414.0000		
+						
+Classification Table	Proportional					
+Latent	Cluster1	Cluster2	Cluster3	Total		
+Cluster1	72.4039	5.6683	3.8984	81.9706		
+Cluster2	5.6683	119.9427	9.8961	135.5071		
+Cluster3	3.8984	9.8961	182.7277	196.5222		
+Total	81.9706	135.5071	196.5222	414.0000		
+						
+Covariate Classification Statistics						
+Classification errors	0.0638					
+Reduction of errors (Lambda)	0.8785					
+Entropy R-squared	0.8475					
+Standard R-squared	0.8504					
+						
+Files						
+Infile	C:\Users\AylinK01\OneDrive - FrieslandCampina\AfricaNutrition\Project 2 cross sectional survey\Results\Dietary_Patterns\WRA+SAC\data1.dat	
+						
+Options						
+threads	8					
+algorithm						
+tolerance	1e-08					
+emtolerance	0.01					
+emiterations	250					
+nriterations	50					
+startvalues						
+seed	0					
+sets	16					
+tolerance	1e-05					
+iterations	50					
+bayes						
+categorical	1					
+variances	1					
+latent	1					
+poisson	1					
+quadrature						
+nodes	10					
+missing	excludeall					
+step3						
+classification	proportional					
+adjustment	ML					
+simultaneous	no					
+aggregate	no					
+output						
+parameters	effect					
+standard errors	robust					
+sample size BIC	     414					
+predictionstatistics	no					
+						
+Variable Detail						
+Posteriors	 					
+clu#1		371				
+ 1.07484e-06	1.07484e-06					
+ 0.000102103	0.000102103					
+ 0.000163783	0.000163783					
+ 0.000169695	0.000169695					
+...						
+    0.708631	0.708631					
+    0.714704	0.714704					
+    0.722332	0.722332					
+clu#2		371				
+ 3.29837e-05	3.29837e-05					
+ 4.10599e-05	4.10599e-05					
+ 8.10778e-05	8.10778e-05					
+ 8.94247e-05	8.94247e-05					
+...						
+     0.99139	0.99139					
+    0.992417	0.992417					
+    0.997993	0.997993					
+clu#3		371				
+  0.00190445	0.00190445					
+  0.00467448	0.00467448					
+  0.00724405	0.00724405					
+  0.00750928	0.00750928					
+...						
+    0.994874	0.994874					
+     0.99616	0.99616					
+     0.99972	0.99972					
+15 Covariates						
+mothers_age	Num-Fixed	43				
+0	0	0				
+10	10	10				
+21	21	21				
+22	22	22				
+23	23	23				
+24	24	24				
+25	25	25				
+26	26	26				
+27	27	27				
+28	28	28				
+29	29	29				
+30	30	30				
+31	31	31				
+32	32	32				
+33	33	33				
+34	34	34				
+35	35	35				
+36	36	36				
+37	37	37				
+38	38	38				
+39	39	39				
+40	40	40				
+41	41	41				
+42	42	42				
+43	43	43				
+44	44	44				
+45	45	45				
+46	46	46				
+47	47	47				
+48	48	48				
+49	49	49				
+50	50	50				
+51	51	51				
+52	52	52				
+53	53	53				
+54	54	54				
+55	55	55				
+57	57	57				
+58	58	58				
+59	59	59				
+60	60	60				
+62	62	62				
+66	66	66				
+dependent_children_HH	Num-Fixed	15				
+1	1	1				
+2	2	2				
+3	3	3				
+4	4	4				
+5	5	5				
+6	6	6				
+7	7	7				
+8	8	8				
+9	9	9				
+10	10	10				
+11	11	11				
+12	12	12				
+16	16	16				
+17	17	17				
+18	18	18				
+people_living_HH	Num-Fixed	20				
+1	1	1				
+2	2	2				
+3	3	3				
+4	4	4				
+5	5	5				
+6	6	6				
+7	7	7				
+8	8	8				
+9	9	9				
+10	10	10				
+11	11	11				
+12	12	12				
+13	13	13				
+14	14	14				
+15	15	15				
+16	16	16				
+18	18	18				
+19	19	19				
+20	20	20				
+25	25	25				
+household_exp	Num-Fixed	2				
+1	1	1				
+2	2	2				
+GDQS_category	Nominal	2				
+High Risk	High Risk					
+Moderate Risk	Moderate Risk					
+city	Nominal	4				
+1	1					
+2	2					
+3	3					
+4	4					
+district	Nominal	64				
+AGN	AGN					
+AHOUGNANSOU 2	AHOUGNANSOU 2					
+AIR FRANCE 2	AIR FRANCE 2					
+Ahougnansou 1	Ahougnansou 1					
+Ahougnansou 2	Ahougnansou 2					
+Air France 2	Air France 2					
+Air france 2	Air france 2					
+Andokoi	Andokoi					
+Attié	Attié					
+Azito extension	Azito extension					
+Azito extensions	Azito extensions					
+BZ	BZ					
+Beago	Beago					
+Belleville 2	Belleville 2					
+Cissoko	Cissoko					
+DAR ES SALAM	DAR ES SALAM					
+Garage	Garage					
+Gnankoukro	Gnankoukro					
+Huberson	Huberson					
+Hubersone	Hubersone					
+KOTIAKOFFIKRO	KOTIAKOFFIKRO					
+KOTIKOFFIKRO	KOTIKOFFIKRO					
+Kennedy	Kennedy					
+Koute	Koute					
+Koute village	Koute village					
+Kouté village	Kouté village					
+Labia	Labia					
+N'GATTAKRO	N'GATTAKRO					
+Niangon	Niangon					
+Nouveau quartier	Nouveau quartier					
+Orly	Orly					
+PLT	PLT					
+SIDECi	SIDECi					
+Selmer	Selmer					
+Sideci	Sideci					
+Sissoko	Sissoko					
+Sokoura	Sokoura					
+Soleil	Soleil					
+Tazibouo	Tazibouo					
+Toit Rouge	Toit Rouge					
+Toit rouge	Toit rouge					
+Wolof	Wolof					
+Yopougon	Yopougon					
+Yopougon  Béago	Yopougon  Béago					
+Yopougon Andokoi	Yopougon Andokoi					
+Yopougon Andokoua	Yopougon Andokoua					
+Yopougon Attie	Yopougon Attie					
+Yopougon Attié	Yopougon Attié					
+Yopougon Azito Extension	Yopougon Azito Extension					
+Yopougon Beago	Yopougon Beago					
+Yopougon Béago	Yopougon Béago					
+Yopougon Koute	Yopougon Koute					
+Yopougon Sante	Yopougon Sante					
+Yopougon Santé	Yopougon Santé					
+Yopougon Zone industrielle	Yopougon Zone industrielle					
+Yopougon attié	Yopougon attié					
+Yopougon nouveau quartier	Yopougon nouveau quartier					
+Yopougon santé	Yopougon santé					
+Yopougon toit rouge	Yopougon toit rouge					
+Yopougon zone industrielle	Yopougon zone industrielle					
+Yopougon zone industrielle micao	Yopougon zone industrielle micao					
+Youpogon nouveau quartier	Youpogon nouveau quartier					
+Zone industrielle	Zone industrielle					
+Zone industrielle Micao	Zone industrielle Micao					
+ethnicity	Nominal	7				
+1	1					
+2	2					
+3	3					
+4	4					
+5	5					
+6	6					
+7	7					
+school_education	Nominal	3				
+1	1					
+2	2					
+3	3					
+occupation	Nominal	2				
+1	1					
+3	3					
+marital_status	Nominal	4				
+1	1					
+2	2					
+3	3					
+5	5					
+living_situation	Nominal	1				
+1	1					
+HH_type	Nominal	3				
+1	1					
+2	2					
+3	3					
+sex.x	Nominal	2				
+1	1					
+2	2					
+bmi_class	Nominal	4				
+1	1					
+2	2					
+3	3					
+4	4					
+Parameters
+Model for Classes							
+Intercept	Cluster1	Cluster2	Cluster3	Wald	p-value		
+	-24.7760	7.1352	17.6407	20.6525	3.3e-5		
+							
+Covariates	Cluster1	Cluster2	Cluster3	Wald	p-value		
+mothers_age							
+	0.2659	0.0279	-0.2938	82.2695	1.4e-18		
+dependent_children_HH							
+	-1.5357	-0.0329	1.5687	63.8900	1.3e-14		
+people_living_HH							
+	0.4201	0.3781	-0.7981	28.8315	5.5e-7		
+household_exp							
+	6.9209	-6.8820	-0.0389	86.8904	1.4e-19		
+GDQS_category							
+High Risk	3.3966	-3.4467	0.0501	132.3334	1.8e-29		
+Moderate Risk	-3.3966	3.4467	-0.0501				
+city							
+1	-2.8001	11.0643	-8.2642	4.9780	0.55		
+2	1.5097	-5.6837	4.1739				
+3	0.0455	-2.0791	2.0336				
+4	1.2449	-3.3015	2.0566				
+district							
+AGN	2.3516	-12.3033	9.9517	1203.5246	3.4e-175		
+AHOUGNANSOU 2	-3.6429	-5.8306	9.4736				
+AIR FRANCE 2	0.3751	-4.2307	3.8556				
+Ahougnansou 1	-7.1865	-1.6440	8.8305				
+Ahougnansou 2	-1.3901	-7.8750	9.2651				
+Air France 2	-6.6703	2.0983	4.5721				
+Air france 2	3.5873	-1.4073	-2.1799				
+Andokoi	16.8557	1.0739	-17.9296				
+Attié	6.9734	16.0359	-23.0092				
+Azito extension	-8.0722	6.0761	1.9962				
+Azito extensions	26.9969	-6.7927	-20.2042				
+BZ	5.7356	-17.7821	12.0464				
+Beago	-3.6078	12.5872	-8.9794				
+Belleville 2	16.7047	1.1620	-17.8667				
+Cissoko	-4.5401	8.0616	-3.5215				
+DAR ES SALAM	-6.8611	1.8624	4.9987				
+Garage	-0.8769	8.3360	-7.4591				
+Gnankoukro	15.9930	5.7173	-21.7103				
+Huberson	-16.7102	15.8914	0.8188				
+Hubersone	-5.6809	-3.7457	9.4266				
+KOTIAKOFFIKRO	6.7715	0.0637	-6.8352				
+KOTIKOFFIKRO	-7.9880	-8.8053	16.7933				
+Kennedy	6.5752	0.0520	-6.6272				
+Koute	7.0761	6.2789	-13.3550				
+Koute village	-6.6453	-8.0788	14.7241				
+Kouté village	-10.7674	3.2448	7.5225				
+Labia	10.9224	-8.2164	-2.7060				
+N'GATTAKRO	6.9994	-2.6958	-4.3037				
+Niangon	7.6776	-5.0625	-2.6150				
+Nouveau quartier	-3.1504	-1.6818	4.8322				
+Orly	-10.5884	7.5132	3.0752				
+PLT	11.1799	-22.6574	11.4776				
+SIDECi	6.6026	4.8410	-11.4437				
+Selmer	5.5750	-6.3717	0.7968				
+Sideci	3.0058	-9.1840	6.1782				
+Sissoko	-10.9655	4.3175	6.6480				
+Sokoura	7.9494	-16.4822	8.5328				
+Soleil	0.8549	8.1921	-9.0470				
+Tazibouo	-8.2988	-2.8587	11.1574				
+Toit Rouge	11.9079	3.2116	-15.1195				
+Toit rouge	-11.8640	4.5890	7.2750				
+Wolof	-5.4344	2.0922	3.3423				
+Yopougon	-13.4910	-1.0024	14.4934				
+Yopougon  Béago	-11.4888	5.6294	5.8593				
+Yopougon Andokoi	-1.4987	7.9263	-6.4277				
+Yopougon Andokoua	-4.3515	-1.4291	5.7806				
+Yopougon Attie	-12.3343	1.0320	11.3023				
+Yopougon Attié	-2.7719	-4.6567	7.4286				
+Yopougon Azito Extension	-1.7169	-5.6554	7.3723				
+Yopougon Beago	-2.6467	4.3237	-1.6770				
+Yopougon Béago	-13.7005	7.7296	5.9710				
+Yopougon Koute	9.0241	4.6500	-13.6742				
+Yopougon Sante	-1.4302	-0.0184	1.4486				
+Yopougon Santé	-2.4635	-4.3350	6.7985				
+Yopougon Zone industrielle	15.1629	-4.6795	-10.4834				
+Yopougon attié	15.4482	7.7218	-23.1699				
+Yopougon nouveau quartier	10.3593	3.4295	-13.7887				
+Yopougon santé	-1.1883	-5.3254	6.5137				
+Yopougon toit rouge	7.2777	3.5209	-10.7987				
+Yopougon zone industrielle	-23.3994	-5.0037	28.4031				
+Yopougon zone industrielle micao	-22.9755	0.3877	22.5878				
+Youpogon nouveau quartier	4.3341	-0.7842	-3.5499				
+Zone industrielle	7.2321	3.9971	-11.2292				
+Zone industrielle Micao	-1.1109	12.9497	-11.8388				
+ethnicity							
+1	-1.4022	-0.5800	1.9822	177.2721	1.5e-31		
+2	-0.1040	-0.0803	0.1843				
+3	-4.0012	3.1809	0.8202				
+4	-0.9123	2.2421	-1.3298				
+5	-1.5633	1.6015	-0.0383				
+6	3.6893	-10.9795	7.2901				
+7	4.2935	4.6153	-8.9088				
+school_education							
+1	9.7740	-1.0719	-8.7021	179.4624	9.7e-38		
+2	0.7021	-2.2252	1.5231				
+3	-10.4761	3.2971	7.1790				
+occupation							
+1	-2.4536	2.3571	0.0965	49.2498	2.0e-11		
+3	2.4536	-2.3571	-0.0965				
+marital_status							
+1	-2.5106	0.0173	2.4933	178.8748	5.9e-36		
+2	-2.4667	-3.8266	6.2933				
+3	7.1082	2.6697	-9.7779				
+5	-2.1309	1.1396	0.9913				
+HH_type							
+1	-5.1768	-0.5624	5.7392	86.0144	9.2e-18		
+2	-0.4111	1.5439	-1.1328				
+3	5.5879	-0.9815	-4.6064				
+sex.x							
+1	-4.5416	-0.8189	5.3605	179.8481	8.8e-40		
+2	4.5416	0.8189	-5.3605				
+bmi_class							
+1	-6.1337	3.8887	2.2450	148.8854	1.3e-29		
+2	0.2998	3.6284	-3.9282				
+3	7.6163	-4.0755	-3.5408				
+4	-1.7825	-3.4416	5.2241				
+							
+Paired Comparisons
+Model for Classes			Wald	df	p-value	
+Intercept						
+Cluster	1	2	15.5567	1	8.0e-5	
+Cluster	1	3	20.1440	1	7.2e-6	
+Cluster	2	3	3.0989	1	0.078	
+mothers_age						
+Cluster	1	2	10.6601	1	0.0011	
+Cluster	1	3	54.6189	1	1.5e-13	
+Cluster	2	3	56.3061	1	6.2e-14	
+dependent_children_HH						
+Cluster	1	2	28.1694	1	1.1e-7	
+Cluster	1	3	62.7147	1	2.4e-15	
+Cluster	2	3	39.2884	1	3.7e-10	
+people_living_HH						
+Cluster	1	2	0.0569	1	0.81	
+Cluster	1	3	17.5015	1	2.9e-5	
+Cluster	2	3	28.8059	1	8.0e-8	
+household_exp						
+Cluster	1	2	72.0527	1	2.1e-17	
+Cluster	1	3	16.6379	1	4.5e-5	
+Cluster	2	3	36.5136	1	1.5e-9	
+GDQS_category						
+Cluster	1	2	117.3907	1	2.4e-27	
+Cluster	1	3	33.7721	1	6.2e-9	
+Cluster	2	3	70.4886	1	4.6e-17	
+city						
+Cluster	1	2	1.7282	3	0.63	
+Cluster	1	3	0.2707	3	0.97	
+Cluster	2	3	3.6421	3	0.30	
+district						
+Cluster	1	2	504.0995	63	4.7e-70	
+Cluster	1	3	606.4204	63	7.7e-90	
+Cluster	2	3	798.2074	63	7.4e-128	
+ethnicity						
+Cluster	1	2	72.5753	6	1.2e-13	
+Cluster	1	3	47.9458	6	1.2e-8	
+Cluster	2	3	163.1905	6	1.2e-32	
+school_education						
+Cluster	1	2	85.8630	2	2.3e-19	
+Cluster	1	3	154.3284	2	3.1e-34	
+Cluster	2	3	135.1197	2	4.6e-30	
+occupation						
+Cluster	1	2	48.1428	1	4.0e-12	
+Cluster	1	3	20.5618	1	5.8e-6	
+Cluster	2	3	24.3865	1	7.9e-7	
+marital_status						
+Cluster	1	2	16.0614	3	0.0011	
+Cluster	1	3	100.3064	3	1.3e-21	
+Cluster	2	3	165.7208	3	1.1e-35	
+HH_type						
+Cluster	1	2	42.6784	2	5.4e-10	
+Cluster	1	3	82.8999	2	1.0e-18	
+Cluster	2	3	54.7839	2	1.3e-12	
+sex.x						
+Cluster	1	2	114.0573	1	1.3e-26	
+Cluster	1	3	170.8697	1	4.8e-39	
+Cluster	2	3	107.0272	1	4.4e-25	
+bmi_class						
+Cluster	1	2	51.4855	3	3.9e-11	
+Cluster	1	3	64.5343	3	6.3e-14	
+Cluster	2	3	125.4760	3	5.1e-27	
+Profile
+	Cluster1	Cluster2	Cluster3	Overall	
+Cluster Size	0.1980	0.3273	0.4747		
+Covariates					
+mothers_age					
+0 - 29	0.1493	0.2082	0.2215	0.2029	
+30 - 33	0.2059	0.2097	0.1613	0.1860	
+34 - 37	0.2196	0.2098	0.2014	0.2077	
+38 - 42	0.1858	0.1893	0.2346	0.2101	
+43 - 66	0.2394	0.1829	0.1811	0.1933	
+Mean	37.3431	35.9012	36.1092	36.2854	
+dependent_children_HH					
+1 - 2	0.2754	0.2053	0.2372	0.2343	
+3 - 3	0.2430	0.1783	0.1930	0.1981	
+4 - 4	0.2436	0.1950	0.2778	0.2439	
+5 - 5	0.0534	0.1741	0.0866	0.1087	
+6 - 18	0.1846	0.2472	0.2054	0.2150	
+Mean	3.6526	4.5692	4.1490	4.1882	
+people_living_HH					
+1 - 4	0.1752	0.1772	0.1559	0.1667	
+5 - 5	0.1917	0.1160	0.1860	0.1643	
+6 - 7	0.2728	0.3013	0.2992	0.2947	
+8 - 9	0.1736	0.1322	0.1316	0.1401	
+10 - 25	0.1866	0.2733	0.2273	0.2343	
+Mean	7.0315	7.9887	7.1904	7.4202	
+household_exp					
+1	0.7996	0.8415	0.7807	0.8044	
+2	0.2004	0.1585	0.2193	0.1956	
+Mean	1.2004	1.1585	1.2193	1.1956	
+GDQS_category					
+High Risk	0.8227	0.4914	0.7021	0.6570	
+Moderate Risk	0.1773	0.5086	0.2979	0.3430	
+city					
+1	0.1038	0.0661	0.0994	0.0894	
+2	0.4212	0.2262	0.4316	0.3623	
+3	0.3353	0.4161	0.2196	0.3068	
+4	0.1397	0.2916	0.2494	0.2415	
+district					
+AGN	0.0003	0.0143	0.0460	0.0266	
+AHOUGNANSOU 2	0.0002	0.0213	0.0513	0.0314	
+AIR FRANCE 2	0.0027	0.0194	0.0211	0.0169	
+Ahougnansou 1	0.0021	0.0201	0.0412	0.0266	
+Ahougnansou 2	0.0001	0.0000	0.0051	0.0024	
+Air France 2	0.0001	0.0041	0.0124	0.0072	
+Air france 2	0.0086	0.0148	0.0014	0.0072	
+Andokoi	0.0372	0.0078	0.0046	0.0121	
+Attié	0.0122	0.0000	0.0000	0.0024	
+Azito extension	0.0116	0.0094	0.0192	0.0145	
+Azito extensions	0.0001	0.0061	0.0009	0.0024	
+BZ	0.0085	0.0427	0.0331	0.0314	
+Beago	0.0000	0.0369	0.0000	0.0121	
+Belleville 2	0.0636	0.0575	0.0000	0.0314	
+Cissoko	0.0121	0.0164	0.0243	0.0193	
+DAR ES SALAM	0.0002	0.0748	0.0144	0.0314	
+Garage	0.0001	0.0722	0.0163	0.0314	
+Gnankoukro	0.0851	0.0445	0.0000	0.0314	
+Huberson	0.0000	0.0731	0.0107	0.0290	
+Hubersone	0.0001	0.0000	0.0051	0.0024	
+KOTIAKOFFIKRO	0.0244	0.0652	0.0060	0.0290	
+KOTIKOFFIKRO	0.0000	0.0044	0.0020	0.0024	
+Kennedy	0.1043	0.0460	0.0215	0.0459	
+Koute	0.0244	0.0074	0.0051	0.0097	
+Koute village	0.0002	0.0001	0.0100	0.0048	
+Kouté village	0.0000	0.0146	0.0052	0.0072	
+Labia	0.0254	0.0059	0.0413	0.0266	
+N'GATTAKRO	0.0567	0.0465	0.0104	0.0314	
+Niangon	0.0489	0.0000	0.0355	0.0266	
+Nouveau quartier	0.0164	0.0064	0.0345	0.0217	
+Orly	0.0005	0.0388	0.0290	0.0266	
+PLT	0.0950	0.0091	0.0203	0.0314	
+SIDECi	0.0001	0.0056	0.0012	0.0024	
+Selmer	0.0246	0.0074	0.0406	0.0266	
+Sideci	0.0306	0.0042	0.0454	0.0290	
+Sissoko	0.0002	0.0006	0.0199	0.0097	
+Sokoura	0.0601	0.0001	0.0410	0.0314	
+Soleil	0.0001	0.0625	0.0078	0.0242	
+Tazibouo	0.0030	0.0075	0.0597	0.0314	
+Toit Rouge	0.0003	0.0000	0.0050	0.0024	
+Toit rouge	0.0063	0.0000	0.0228	0.0121	
+Wolof	0.0254	0.0120	0.0269	0.0217	
+Yopougon	0.0001	0.0022	0.0137	0.0072	
+Yopougon  Béago	0.0063	0.0000	0.0025	0.0024	
+Yopougon Andokoi	0.0000	0.0074	0.0000	0.0024	
+Yopougon Andokoua	0.0278	0.0001	0.0087	0.0097	
+Yopougon Attie	0.0004	0.0000	0.0303	0.0145	
+Yopougon Attié	0.0116	0.0000	0.0003	0.0024	
+Yopougon Azito Extension	0.0008	0.0114	0.0223	0.0145	
+Yopougon Beago	0.0007	0.0141	0.0053	0.0072	
+Yopougon Béago	0.0071	0.0157	0.0015	0.0072	
+Yopougon Koute	0.0123	0.0147	0.0000	0.0073	
+Yopougon Sante	0.0010	0.0000	0.0047	0.0024	
+Yopougon Santé	0.0004	0.0000	0.0303	0.0145	
+Yopougon Zone industrielle	0.0244	0.0074	0.0000	0.0073	
+Yopougon attié	0.0371	0.0070	0.0051	0.0121	
+Yopougon nouveau quartier	0.0122	0.0000	0.0102	0.0072	
+Yopougon santé	0.0002	0.0000	0.0304	0.0145	
+Yopougon toit rouge	0.0259	0.0212	0.0102	0.0169	
+Yopougon zone industrielle	0.0000	0.0000	0.0102	0.0048	
+Yopougon zone industrielle micao	0.0002	0.0000	0.0101	0.0048	
+Youpogon nouveau quartier	0.0000	0.0000	0.0051	0.0024	
+Zone industrielle	0.0396	0.0119	0.0008	0.0121	
+Zone industrielle Micao	0.0000	0.0074	0.0000	0.0024	
+ethnicity					
+1	0.4308	0.4087	0.4290	0.4227	
+2	0.0539	0.0604	0.0224	0.0411	
+3	0.0350	0.0852	0.0742	0.0700	
+4	0.1859	0.0927	0.2198	0.1715	
+5	0.1604	0.2802	0.1469	0.1932	
+6	0.0971	0.0074	0.0765	0.0580	
+7	0.0369	0.0654	0.0311	0.0435	
+school_education					
+1	0.7913	0.8337	0.5303	0.6812	
+2	0.1925	0.1358	0.4009	0.2729	
+3	0.0162	0.0305	0.0688	0.0459	
+occupation					
+1	0.8121	0.9074	0.7301	0.8044	
+3	0.1879	0.0926	0.2699	0.1956	
+marital_status					
+1	0.4670	0.5715	0.4340	0.4855	
+2	0.2952	0.2866	0.4170	0.3502	
+3	0.2375	0.1200	0.1236	0.1450	
+5	0.0003	0.0220	0.0254	0.0193	
+living_situation					
+1	1.0000	1.0000	1.0000	1.0000	
+HH_type					
+1	0.0600	0.1518	0.0993	0.1087	
+2	0.8837	0.8145	0.8610	0.8502	
+3	0.0563	0.0338	0.0398	0.0411	
+sex.x					
+1	0.1879	0.4477	0.5490	0.4443	
+2	0.8121	0.5523	0.4510	0.5557	
+bmi_class					
+1	0.0567	0.0976	0.1329	0.1063	
+2	0.8307	0.8611	0.7899	0.8213	
+3	0.0943	0.0386	0.0562	0.0580	
+4	0.0184	0.0027	0.0210	0.0145	
+ProbMeans
+	Cluster1	Cluster2	Cluster3	
+Overall	0.1980	0.3273	0.4747	
+Covariates				
+mothers_age				
+0 - 29	0.1457	0.3359	0.5184	
+30 - 33	0.2192	0.3691	0.4118	
+34 - 37	0.2093	0.3305	0.4602	
+38 - 42	0.1750	0.2949	0.5301	
+43 - 66	0.2452	0.3099	0.4450	
+dependent_children_HH				
+1 - 2	0.2327	0.2868	0.4805	
+3 - 3	0.2429	0.2947	0.4624	
+4 - 4	0.1977	0.2616	0.5406	
+5 - 5	0.0972	0.5244	0.3784	
+6 - 18	0.1700	0.3764	0.4536	
+people_living_HH				
+1 - 4	0.2081	0.3480	0.4439	
+5 - 5	0.2311	0.2313	0.5376	
+6 - 7	0.1833	0.3347	0.4820	
+8 - 9	0.2453	0.3087	0.4459	
+10 - 25	0.1577	0.3818	0.4605	
+household_exp				
+1	0.1968	0.3424	0.4608	
+2	0.2028	0.2652	0.5320	
+GDQS_category				
+High Risk	0.2479	0.2448	0.5073	
+Moderate Risk	0.1024	0.4854	0.4123	
+city				
+1	0.2300	0.2422	0.5278	
+2	0.2302	0.2043	0.5655	
+3	0.2164	0.4439	0.3397	
+4	0.1145	0.3953	0.4902	
+district				
+AGN	0.0021	0.1761	0.8218	
+AHOUGNANSOU 2	0.0014	0.2221	0.7765	
+AIR FRANCE 2	0.0311	0.3752	0.5937	
+Ahougnansou 1	0.0159	0.2475	0.7366	
+Ahougnansou 2	0.0060	0.0003	0.9937	
+Air France 2	0.0031	0.1858	0.8111	
+Air france 2	0.2357	0.6695	0.0948	
+Andokoi	0.6100	0.2099	0.1800	
+Attié	0.9950	0.0002	0.0048	
+Azito extension	0.1591	0.2114	0.6294	
+Azito extensions	0.0100	0.8226	0.1675	
+BZ	0.0538	0.4453	0.5009	
+Beago	0.0004	0.9995	0.0002	
+Belleville 2	0.4009	0.5986	0.0006	
+Cissoko	0.1236	0.2784	0.5981	
+DAR ES SALAM	0.0015	0.7801	0.2184	
+Garage	0.0008	0.7526	0.2466	
+Gnankoukro	0.5362	0.4636	0.0002	
+Huberson	0.0001	0.8253	0.1745	
+Hubersone	0.0053	0.0003	0.9944	
+KOTIAKOFFIKRO	0.1664	0.7360	0.0976	
+KOTIKOFFIKRO	0.0024	0.5950	0.4026	
+Kennedy	0.4497	0.3280	0.2223	
+Koute	0.5003	0.2495	0.2502	
+Koute village	0.0083	0.0038	0.9879	
+Kouté village	0.0002	0.6585	0.3413	
+Labia	0.1891	0.0733	0.7377	
+N'GATTAKRO	0.3576	0.4849	0.1576	
+Niangon	0.3647	0.0003	0.6350	
+Nouveau quartier	0.1495	0.0967	0.7537	
+Orly	0.0037	0.4780	0.5183	
+PLT	0.5985	0.0953	0.3062	
+SIDECi	0.0059	0.7523	0.2418	
+Selmer	0.1835	0.0906	0.7259	
+Sideci	0.2090	0.0479	0.7432	
+Sissoko	0.0033	0.0188	0.9778	
+Sokoura	0.3786	0.0011	0.6203	
+Soleil	0.0006	0.8465	0.1529	
+Tazibouo	0.0187	0.0781	0.9033	
+Toit Rouge	0.0221	0.0003	0.9776	
+Toit rouge	0.1039	0.0009	0.8953	
+Wolof	0.2311	0.1808	0.5881	
+Yopougon	0.0030	0.0977	0.8994	
+Yopougon  Béago	0.5163	0.0006	0.4831	
+Yopougon Andokoi	0.0004	0.9992	0.0004	
+Yopougon Andokoua	0.5698	0.0037	0.4265	
+Yopougon Attie	0.0054	0.0003	0.9943	
+Yopougon Attié	0.9478	0.0003	0.0519	
+Yopougon Azito Extension	0.0113	0.2566	0.7321	
+Yopougon Beago	0.0181	0.6377	0.3442	
+Yopougon Béago	0.1944	0.7084	0.0972	
+Yopougon Koute	0.3357	0.6621	0.0021	
+Yopougon Sante	0.0793	0.0003	0.9205	
+Yopougon Santé	0.0058	0.0003	0.9939	
+Yopougon Zone industrielle	0.6665	0.3332	0.0003	
+Yopougon attié	0.6081	0.1905	0.2014	
+Yopougon nouveau quartier	0.3339	0.0003	0.6658	
+Yopougon santé	0.0026	0.0004	0.9970	
+Yopougon toit rouge	0.3028	0.4104	0.2868	
+Yopougon zone industrielle	0.0014	0.0004	0.9982	
+Yopougon zone industrielle micao	0.0074	0.0004	0.9921	
+Youpogon nouveau quartier	0.0032	0.0003	0.9965	
+Zone industrielle	0.6478	0.3227	0.0295	
+Zone industrielle Micao	0.0004	0.9991	0.0005	
+ethnicity				
+1	0.2018	0.3164	0.4818	
+2	0.2598	0.4814	0.2588	
+3	0.0989	0.3981	0.5031	
+4	0.2146	0.1769	0.6085	
+5	0.1644	0.4747	0.3609	
+6	0.3316	0.0419	0.6265	
+7	0.1681	0.4922	0.3397	
+school_education				
+1	0.2300	0.4006	0.3695	
+2	0.1397	0.1629	0.6974	
+3	0.0701	0.2177	0.7122	
+occupation				
+1	0.1999	0.3692	0.4309	
+3	0.1902	0.1549	0.6549	
+marital_status				
+1	0.1904	0.3853	0.4243	
+2	0.1669	0.2679	0.5652	
+3	0.3244	0.2709	0.4047	
+5	0.0026	0.3722	0.6252	
+living_situation				
+1	0.1980	0.3273	0.4747	
+HH_type				
+1	0.1093	0.4571	0.4336	
+2	0.2058	0.3135	0.4807	
+3	0.2714	0.2691	0.4595	
+sex.x				
+1	0.0837	0.3298	0.5865	
+2	0.2894	0.3253	0.3853	
+bmi_class				
+1	0.1056	0.3006	0.5938	
+2	0.2003	0.3432	0.4565	
+3	0.3220	0.2178	0.4602	
+4	0.2508	0.0611	0.6881	
+EstimatedValues-Model
+ 	 	 	 	 	 	 	 	 	 	 	 	 	 	Cluster	
+mothers_age	dependent_children_HH	people_living_HH	household_exp	GDQS_category	city	district	ethnicity	school_education	occupation	marital_status	HH_type	sex.x	bmi_class	1	2	3	
+0	2	11	2	High Risk	2	Niangon	1	2	1	5	2	2	2	0.0047	0.0000	0.9953	
+0	6	8	1	High Risk	4	Tazibouo	1	1	3	5	2	2	2	0.0000	0.0000	1.0000	
+10	5	9	2	Moderate Risk	4	Labia	4	1	1	1	1	1	3	0.0000	0.0000	1.0000	
+21	1	3	1	Moderate Risk	4	Labia	5	2	1	2	2	2	2	0.0000	0.0001	0.9999	
+21	2	6	1	High Risk	1	AGN	1	2	1	1	2	2	3	0.0000	0.0000	1.0000	
+21	4	7	1	High Risk	2	Andokoi	6	2	1	1	2	2	1	0.1352	0.0000	0.8648	
+22	1	6	1	High Risk	3	KOTIAKOFFIKRO	1	1	1	1	2	1	2	0.0081	0.9593	0.0326	
+22	2	5	1	High Risk	2	Zone industrielle	1	1	3	1	2	2	2	1.0000	0.0000	0.0000	
+22	4	7	2	Moderate Risk	4	Cissoko	5	1	1	2	2	2	2	0.0000	1.0000	0.0000	
+23	1	4	1	Moderate Risk	3	Belleville 2	2	1	1	1	2	2	2	0.2273	0.7727	0.0000	
+23	1	5	1	Moderate Risk	3	Sokoura	5	1	1	1	2	2	2	0.2194	0.0023	0.7783	
+23	1	11	1	Moderate Risk	2	Selmer	4	2	1	1	2	2	2	0.0000	0.9797	0.0202	
+23	3	5	1	High Risk	3	Belleville 2	2	1	1	1	2	1	2	0.8864	0.1136	0.0000	
+23	5	10	1	High Risk	3	Ahougnansou 1	1	1	1	1	2	1	2	0.0000	0.0000	1.0000	
+23	5	11	1	Moderate Risk	4	Huberson	3	2	1	1	1	2	2	0.0000	1.0000	0.0000	
+23	5	11	2	High Risk	4	Cissoko	5	2	1	2	2	2	2	0.0000	0.0637	0.9363	
+24	2	4	1	High Risk	4	Labia	3	1	1	2	2	2	1	0.0687	0.0000	0.9313	
+24	2	7	1	Moderate Risk	2	Yopougon toit rouge	1	1	1	1	1	1	2	0.0000	0.9641	0.0359	
+24	3	5	2	High Risk	3	DAR ES SALAM	7	1	1	1	2	1	2	0.0001	0.2412	0.7588	
+25	1	2	1	Moderate Risk	3	N'GATTAKRO	5	1	1	1	1	2	3	0.8985	0.0708	0.0307	
+25	2	4	1	High Risk	3	AIR FRANCE 2	1	1	1	1	2	2	2	0.0669	0.0903	0.8428	
+25	2	5	1	High Risk	4	Kennedy	5	1	1	2	3	2	1	0.9994	0.0006	0.0000	
+25	3	5	1	High Risk	1	PLT	1	1	3	2	2	2	2	0.9995	0.0000	0.0005	
+25	3	5	1	High Risk	4	Labia	4	2	1	2	2	2	1	0.0000	0.0000	1.0000	
+25	3	5	1	Moderate Risk	2	Yopougon nouveau quartier	1	2	1	1	2	1	1	0.0000	0.0032	0.9968	
+25	3	5	1	Moderate Risk	4	Garage	5	1	1	2	2	2	1	0.0000	1.0000	0.0000	
+25	4	6	1	High Risk	4	Garage	5	1	1	2	2	1	2	0.0000	0.9771	0.0229	
+25	4	8	2	High Risk	3	N'GATTAKRO	7	1	1	1	2	2	2	1.0000	0.0000	0.0000	
+25	4	12	1	High Risk	3	N'GATTAKRO	5	1	1	1	1	1	2	0.0000	0.0302	0.9698	
+25	5	13	1	Moderate Risk	4	Orly	7	1	1	2	2	1	1	0.0000	1.0000	0.0000	
+25	8	15	1	Moderate Risk	2	Yopougon Azito Extension	1	1	1	1	1	2	2	0.0000	0.0000	1.0000	
+25	17	25	2	Moderate Risk	3	KOTIAKOFFIKRO	1	2	1	1	2	2	2	0.0000	0.9003	0.0997	
+26	2	12	2	High Risk	2	Yopougon Beago	1	2	1	1	2	2	2	0.0563	0.0798	0.8638	
+26	3	5	1	High Risk	2	Yopougon attié	1	2	1	2	2	2	2	0.9332	0.0668	0.0000	
+26	3	5	1	Moderate Risk	2	Zone industrielle	1	1	1	2	2	1	2	0.0000	0.9022	0.0978	
+26	5	10	2	Moderate Risk	2	Niangon	4	2	1	1	2	2	2	0.0022	0.0077	0.9901	
+26	7	13	1	High Risk	4	Garage	1	2	1	1	1	1	2	0.0000	0.0001	0.9999	
+27	1	2	1	Moderate Risk	3	Ahougnansou 1	3	1	1	1	1	1	2	0.0000	0.0000	1.0000	
+27	2	3	1	Moderate Risk	2	Azito extension	4	2	1	2	2	1	2	0.0000	0.0000	1.0000	
+27	2	4	1	Moderate Risk	4	Soleil	4	3	1	1	1	1	2	0.0000	0.9410	0.0590	
+27	2	4	2	Moderate Risk	3	DAR ES SALAM	5	1	1	1	2	2	2	0.0000	0.9996	0.0004	
+27	2	5	1	Moderate Risk	3	AHOUGNANSOU 2	1	1	1	1	1	2	1	0.0000	0.0000	1.0000	
+27	4	6	1	High Risk	2	Yopougon	1	1	1	1	2	2	1	0.0000	0.0000	1.0000	
+27	4	6	1	High Risk	3	N'GATTAKRO	5	1	1	1	2	2	2	0.5004	0.4995	0.0000	
+27	6	9	1	High Risk	4	Garage	5	1	1	2	3	2	2	0.0010	0.9990	0.0000	
+27	10	15	1	High Risk	4	Huberson	2	2	1	1	1	2	2	0.0000	0.9161	0.0839	
+28	2	4	1	High Risk	1	AGN	1	2	1	2	2	1	3	0.0000	0.0000	1.0000	
+28	2	4	1	Moderate Risk	2	Yopougon Andokoi	6	1	1	1	2	2	2	0.0012	0.9976	0.0012	
+28	2	4	1	Moderate Risk	2	Yopougon Béago	1	3	1	3	2	1	2	0.0000	0.7065	0.2935	
+28	2	4	1	Moderate Risk	3	Belleville 2	1	1	1	1	2	1	2	0.0001	0.9999	0.0000	
+28	2	5	1	High Risk	3	Kennedy	1	1	1	1	2	1	1	0.0000	0.0266	0.9734	
+28	3	4	1	High Risk	4	Tazibouo	4	2	3	3	2	2	2	0.0007	0.0075	0.9918	
+28	3	5	1	High Risk	2	Azito extension	4	1	3	2	2	2	2	0.0061	0.2123	0.7816	
+28	3	5	1	High Risk	2	SIDECi	5	1	1	2	2	1	2	0.0067	0.7512	0.2421	
+28	3	5	2	High Risk	4	Tazibouo	1	1	1	2	2	1	2	0.0000	0.0000	1.0000	
+28	3	6	1	Moderate Risk	4	Labia	4	2	1	2	2	1	2	0.0000	0.0000	1.0000	
+28	3	6	2	High Risk	3	DAR ES SALAM	7	1	1	1	2	1	2	0.0004	0.7884	0.2112	
+28	4	6	1	High Risk	2	Yopougon attié	6	3	1	2	2	2	2	0.0345	0.0222	0.9432	
+28	4	6	1	High Risk	3	Belleville 2	1	1	1	1	2	1	2	0.7280	0.2720	0.0000	
+28	4	6	2	High Risk	4	Cissoko	5	1	1	2	2	1	2	0.0000	0.0018	0.9982	
+28	4	6	2	High Risk	4	Garage	5	2	1	2	2	2	2	0.0004	0.2411	0.7585	
+28	4	8	2	High Risk	2	Nouveau quartier	1	2	1	1	2	2	2	0.0000	0.0000	1.0000	
+28	4	19	2	Moderate Risk	3	AIR FRANCE 2	1	1	1	1	1	2	1	0.0000	0.1724	0.8276	
+28	5	10	2	Moderate Risk	4	Orly	5	1	1	2	2	2	2	0.0000	0.9999	0.0001	
+28	5	11	1	High Risk	3	N'GATTAKRO	5	1	1	1	2	2	2	0.2586	0.7414	0.0000	
+28	6	6	1	Moderate Risk	4	Orly	6	1	3	2	2	1	3	0.0000	0.0000	1.0000	
+28	7	10	2	High Risk	2	Niangon	4	3	1	1	2	1	2	0.0000	0.0000	1.0000	
+29	1	3	1	High Risk	1	BZ	1	2	3	2	2	2	2	0.0000	0.0000	1.0000	
+29	1	3	1	High Risk	4	Orly	6	2	1	2	2	2	1	0.0000	0.0000	1.0000	
+29	2	4	1	High Risk	4	Kennedy	4	2	3	2	2	2	2	0.9679	0.0003	0.0318	
+29	2	6	1	High Risk	2	Yopougon Beago	5	1	1	1	2	1	2	0.0000	0.8308	0.1692	
+29	3	5	1	High Risk	2	Andokoi	1	1	1	2	2	2	2	1.0000	0.0000	0.0000	
+29	3	5	1	High Risk	2	Azito extension	1	2	3	2	2	1	2	0.0000	0.0000	1.0000	
+29	3	5	1	High Risk	3	Kennedy	1	1	1	1	1	2	2	0.1733	0.8168	0.0099	
+29	3	5	1	Moderate Risk	2	Yopougon Azito Extension	1	1	1	1	2	1	2	0.0000	0.0000	1.0000	
+29	3	9	1	High Risk	3	Sokoura	5	1	1	1	2	2	3	1.0000	0.0000	0.0000	
+29	4	6	1	High Risk	3	DAR ES SALAM	7	1	1	1	2	2	2	0.0000	1.0000	0.0000	
+29	4	6	1	High Risk	3	Gnankoukro	1	1	1	1	2	1	2	0.0172	0.9828	0.0000	
+29	4	10	2	High Risk	4	Cissoko	6	1	1	2	3	1	2	0.0522	0.0000	0.9478	
+29	4	14	1	Moderate Risk	2	Yopougon zone industrielle micao	6	1	1	3	2	2	2	0.0000	0.0024	0.9976	
+29	5	7	1	Moderate Risk	3	AHOUGNANSOU 2	3	1	1	1	2	2	2	0.0000	0.9224	0.0776	
+29	6	9	1	High Risk	4	Soleil	4	1	3	2	2	1	1	0.0000	0.1552	0.8448	
+29	7	25	2	Moderate Risk	3	KOTIAKOFFIKRO	1	1	1	1	2	1	1	0.0000	1.0000	0.0000	
+29	8	10	2	Moderate Risk	4	Cissoko	5	1	1	2	2	1	2	0.0000	0.3264	0.6736	
+30	1	2	1	High Risk	2	Nouveau quartier	4	2	1	1	2	1	1	0.0000	0.0000	1.0000	
+30	1	2	1	High Risk	4	Wolof	5	1	1	2	3	2	2	0.9244	0.0641	0.0115	
+30	1	3	1	Moderate Risk	3	Kennedy	1	1	1	1	2	1	2	0.0000	0.9999	0.0001	
+30	2	2	1	High Risk	2	Toit rouge	4	2	3	2	2	2	2	0.0000	0.0000	1.0000	
+30	2	3	1	High Risk	4	Orly	4	2	1	1	1	2	2	0.0000	0.0086	0.9914	
+30	2	3	2	High Risk	3	Kennedy	1	1	1	1	1	2	2	1.0000	0.0000	0.0000	
+30	2	4	1	High Risk	2	Yopougon Santé	4	2	1	1	2	2	2	0.0000	0.0000	1.0000	
+30	2	4	1	High Risk	3	Ahougnansou 1	3	1	1	1	2	2	2	0.0000	0.8710	0.1290	
+30	2	4	1	Moderate Risk	2	Yopougon Beago	1	1	1	1	2	2	1	0.0000	0.9998	0.0002	
+30	2	5	1	High Risk	2	Yopougon Attie	4	1	3	1	2	1	2	0.0000	0.0000	1.0000	
+30	3	4	1	High Risk	3	Gnankoukro	1	1	1	1	1	2	2	0.9167	0.0833	0.0000	
+30	3	4	1	Moderate Risk	2	Nouveau quartier	1	2	3	1	2	1	1	0.0000	0.0000	1.0000	
+30	3	5	1	High Risk	2	Yopougon Koute	1	1	1	1	2	2	2	0.9862	0.0138	0.0000	
+30	3	5	1	High Risk	4	Garage	5	1	1	2	2	2	2	0.0000	1.0000	0.0000	
+30	3	5	1	Moderate Risk	2	Yopougon Béago	1	1	3	3	2	2	2	0.0000	1.0000	0.0000	
+30	4	6	1	High Risk	3	AHOUGNANSOU 2	1	1	1	1	2	2	2	0.0000	0.0002	0.9998	
+30	4	6	1	High Risk	3	Gnankoukro	6	1	1	1	2	1	2	1.0000	0.0000	0.0000	
+30	4	6	1	High Risk	3	Kennedy	1	1	1	1	2	2	2	0.4716	0.5284	0.0000	
+30	4	6	1	High Risk	3	N'GATTAKRO	1	1	1	1	2	2	2	0.9551	0.0449	0.0000	
+30	4	6	1	High Risk	4	Tazibouo	4	1	1	2	2	1	2	0.0000	0.0000	1.0000	
+30	4	6	1	Moderate Risk	3	Belleville 2	3	1	1	1	2	1	2	0.0000	1.0000	0.0000	
+30	4	10	2	High Risk	2	Attié	1	2	1	2	2	1	3	0.9934	0.0010	0.0056	
+30	4	12	1	Moderate Risk	3	Ahougnansou 1	5	1	1	1	2	1	2	0.0000	0.8840	0.1160	
+30	6	8	1	High Risk	1	BZ	5	1	3	2	2	1	2	0.0000	0.0000	1.0000	
+30	9	10	1	High Risk	3	Belleville 2	1	1	1	1	2	1	2	0.0028	0.9972	0.0000	
+31	1	3	1	Moderate Risk	1	AGN	1	1	1	5	1	1	2	0.0000	0.0891	0.9109	
+31	1	3	1	Moderate Risk	2	Andokoi	4	2	1	2	2	1	2	0.0002	0.9612	0.0386	
+31	1	5	1	Moderate Risk	2	Sideci	4	1	1	1	2	1	2	0.0000	0.0001	0.9999	
+31	2	4	2	High Risk	2	Niangon	4	2	1	1	2	1	2	0.0000	0.0000	1.0000	
+31	2	6	1	High Risk	2	Nouveau quartier	5	1	3	1	2	1	2	0.0000	0.0000	1.0000	
+31	2	6	1	High Risk	4	Orly	5	1	3	2	2	1	1	0.0000	0.0000	1.0000	
+31	2	15	1	Moderate Risk	3	Air france 2	1	1	1	1	3	2	2	0.0398	0.9602	0.0000	
+31	3	5	1	High Risk	2	Yopougon Andokoua	1	1	1	3	2	2	2	0.9849	0.0151	0.0000	
+31	4	6	1	High Risk	3	Sokoura	5	2	1	1	2	2	2	0.0000	0.0000	1.0000	
+31	4	6	1	Moderate Risk	2	Yopougon Santé	4	2	1	3	2	1	2	0.0000	0.0036	0.9964	
+31	5	7	2	Moderate Risk	3	DAR ES SALAM	3	1	1	1	2	2	2	0.0000	0.9998	0.0002	
+31	6	10	1	High Risk	2	Niangon	4	1	1	1	2	2	2	0.9981	0.0019	0.0000	
+31	6	10	2	High Risk	2	Niangon	4	2	1	3	2	2	2	1.0000	0.0000	0.0000	
+31	6	10	2	Moderate Risk	1	AGN	1	1	1	2	2	2	2	0.0013	0.8924	0.1063	
+31	7	9	1	Moderate Risk	1	BZ	5	1	1	3	2	1	2	0.0000	1.0000	0.0000	
+31	7	15	1	Moderate Risk	4	Garage	2	1	1	2	2	2	2	0.0000	1.0000	0.0000	
+32	1	3	1	High Risk	3	Belleville 2	1	2	1	1	2	1	2	0.1650	0.8171	0.0179	
+32	1	3	1	Moderate Risk	2	Yopougon Zone industrielle	4	1	1	1	2	2	2	0.9992	0.0008	0.0000	
+32	2	3	1	High Risk	2	Nouveau quartier	6	2	1	1	2	2	2	0.0000	0.0000	1.0000	
+32	2	4	1	High Risk	2	Yopougon Sante	1	1	1	2	2	2	2	0.0797	0.0011	0.9192	
+32	2	4	1	High Risk	3	Belleville 2	1	1	1	1	2	2	2	1.0000	0.0000	0.0000	
+32	2	5	1	High Risk	2	Selmer	4	2	1	2	2	2	1	0.0000	0.0000	1.0000	
+32	2	6	1	High Risk	2	Yopougon Andokoua	2	3	1	1	1	2	2	0.0000	0.0000	1.0000	
+32	2	8	1	Moderate Risk	3	Belleville 2	1	1	1	1	2	2	2	0.2288	0.7712	0.0000	
+32	3	4	1	Moderate Risk	3	Gnankoukro	5	2	1	1	1	1	3	0.0000	0.9869	0.0131	
+32	3	5	1	High Risk	1	BZ	1	1	3	2	2	1	2	0.0000	0.0000	1.0000	
+32	4	6	1	High Risk	2	Sideci	4	2	1	2	2	1	2	0.0000	0.0000	1.0000	
+32	4	6	1	High Risk	3	Gnankoukro	2	2	1	1	2	2	2	0.0472	0.9528	0.0000	
+32	4	6	1	High Risk	3	KOTIAKOFFIKRO	1	1	1	1	2	1	2	0.0009	0.8567	0.1424	
+32	4	6	1	High Risk	4	Cissoko	6	1	3	2	2	2	2	0.9152	0.0000	0.0848	
+32	5	7	1	High Risk	4	Garage	5	1	1	2	2	2	2	0.0000	1.0000	0.0000	
+32	5	9	1	High Risk	2	Beago	1	1	3	2	2	2	2	0.0057	0.9943	0.0000	
+32	6	8	1	High Risk	3	DAR ES SALAM	5	1	1	1	2	2	2	0.0000	0.9994	0.0006	
+32	7	10	2	High Risk	2	Koute	4	3	3	2	2	1	2	0.0000	0.0000	1.0000	
+32	18	19	2	High Risk	2	Niangon	3	2	1	3	2	1	1	0.0000	0.0000	1.0000	
+33	1	6	1	Moderate Risk	2	Yopougon santé	1	1	1	2	2	1	2	0.0000	0.0000	1.0000	
+33	2	4	1	Moderate Risk	2	Yopougon attié	6	2	1	2	2	2	2	0.9995	0.0005	0.0000	
+33	2	7	1	High Risk	3	Gnankoukro	4	1	1	1	2	1	2	0.0849	0.9151	0.0000	
+33	2	9	1	High Risk	2	Selmer	1	2	1	1	2	1	2	0.0000	0.0000	1.0000	
+33	4	6	1	High Risk	2	Yopougon Attie	1	3	1	3	2	2	2	0.0000	0.0065	0.9935	
+33	4	6	1	High Risk	3	Air france 2	3	1	1	1	2	1	2	0.0000	0.7136	0.2864	
+33	4	6	2	Moderate Risk	2	Yopougon santé	1	2	1	3	2	2	2	0.0205	0.0018	0.9777	
+33	4	7	2	High Risk	4	Sissoko	5	1	1	2	2	2	2	0.0002	0.0060	0.9938	
+33	4	8	1	Moderate Risk	1	PLT	1	1	1	1	2	2	2	0.1572	0.8411	0.0017	
+33	4	20	1	High Risk	2	Yopougon Béago	1	1	3	2	3	2	2	0.5835	0.4164	0.0001	
+33	5	6	1	Moderate Risk	4	Soleil	2	1	1	1	1	1	2	0.0000	1.0000	0.0000	
+33	5	15	1	High Risk	3	KOTIAKOFFIKRO	1	1	1	1	1	2	2	0.0474	0.9526	0.0000	
+33	6	8	1	High Risk	3	KOTIAKOFFIKRO	1	1	1	1	2	2	2	0.1056	0.8944	0.0000	
+33	6	10	1	Moderate Risk	3	AHOUGNANSOU 2	1	1	1	1	2	2	2	0.0000	0.6829	0.3171	
+33	6	10	2	High Risk	3	Sokoura	5	1	1	1	2	2	2	0.9998	0.0000	0.0002	
+33	8	12	2	Moderate Risk	4	Huberson	4	2	3	2	2	1	2	0.0000	0.0005	0.9995	
+33	10	12	2	High Risk	2	Nouveau quartier	4	1	1	1	2	2	3	0.3471	0.0000	0.6529	
+34	1	3	1	Moderate Risk	2	Andokoi	1	1	1	2	2	1	2	0.9092	0.0908	0.0000	
+34	1	3	1	Moderate Risk	3	Gnankoukro	5	1	1	1	2	2	2	0.0009	0.9991	0.0000	
+34	2	4	1	Moderate Risk	1	AGN	1	2	1	2	2	1	2	0.0000	0.0000	1.0000	
+34	2	5	1	High Risk	4	Orly	5	1	1	2	2	2	2	0.0000	0.9999	0.0001	
+34	2	6	1	High Risk	4	Wolof	1	2	3	1	1	1	2	0.0000	0.0000	1.0000	
+34	3	5	1	High Risk	1	BZ	1	2	3	2	2	2	2	0.0000	0.0000	1.0000	
+34	3	5	1	High Risk	3	AHOUGNANSOU 2	1	1	1	1	2	1	2	0.0000	0.0000	1.0000	
+34	4	6	1	High Risk	2	Sideci	4	1	1	2	2	2	2	0.1694	0.0000	0.8306	
+34	4	6	1	High Risk	2	Yopougon	1	1	1	3	2	1	2	0.0000	0.0000	1.0000	
+34	4	6	1	High Risk	3	Kennedy	1	1	1	1	2	2	2	0.6981	0.3019	0.0000	
+34	4	10	1	High Risk	2	Yopougon Azito Extension	1	1	1	1	2	2	2	0.0641	0.0020	0.9340	
+34	5	8	2	High Risk	3	Ahougnansou 1	3	1	1	1	1	1	2	0.0000	0.0000	1.0000	
+34	6	8	1	High Risk	2	Niangon	4	2	1	1	2	2	2	0.0006	0.0017	0.9977	
+34	7	12	1	High Risk	3	KOTIAKOFFIKRO	1	1	1	1	1	2	1	0.0000	0.8964	0.1036	
+35	1	2	1	Moderate Risk	3	Air France 2	5	1	1	1	1	2	3	0.0000	0.4929	0.5071	
+35	2	4	1	High Risk	2	Beago	1	1	1	2	2	2	2	0.0001	0.9999	0.0000	
+35	2	4	1	Moderate Risk	4	Garage	5	1	1	2	2	2	2	0.0000	1.0000	0.0000	
+35	2	5	1	High Risk	3	AIR FRANCE 2	7	1	1	1	2	1	1	0.0000	0.4938	0.5062	
+35	2	6	1	High Risk	2	Zone industrielle	6	2	1	2	2	2	2	0.9706	0.0000	0.0294	
+35	3	4	1	High Risk	2	Yopougon santé	1	1	1	1	2	1	2	0.0000	0.0000	1.0000	
+35	3	4	1	Moderate Risk	3	N'GATTAKRO	1	2	1	1	1	1	2	0.0000	0.0000	1.0000	
+35	3	4	2	High Risk	4	Garage	5	2	1	2	2	2	2	0.0194	0.5765	0.4041	
+35	3	5	1	High Risk	2	Yopougon Santé	1	1	1	3	2	1	2	0.0393	0.0033	0.9574	
+35	3	5	1	High Risk	2	Yopougon nouveau quartier	4	1	1	2	2	2	2	0.9999	0.0001	0.0000	
+35	3	5	1	High Risk	3	AIR FRANCE 2	4	1	1	1	2	2	2	0.1526	0.8463	0.0010	
+35	3	5	1	High Risk	3	Gnankoukro	5	1	1	1	2	2	2	0.9810	0.0190	0.0000	
+35	3	5	1	Moderate Risk	3	Ahougnansou 1	2	1	1	1	2	1	2	0.0000	0.0074	0.9926	
+35	3	5	1	Moderate Risk	4	Kennedy	1	2	1	2	2	1	2	0.0000	0.0000	1.0000	
+35	3	5	2	Moderate Risk	2	Yopougon attié	1	2	1	2	2	1	2	0.0675	0.8657	0.0668	
+35	4	5	1	High Risk	2	Yopougon Santé	1	1	1	1	2	1	2	0.0000	0.0000	1.0000	
+35	4	6	1	Moderate Risk	1	BZ	7	1	1	3	2	2	2	0.0157	0.9843	0.0000	
+35	4	7	1	High Risk	3	Gnankoukro	1	1	1	1	2	2	2	0.9924	0.0076	0.0000	
+35	4	7	1	High Risk	4	Soleil	5	1	1	2	2	1	2	0.0000	0.9999	0.0001	
+35	4	10	1	Moderate Risk	2	Selmer	1	2	1	2	2	1	2	0.0000	0.0000	1.0000	
+35	5	7	1	High Risk	4	Orly	5	1	3	2	2	2	2	0.0000	0.9536	0.0464	
+35	5	9	1	High Risk	4	Wolof	5	1	3	2	2	2	2	0.1647	0.3531	0.4822	
+35	5	10	1	High Risk	3	Ahougnansou 1	1	1	1	1	2	1	2	0.0000	0.0000	1.0000	
+35	5	13	2	High Risk	2	Yopougon zone industrielle micao	1	1	3	3	2	2	2	0.0164	0.0001	0.9835	
+35	6	8	1	High Risk	3	Gnankoukro	2	1	1	1	2	2	4	0.9995	0.0005	0.0000	
+35	7	7	1	High Risk	1	BZ	3	1	1	3	2	1	2	0.0001	0.9965	0.0034	
+35	7	9	1	High Risk	4	Wolof	5	1	1	2	3	1	2	0.0000	0.0000	1.0000	
+35	7	10	1	Moderate Risk	4	Huberson	2	1	3	3	2	2	2	0.0000	1.0000	0.0000	
+35	7	10	2	High Risk	2	Toit rouge	6	2	1	2	2	1	2	0.0000	0.0000	1.0000	
+35	8	10	1	Moderate Risk	1	BZ	3	1	1	3	2	1	2	0.0000	1.0000	0.0000	
+35	8	13	1	High Risk	3	Sokoura	3	1	1	1	2	2	2	0.0416	0.0000	0.9584	
+35	10	14	2	High Risk	4	Soleil	2	1	1	2	2	1	2	0.0001	0.3695	0.6304	
+35	10	16	1	High Risk	3	DAR ES SALAM	7	1	1	1	2	2	1	0.0000	1.0000	0.0000	
+35	10	19	2	High Risk	4	Garage	5	2	1	1	1	2	2	0.0000	0.9957	0.0043	
+35	11	13	1	High Risk	3	DAR ES SALAM	3	1	1	1	2	2	1	0.0000	0.7532	0.2468	
+35	12	14	2	High Risk	1	PLT	1	2	3	2	2	1	2	0.0000	0.0000	1.0000	
+36	1	2	1	Moderate Risk	4	Labia	4	1	1	1	1	2	2	0.8820	0.1177	0.0003	
+36	1	2	1	Moderate Risk	4	Tazibouo	1	2	3	2	2	2	2	0.0000	0.0000	1.0000	
+36	1	7	1	Moderate Risk	2	Yopougon Azito Extension	7	1	1	1	2	2	2	0.0079	0.9921	0.0000	
+36	2	4	1	High Risk	2	Yopougon toit rouge	4	1	1	1	2	2	2	0.9853	0.0147	0.0000	
+36	2	4	1	High Risk	4	Wolof	5	1	1	2	2	2	3	0.9893	0.0001	0.0106	
+36	3	4	1	Moderate Risk	2	Toit rouge	6	1	3	2	2	1	2	0.0000	0.0000	1.0000	
+36	3	5	1	High Risk	2	Selmer	1	1	3	3	2	2	1	1.0000	0.0000	0.0000	
+36	3	5	1	High Risk	2	Yopougon Attie	4	1	3	1	2	2	3	0.0369	0.0000	0.9631	
+36	3	5	1	High Risk	2	Yopougon santé	1	3	1	3	2	2	2	0.0000	0.0055	0.9945	
+36	3	5	1	High Risk	4	Kennedy	1	1	3	2	2	2	1	0.9998	0.0000	0.0002	
+36	3	6	1	High Risk	2	Nouveau quartier	7	1	1	2	2	2	3	1.0000	0.0000	0.0000	
+36	3	7	1	High Risk	2	Koute	1	1	1	2	2	2	2	0.9977	0.0023	0.0000	
+36	4	6	1	Moderate Risk	1	BZ	1	1	3	3	2	2	1	0.1865	0.8135	0.0000	
+36	5	7	2	High Risk	2	Azito extension	1	2	1	3	2	2	2	0.0502	0.9109	0.0389	
+36	10	12	2	Moderate Risk	4	Cissoko	5	1	1	2	3	1	2	0.0000	0.8355	0.1645	
+36	10	14	2	High Risk	4	Cissoko	5	1	1	2	3	1	3	0.0234	0.0000	0.9766	
+37	1	3	1	High Risk	2	Sideci	6	1	1	2	2	2	2	0.8494	0.0000	0.1506	
+37	3	5	1	High Risk	1	AGN	1	3	3	2	2	2	2	0.0000	0.0000	1.0000	
+37	3	5	2	Moderate Risk	3	DAR ES SALAM	3	1	1	1	2	2	3	0.0293	0.9302	0.0405	
+37	3	6	1	High Risk	2	Niangon	4	1	1	3	2	1	2	1.0000	0.0000	0.0000	
+37	3	9	1	High Risk	2	Yopougon toit rouge	1	1	1	1	2	1	2	0.1232	0.8767	0.0000	
+37	4	6	1	High Risk	2	Toit Rouge	1	2	3	1	2	1	2	0.0228	0.0011	0.9761	
+37	4	6	1	High Risk	3	AHOUGNANSOU 2	3	1	1	1	2	2	2	0.0000	0.1797	0.8202	
+37	4	6	1	High Risk	4	Wolof	5	2	1	2	2	1	2	0.0000	0.0000	1.0000	
+37	4	10	1	High Risk	1	BZ	1	1	3	2	2	2	4	0.5039	0.0000	0.4961	
+37	4	11	1	Moderate Risk	3	Sokoura	5	2	1	1	2	1	2	0.0000	0.0000	1.0000	
+37	4	14	1	High Risk	3	N'GATTAKRO	5	1	1	1	2	2	2	0.9380	0.0620	0.0000	
+37	5	7	1	High Risk	3	Gnankoukro	1	1	1	1	2	1	2	0.0266	0.9734	0.0000	
+37	5	7	1	High Risk	4	Huberson	2	1	1	2	2	1	2	0.0000	0.9896	0.0104	
+37	5	8	1	High Risk	3	N'GATTAKRO	5	1	1	1	2	1	2	0.0015	0.9540	0.0445	
+37	5	10	1	Moderate Risk	4	Kennedy	1	2	1	2	2	2	1	0.0000	0.3679	0.6321	
+37	6	8	2	High Risk	3	Ahougnansou 1	5	1	1	1	2	2	2	0.0008	0.0060	0.9931	
+37	7	9	1	High Risk	3	AHOUGNANSOU 2	1	1	1	1	2	1	2	0.0000	0.0000	1.0000	
+37	7	9	1	High Risk	3	AHOUGNANSOU 2	3	1	1	1	2	2	2	0.0000	0.0576	0.9424	
+37	10	15	1	High Risk	3	Belleville 2	1	1	1	1	2	1	2	0.0040	0.9960	0.0000	
+37	10	20	1	Moderate Risk	2	Nouveau quartier	4	2	1	1	2	2	3	0.0000	0.0531	0.9469	
+38	1	6	1	High Risk	2	Yopougon Attié	1	1	1	1	2	2	2	0.9462	0.0011	0.0527	
+38	2	3	1	High Risk	2	Yopougon Attie	1	3	3	3	2	2	2	0.0000	0.0003	0.9997	
+38	2	5	1	High Risk	3	Gnankoukro	3	1	1	1	2	2	2	0.8953	0.1047	0.0000	
+38	3	5	1	High Risk	4	Huberson	4	1	3	2	2	1	2	0.0000	0.9936	0.0064	
+38	3	5	1	High Risk	4	Labia	1	1	1	2	2	1	2	0.0819	0.0000	0.9181	
+38	3	5	1	Moderate Risk	2	Beago	1	2	1	2	2	2	3	0.0000	0.9951	0.0049	
+38	3	5	1	Moderate Risk	2	Nouveau quartier	4	3	1	3	2	1	2	0.0000	0.8223	0.1777	
+38	3	5	1	Moderate Risk	2	Yopougon Koute	1	1	1	1	2	1	2	0.0000	1.0000	0.0000	
+38	3	5	2	High Risk	2	Yopougon Santé	6	2	1	3	2	1	2	0.0000	0.0000	1.0000	
+38	3	6	1	High Risk	2	Sideci	4	2	1	2	2	2	2	0.0000	0.0000	1.0000	
+38	3	7	1	Moderate Risk	2	Yopougon Azito Extension	1	1	1	1	2	2	2	0.0002	0.5457	0.4541	
+38	4	5	1	High Risk	2	Yopougon Santé	4	1	3	1	2	1	2	0.0000	0.0000	1.0000	
+38	4	6	1	High Risk	2	Niangon	1	3	1	3	2	2	4	0.0000	0.0000	1.0000	
+38	4	6	1	Moderate Risk	2	Azito extensions	4	3	3	1	2	1	2	0.0107	0.8213	0.1680	
+38	4	7	1	High Risk	3	Ahougnansou 2	1	1	1	1	2	2	2	0.0068	0.0011	0.9921	
+38	4	7	2	High Risk	1	PLT	1	2	1	3	2	1	2	0.9291	0.0000	0.0709	
+38	5	6	1	Moderate Risk	1	BZ	1	1	1	5	1	2	2	0.0000	0.8624	0.1376	
+38	5	9	1	High Risk	2	Yopougon santé	6	1	1	2	2	1	2	0.0000	0.0000	1.0000	
+38	6	12	1	High Risk	3	Belleville 2	2	1	1	1	3	1	1	0.9623	0.0377	0.0000	
+38	7	9	2	High Risk	1	PLT	1	2	3	3	2	1	2	0.6893	0.0000	0.3107	
+38	10	12	2	Moderate Risk	3	AHOUGNANSOU 2	3	1	1	1	2	2	2	0.0000	0.0266	0.9734	
+39	2	8	1	Moderate Risk	2	Selmer	4	2	1	2	2	2	2	0.0003	0.0231	0.9767	
+39	3	5	1	High Risk	2	Yopougon attié	6	1	1	2	2	2	2	1.0000	0.0000	0.0000	
+39	3	7	1	High Risk	3	Ahougnansou 1	1	1	1	1	2	1	1	0.0000	0.0000	1.0000	
+39	4	6	1	High Risk	1	PLT	1	1	1	2	2	1	2	0.0000	0.0000	1.0000	
+39	4	6	1	Moderate Risk	3	AHOUGNANSOU 2	1	1	1	1	2	2	2	0.0000	0.7678	0.2322	
+39	4	6	1	Moderate Risk	4	Huberson	5	1	3	2	2	1	2	0.0000	1.0000	0.0000	
+39	4	7	1	Moderate Risk	2	Sideci	3	1	1	2	2	2	3	0.0707	0.0000	0.9293	
+39	4	7	1	Moderate Risk	4	Soleil	5	1	1	2	3	1	2	0.0000	1.0000	0.0000	
+39	4	7	2	High Risk	2	Yopougon toit rouge	4	2	1	1	2	1	2	0.0089	0.0055	0.9856	
+39	4	10	1	High Risk	3	AHOUGNANSOU 2	1	1	1	1	2	2	2	0.0287	0.2439	0.7274	
+39	5	6	1	Moderate Risk	2	Beago	1	1	1	2	2	1	2	0.0000	1.0000	0.0000	
+39	5	7	1	High Risk	1	AGN	1	1	1	2	2	2	2	0.0301	0.9043	0.0656	
+39	7	9	1	High Risk	3	AIR FRANCE 2	7	1	1	1	2	1	2	0.0000	0.9796	0.0204	
+40	1	3	1	High Risk	1	AGN	1	1	3	2	2	1	2	0.0006	0.0000	0.9994	
+40	1	3	1	High Risk	2	Azito extension	4	1	3	2	2	2	2	0.8994	0.0974	0.0032	
+40	1	3	1	Moderate Risk	3	KOTIAKOFFIKRO	1	1	1	1	1	2	2	0.0001	0.9999	0.0000	
+40	1	6	2	High Risk	2	Yopougon  Béago	1	1	1	2	2	2	2	0.5152	0.0014	0.4833	
+40	2	3	1	High Risk	3	Kennedy	1	2	1	1	2	1	2	0.0000	0.0005	0.9995	
+40	2	7	1	Moderate Risk	2	Yopougon nouveau quartier	6	2	3	2	2	1	2	0.0003	0.0000	0.9997	
+40	2	9	1	High Risk	2	Yopougon toit rouge	7	1	1	1	2	2	2	0.9997	0.0003	0.0000	
+40	3	1	1	High Risk	2	Yopougon zone industrielle	7	1	3	3	2	2	2	0.0018	0.0008	0.9974	
+40	3	5	1	High Risk	2	Beago	1	1	1	3	2	1	2	0.0000	1.0000	0.0000	
+40	3	5	1	Moderate Risk	3	AHOUGNANSOU 2	7	1	1	1	2	1	4	0.0000	0.0000	1.0000	
+40	3	5	2	High Risk	4	Garage	5	2	1	2	2	1	2	0.0000	0.0001	0.9999	
+40	3	12	2	High Risk	2	Selmer	1	3	3	1	2	2	2	0.0183	0.0000	0.9817	
+40	4	5	1	High Risk	3	Air france 2	1	1	1	1	2	2	2	0.6671	0.3329	0.0000	
+40	4	6	1	High Risk	2	Selmer	4	3	1	3	2	1	1	0.0000	0.0000	1.0000	
+40	4	6	1	High Risk	2	Sideci	4	1	1	2	2	2	1	0.0000	0.0000	1.0000	
+40	4	6	1	High Risk	4	Tazibouo	1	1	1	2	2	1	2	0.0000	0.0000	1.0000	
+40	4	6	1	High Risk	4	Wolof	1	1	1	5	2	2	2	0.0000	0.9999	0.0000	
+40	4	7	1	Moderate Risk	3	Air France 2	6	1	1	1	2	2	3	0.0117	0.0003	0.9880	
+40	4	8	2	High Risk	2	Zone industrielle	6	2	1	3	1	1	2	0.9756	0.0000	0.0244	
+40	5	6	1	High Risk	3	Sokoura	3	1	1	1	2	2	2	0.6097	0.0000	0.3903	
+40	5	7	1	High Risk	4	Huberson	4	1	1	1	1	2	1	0.0000	1.0000	0.0000	
+40	5	7	1	Moderate Risk	1	PLT	1	1	3	3	2	2	2	1.0000	0.0000	0.0000	
+40	5	10	1	High Risk	3	Sokoura	5	1	1	1	2	2	1	0.0181	0.0000	0.9819	
+40	5	14	1	High Risk	3	AHOUGNANSOU 2	5	2	1	1	2	2	2	0.0000	0.0078	0.9922	
+40	6	8	1	High Risk	4	Labia	4	1	1	2	2	2	2	1.0000	0.0000	0.0000	
+40	7	7	2	Moderate Risk	2	Azito extension	1	1	1	2	2	2	2	0.0000	0.0493	0.9507	
+40	7	12	1	High Risk	3	Belleville 2	3	2	1	1	2	2	3	0.9996	0.0004	0.0000	
+41	3	4	1	Moderate Risk	4	Soleil	2	1	1	1	1	2	2	0.0000	1.0000	0.0000	
+41	3	5	1	Moderate Risk	1	BZ	1	3	3	3	2	1	2	0.0000	0.0922	0.9078	
+41	3	6	1	Moderate Risk	2	Zone industrielle	1	3	3	3	2	2	3	0.2870	0.7130	0.0000	
+41	4	6	1	High Risk	4	Orly	1	1	3	2	2	1	2	0.0000	0.0000	1.0000	
+41	4	6	1	Moderate Risk	4	Labia	4	1	1	2	2	1	1	0.0000	0.0001	0.9999	
+41	4	7	1	High Risk	3	AIR FRANCE 2	1	1	1	5	1	2	2	0.0026	0.0424	0.9549	
+41	4	7	1	Moderate Risk	4	Huberson	6	2	3	2	2	1	2	0.0000	0.0000	1.0000	
+41	4	7	2	High Risk	4	Sissoko	5	1	1	2	2	2	2	0.0163	0.0723	0.9114	
+41	5	8	1	Moderate Risk	2	Koute	1	1	1	2	2	1	1	0.0000	0.9972	0.0028	
+41	5	8	2	Moderate Risk	3	KOTIAKOFFIKRO	1	1	1	1	2	2	2	0.7999	0.2001	0.0000	
+41	6	8	1	Moderate Risk	3	DAR ES SALAM	5	1	1	1	2	1	2	0.0000	0.9933	0.0067	
+41	6	8	1	Moderate Risk	3	Sokoura	3	1	1	1	2	2	2	0.0017	0.0219	0.9764	
+41	6	10	2	High Risk	2	Toit rouge	1	2	3	3	2	2	2	0.4068	0.0059	0.5873	
+41	8	13	1	High Risk	3	Sokoura	5	1	1	1	3	1	2	0.0011	0.0000	0.9989	
+41	16	18	2	High Risk	4	Soleil	5	1	1	2	2	2	2	0.0000	1.0000	0.0000	
+42	1	2	1	Moderate Risk	2	Yopougon toit rouge	1	1	1	1	1	1	2	0.0000	0.9919	0.0081	
+42	1	5	1	Moderate Risk	2	Selmer	1	2	3	1	2	1	2	0.0000	0.0000	1.0000	
+42	1	10	1	High Risk	2	Yopougon	3	1	3	1	2	2	2	0.0113	0.2945	0.6943	
+42	3	5	1	Moderate Risk	3	Ahougnansou 1	5	1	1	1	2	1	2	0.0000	0.3230	0.6770	
+42	4	6	2	High Risk	4	Orly	1	1	1	2	2	2	2	0.0494	0.2902	0.6604	
+42	6	8	1	Moderate Risk	1	PLT	1	2	3	2	2	2	2	0.0000	0.0000	1.0000	
+42	6	8	2	High Risk	2	Koute village	1	1	3	2	2	1	2	0.0000	0.0000	1.0000	
+42	6	10	1	High Risk	3	Kennedy	1	2	1	1	2	2	2	0.0003	0.9990	0.0007	
+42	8	10	1	High Risk	1	AGN	1	1	1	1	1	1	2	0.0000	0.0000	1.0000	
+42	10	12	1	High Risk	4	Orly	5	1	1	2	2	2	2	0.0000	0.9995	0.0005	
+43	2	4	1	Moderate Risk	2	Sideci	4	2	1	3	2	2	2	0.4170	0.5825	0.0004	
+43	2	5	1	High Risk	2	Yopougon Andokoua	2	1	3	3	2	1	1	0.2901	0.0024	0.7075	
+43	3	4	1	Moderate Risk	3	DAR ES SALAM	7	1	1	1	1	2	2	0.0000	1.0000	0.0000	
+43	3	5	1	High Risk	2	Yopougon toit rouge	1	2	1	1	2	1	2	0.0000	0.0190	0.9810	
+43	4	6	1	High Risk	2	Sideci	5	1	1	3	2	2	2	1.0000	0.0000	0.0000	
+43	4	8	1	Moderate Risk	1	PLT	6	1	1	3	2	2	2	1.0000	0.0000	0.0000	
+43	5	9	1	Moderate Risk	4	Tazibouo	5	1	1	3	2	1	1	0.0000	0.9951	0.0049	
+43	5	9	2	Moderate Risk	3	Sokoura	3	2	1	1	3	2	2	0.0224	0.0000	0.9776	
+43	6	12	2	Moderate Risk	1	PLT	4	1	1	2	2	2	2	1.0000	0.0000	0.0000	
+43	7	12	1	High Risk	3	KOTIAKOFFIKRO	1	1	1	1	1	1	2	0.0000	0.1991	0.8009	
+44	3	13	1	Moderate Risk	3	KOTIKOFFIKRO	1	1	3	3	2	1	2	0.0032	0.5942	0.4026	
+44	4	6	1	High Risk	1	AGN	1	1	3	2	2	1	1	0.0000	0.0000	1.0000	
+44	4	6	1	High Risk	2	Zone industrielle Micao	1	2	3	2	2	2	2	0.0012	0.9974	0.0013	
+44	4	8	1	High Risk	2	Yopougon Koute	1	1	1	1	1	1	2	0.0200	0.9713	0.0087	
+44	4	10	1	High Risk	4	Soleil	1	2	3	3	2	1	2	0.0011	0.9989	0.0000	
+44	5	9	2	High Risk	4	Huberson	4	1	1	2	2	2	3	0.0112	0.9888	0.0000	
+44	7	10	1	Moderate Risk	3	N'GATTAKRO	5	1	1	1	2	2	2	0.0000	1.0000	0.0000	
+44	8	9	1	High Risk	4	Kennedy	1	1	1	3	2	2	2	0.9988	0.0012	0.0000	
+45	2	7	1	Moderate Risk	2	Selmer	4	2	1	1	2	2	4	0.0000	0.0000	1.0000	
+45	3	4	1	Moderate Risk	3	Kennedy	1	1	1	1	1	1	2	0.0000	0.9536	0.0464	
+45	3	4	2	High Risk	4	Garage	5	1	1	5	1	1	2	0.0004	0.9794	0.0202	
+45	3	5	1	High Risk	2	Yopougon Attie	4	3	3	3	2	1	2	0.0000	0.0000	1.0000	
+45	3	5	1	High Risk	4	Tazibouo	7	2	3	2	2	2	2	0.0001	0.0000	0.9999	
+45	4	7	1	High Risk	3	DAR ES SALAM	3	1	1	1	3	1	1	0.0000	0.0510	0.9490	
+45	4	9	2	Moderate Risk	1	PLT	5	3	3	3	2	2	2	0.9905	0.0095	0.0000	
+45	5	7	1	High Risk	2	Yopougon Azito Extension	4	1	1	1	2	1	2	0.0000	0.0000	1.0000	
+45	5	7	1	High Risk	3	N'GATTAKRO	5	1	1	1	2	1	2	0.0096	0.9791	0.0113	
+46	2	3	1	High Risk	3	Kennedy	1	1	1	1	2	1	1	0.0002	0.4602	0.5395	
+46	3	6	1	High Risk	2	Yopougon Andokoua	1	1	1	3	2	2	2	0.9996	0.0004	0.0000	
+46	4	9	1	High Risk	4	Hubersone	1	1	1	2	2	2	2	0.0060	0.0011	0.9928	
+46	4	13	1	High Risk	3	KOTIAKOFFIKRO	1	1	1	1	2	1	2	0.0365	0.9635	0.0000	
+46	5	11	1	High Risk	4	Wolof	5	1	1	2	3	1	2	0.0003	0.2126	0.7872	
+46	6	6	2	High Risk	4	Sissoko	5	2	3	2	3	1	2	0.0000	0.0000	1.0000	
+46	6	8	1	Moderate Risk	2	Yopougon Zone industrielle	1	1	1	1	2	1	2	0.1218	0.8750	0.0032	
+46	7	9	2	Moderate Risk	2	Kouté village	1	1	1	3	2	1	2	0.0000	0.9599	0.0401	
+47	4	7	1	High Risk	2	Kouté village	4	1	3	1	1	2	2	0.0000	0.0158	0.9842	
+47	4	7	1	Moderate Risk	4	Huberson	4	1	1	3	2	1	2	0.0000	1.0000	0.0000	
+48	3	5	1	High Risk	4	Tazibouo	4	1	3	2	2	2	2	0.2316	0.0002	0.7682	
+48	4	6	1	Moderate Risk	2	Yopougon santé	1	2	1	2	2	2	2	0.0000	0.0000	1.0000	
+48	5	10	1	High Risk	3	AIR FRANCE 2	1	2	1	1	2	1	2	0.0000	0.0000	1.0000	
+49	4	9	1	High Risk	1	PLT	1	1	1	3	2	1	2	1.0000	0.0000	0.0000	
+49	5	12	2	High Risk	3	KOTIAKOFFIKRO	1	1	1	1	2	1	2	0.9999	0.0001	0.0000	
+49	6	8	1	Moderate Risk	1	BZ	5	1	1	2	2	1	2	0.0000	0.0349	0.9651	
+50	1	4	1	High Risk	2	Yopougon Attie	1	2	1	3	2	1	2	0.0000	0.0001	0.9999	
+50	1	6	1	High Risk	2	Selmer	1	2	1	3	2	2	2	1.0000	0.0000	0.0000	
+50	2	6	1	Moderate Risk	2	Sideci	1	1	1	2	2	1	1	0.0000	0.0000	1.0000	
+50	3	7	2	Moderate Risk	2	Andokoi	1	1	3	1	2	1	2	1.0000	0.0000	0.0000	
+50	4	6	1	High Risk	4	Labia	3	2	1	2	2	1	2	0.0000	0.0000	1.0000	
+50	4	7	1	High Risk	3	Gnankoukro	4	1	1	1	2	2	2	0.9978	0.0022	0.0000	
+50	8	10	2	High Risk	2	Toit rouge	1	1	3	3	2	1	2	0.1142	0.0025	0.8833	
+50	10	12	1	High Risk	4	Wolof	5	1	1	2	2	1	2	0.0000	0.0004	0.9996	
+51	2	11	1	High Risk	2	Kouté village	5	1	1	2	2	2	2	0.0030	0.9969	0.0001	
+51	4	7	1	High Risk	2	Sideci	6	2	1	2	2	1	2	0.0000	0.0000	1.0000	
+51	5	8	1	High Risk	3	DAR ES SALAM	7	2	1	1	2	2	4	0.0000	0.3700	0.6300	
+51	5	9	1	Moderate Risk	4	Tazibouo	2	2	3	3	2	1	2	0.0000	0.0178	0.9822	
+51	7	15	1	High Risk	3	N'GATTAKRO	3	1	1	1	2	2	2	0.0805	0.9195	0.0000	
+52	3	8	1	High Risk	2	Niangon	4	2	1	3	2	1	2	0.9993	0.0007	0.0000	
+52	4	7	1	Moderate Risk	2	Yopougon Zone industrielle	1	2	1	1	2	2	2	0.8750	0.1250	0.0000	
+52	4	8	1	Moderate Risk	2	Sideci	4	2	1	2	2	2	2	0.0000	0.0000	1.0000	
+52	8	12	1	High Risk	3	Sokoura	2	1	1	1	2	2	2	0.9999	0.0000	0.0001	
+52	8	12	2	High Risk	3	Ahougnansou 1	5	1	1	1	2	2	2	0.1823	0.6321	0.1857	
+53	11	13	2	Moderate Risk	3	Air France 2	1	2	1	1	2	2	2	0.0000	0.0649	0.9351	
+54	4	9	1	Moderate Risk	2	Koute village	1	2	3	3	2	2	2	0.0181	0.0091	0.9728	
+54	6	9	1	Moderate Risk	1	PLT	1	2	1	1	2	2	2	0.0002	0.3964	0.6034	
+55	4	7	1	Moderate Risk	4	Labia	3	1	1	2	2	1	2	0.0472	0.6946	0.2583	
+55	6	9	1	High Risk	1	AGN	1	2	1	2	2	2	2	0.0000	0.0544	0.9456	
+55	8	14	2	High Risk	2	Koute	1	1	1	2	2	1	2	0.9999	0.0001	0.0000	
+55	9	12	1	Moderate Risk	3	Belleville 2	1	2	1	1	2	2	2	0.0000	1.0000	0.0000	
+55	9	16	1	High Risk	3	Kennedy	1	1	1	1	2	2	2	0.2212	0.7788	0.0000	
+57	3	4	2	High Risk	4	Huberson	4	1	1	1	1	2	2	0.0000	1.0000	0.0000	
+57	6	8	1	High Risk	4	Kennedy	4	2	3	3	2	2	3	1.0000	0.0000	0.0000	
+57	9	15	2	High Risk	4	Soleil	5	1	1	2	2	1	2	0.0126	0.9874	0.0000	
+58	7	19	2	High Risk	3	Sokoura	5	2	1	1	3	2	2	1.0000	0.0000	0.0000	
+58	9	12	2	High Risk	4	Tazibouo	4	1	3	2	2	1	2	0.0000	0.0000	1.0000	
+59	4	5	1	Moderate Risk	4	Tazibouo	4	1	3	5	1	2	3	0.0196	0.0017	0.9787	
+59	4	6	2	High Risk	4	Sissoko	5	1	1	2	2	1	2	0.0000	0.0000	1.0000	
+60	2	6	1	Moderate Risk	4	Kennedy	5	1	3	3	2	2	2	1.0000	0.0000	0.0000	
+60	8	16	1	Moderate Risk	3	N'GATTAKRO	5	1	1	1	2	1	1	0.0000	1.0000	0.0000	
+62	12	18	1	High Risk	4	Tazibouo	4	2	3	1	1	1	1	0.0000	0.0000	1.0000	
+66	2	6	1	High Risk	2	Youpogon nouveau quartier	4	2	1	2	2	1	2	0.0040	0.0011	0.9949	
+	
+ 	 	 	 	 	 	 	 	 	 	 	 	 	 	Cluster_Proportional	
+ 	 	 	 	 	 	 	 	 	 	 	 	 	Cluster	clu#1	clu#2	clu#3	
+ 	 	 	 	 	 	 	 	 	 	 	 	 	1	0.3291	0.0596	0.6113	
+ 	 	 	 	 	 	 	 	 	 	 	 	 	2	0.0189	0.7803	0.2008	
+ 	 	 	 	 	 	 	 	 	 	 	 	 	3	0.0968	0.1004	0.8028	

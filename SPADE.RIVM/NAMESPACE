@@ -1,0 +1,28 @@
+# Remove the previous line if you edit this file
+
+#Export all names
+#exportPattern(".")
+
+# Export only the following functions
+export(f.spade,  f.spade3, f.spade4, f.spade.bootstrap, f.spade.boot.calc,
+	f.spade.neverconsumers, 	f.spade.supplement,
+ f.spade.subgroups, f.spade.subgroups.bootstrap,
+ f.select, f.spade.summary, f.spade.boot.plots, 
+ f.spade.clrs, f.gauss.quad, f.dev.off,
+ f_check_arguments, f_check_data, f.test.difference.with.bootstrap, 
+ f.compare.excel.tables, f.get.seed, f.spade.maxfort, spade.news, f.catSink)
+
+# f.catSink is used in SPADE.RIVM.VCP::f.amounts.table (made for Sciensano)
+
+useDynLib(SPADE.RIVM, "gaussq")
+
+# Import all packages listed as Imports or Depends
+#import(
+#  openxlsx,
+#  gamlss,
+#  mfp,
+#  rpart,
+#  rpart.plot,
+#  lme4,
+#  purrr
+#)

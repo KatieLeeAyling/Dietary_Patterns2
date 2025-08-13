@@ -1,0 +1,23 @@
+# Ignore PowerPoint and Word files
+*.pptx
+*.docx
+
+# Ignore any PDFs
+*.pdf
+
+# Ignore Excel files except those in /data
+*.xlsx
+!data/*.xlsx
+
+# Ignore old_models folder
+old_models/
+
+# Ignore Literature folder
+Literature/
+
+# Ignore Results folder
+Results/
+
+# Ignore installation and admin folders
+Installation_LatentGold/
+.Rproj.user/

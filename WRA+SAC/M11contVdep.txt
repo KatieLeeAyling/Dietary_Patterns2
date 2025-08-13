@@ -1,0 +1,820 @@
+contVdep - LL = -22082.0665
+Step3-Dependent-Proportional-BCH 3-Cluster Model	
+						
+Number of cases	434.0000					
+Number of parameters (Npar)	88					
+Activated Constraints	0					
+Robustness Effect	3.6842					
+Random Seed	104069					
+Best Start Seed	104069					
+						
+Log-likelihood Statistics						
+Log-likelihood (LL)	-22082.0665					
+Log-prior	-12.2466					
+Log-posterior	-22094.3130					
+BIC (based on LL)	44698.5608					
+AIC (based on LL)	44340.1329					
+AIC3 (based on LL)	44428.1329					
+CAIC (based on LL)	44786.5608					
+SABIC (based on LL)	44419.2967					
+						
+Prediction Statistics						
+GDQS.y						
+Error Type	Baseline	Model	R²			
+Squared Error	6.4523	5.5746	0.1360			
+Minus Log-likelihood	2.3512	2.2780	0.0311			
+Absolute Error	2.0225	1.8609	0.0799			
+						
+GDQS_plus						
+Error Type	Baseline	Model	R²			
+Squared Error	4.7734	2.7009	0.4342			
+Minus Log-likelihood	2.2005	1.9157	0.1294			
+Absolute Error	1.7313	1.4913	0.1386			
+						
+GDQS_minus						
+Error Type	Baseline	Model	R²			
+Squared Error	3.2904	1.7176	0.4780			
+Minus Log-likelihood	2.0144	1.6894	0.1613			
+Absolute Error	1.4445	1.2917	0.1058			
+						
+mothers_age						
+Error Type	Baseline	Model	R²			
+Squared Error	74.1581	72.7671	0.0188			
+Minus Log-likelihood	3.5720	3.5626	0.0027			
+Absolute Error	6.5315	6.5014	0.0046			
+						
+dependent_children_HH						
+Error Type	Baseline	Model	R²			
+Squared Error	5.9522	5.7672	0.0311			
+Minus Log-likelihood	2.3108	2.2950	0.0068			
+Absolute Error	1.7481	1.7821	-0.0195			
+						
+people_living_HH						
+Error Type	Baseline	Model	R²			
+Squared Error	13.0686	12.8637	0.0157			
+Minus Log-likelihood	2.7040	2.6961	0.0029			
+Absolute Error	2.7415	2.7325	0.0033			
+						
+household_exp						
+Error Type	Baseline	Model	R²			
+Squared Error	0.1561	0.1534	0.0175			
+Minus Log-likelihood	0.4903	0.4814	0.0180			
+Absolute Error	0.3122	0.3067	0.0175			
+						
+age.x						
+Error Type	Baseline	Model	R²			
+Squared Error	3.5706	3.5620	0.0024			
+Minus Log-likelihood	2.0553	2.0541	0.0006			
+Absolute Error	1.6306	1.6232	0.0046			
+						
+weight						
+Error Type	Baseline	Model	R²			
+Squared Error	422.9568	415.2241	0.0183			
+Minus Log-likelihood	4.4426	4.4333	0.0021			
+Absolute Error	7.9375	7.8598	0.0098			
+						
+height						
+Error Type	Baseline	Model	R²			
+Squared Error	2239.4033	2218.9859	0.0091			
+Minus Log-likelihood	5.2759	5.2713	0.0009			
+Absolute Error	32.6167	32.5053	0.0034			
+						
+PA_calcium						
+Error Type	Baseline	Model	R²			
+Squared Error	0.0481	0.0479	0.0042			
+Minus Log-likelihood	-0.0984	-0.1005	-0.0212			
+Absolute Error	0.1105	0.1099	0.0054			
+						
+PA_iron						
+Error Type	Baseline	Model	R²			
+Squared Error	0.1431	0.1421	0.0066			
+Minus Log-likelihood	0.4467	0.4434	0.0074			
+Absolute Error	0.3168	0.3161	0.0021			
+						
+PA_zinc						
+Error Type	Baseline	Model	R²			
+Squared Error	0.1962	0.1916	0.0235			
+Minus Log-likelihood	0.6047	0.5928	0.0197			
+Absolute Error	0.4219	0.4121	0.0232			
+						
+PA_thiamin						
+Error Type	Baseline	Model	R²			
+Squared Error	0.1310	0.1144	0.1264			
+Minus Log-likelihood	0.4025	0.3349	0.1678			
+Absolute Error	0.2898	0.2524	0.1291			
+						
+PA_riboflavin						
+Error Type	Baseline	Model	R²			
+Squared Error	0.2042	0.2022	0.0100			
+Minus Log-likelihood	0.6246	0.6196	0.0081			
+Absolute Error	0.4295	0.4266	0.0068			
+						
+PA_vitb6						
+Error Type	Baseline	Model	R²			
+Squared Error	0.1907	0.1907	0.0000			
+Minus Log-likelihood	0.5905	0.5904	0.0000			
+Absolute Error	0.4091	0.4090	0.0000			
+						
+PA_vitb12						
+Error Type	Baseline	Model	R²			
+Squared Error	0.0843	0.0763	0.0950			
+Minus Log-likelihood	0.1821	0.1322	0.2742			
+Absolute Error	0.1749	0.1595	0.0883			
+						
+PA_vitc						
+Error Type	Baseline	Model	R²			
+Squared Error	0.2242	0.2230	0.0053			
+Minus Log-likelihood	0.6714	0.6687	0.0039			
+Absolute Error	0.4632	0.4611	0.0045			
+						
+PA_folate						
+Error Type	Baseline	Model	R²			
+Squared Error	0.1721	0.1672	0.0289			
+Minus Log-likelihood	0.5392	0.5245	0.0272			
+Absolute Error	0.3823	0.3738	0.0221			
+						
+PA_niacin						
+Error Type	Baseline	Model	R²			
+Squared Error	0.0806	0.0781	0.0321			
+Minus Log-likelihood	0.1601	0.1438	0.1019			
+Absolute Error	0.1943	0.1896	0.0244			
+						
+PA_rae						
+Error Type	Baseline	Model	R²			
+Squared Error	0.2194	0.2110	0.0381			
+Minus Log-likelihood	0.6604	0.6410	0.0294			
+Absolute Error	0.4552	0.4388	0.0360			
+						
+MPA						
+Error Type	Baseline	Model	R²			
+Squared Error	0.0607	0.0603	0.0057			
+Minus Log-likelihood	0.0178	0.0150	0.1598			
+Absolute Error	0.2070	0.2079	-0.0043			
+						
+						
+Classification Statistics						
+Classification errors	0.1720					
+Reduction of errors (Lambda)	0.5674					
+Entropy R-squared	0.5656					
+Standard R-squared	0.5503					
+Classification log-likelihood	-22250.0123					
+Entropy	167.9458					
+CLC	44500.0246					
+AWE	45832.8804					
+ICL-BIC	45034.4525					
+						
+Classification Table	Modal					
+Latent	Cluster1	Cluster2	Cluster3	Total		
+Cluster1	38.3289	0.6037	8.2760	47.2086		
+Cluster2	0.7015	125.5021	51.6710	177.8745		
+Cluster3	4.9102	31.5176	308.1966	344.6245		
+Total	43.9407	157.6234	368.1435	569.7076		
+						
+Classification Table	Proportional					
+Latent	Cluster1	Cluster2	Cluster3	Total		
+Cluster1	37.0942	1.2773	8.8371	47.2086		
+Cluster2	1.2773	118.2388	58.3584	177.8745		
+Cluster3	8.8371	58.3584	277.4289	344.6245		
+Total	47.2086	177.8745	344.6245	569.7076		
+						
+Files						
+Infile	C:\Users\AylinK01\OneDrive - FrieslandCampina\AfricaNutrition\Project 2 cross sectional survey\Results\Dietary_Patterns\WRA+SAC\data1.dat	
+						
+Options						
+threads	8					
+algorithm						
+tolerance	1e-08					
+emtolerance	0.01					
+emiterations	250					
+nriterations	50					
+startvalues						
+seed	0					
+sets	16					
+tolerance	1e-05					
+iterations	50					
+bayes						
+categorical	1					
+variances	1					
+latent	1					
+poisson	1					
+quadrature						
+nodes	10					
+missing	excludeall					
+step3						
+classification	proportional					
+adjustment	BCH					
+simultaneous	no					
+aggregate	no					
+output						
+parameters	effect					
+standard errors	robust					
+sample size BIC	     434					
+predictionstatistics	no					
+						
+Variable Detail						
+Dependent	 					
+GDQS.y	Continuous					
+GDQS_plus	Continuous					
+GDQS_minus	Continuous					
+mothers_age	Continuous					
+dependent_children_HH	Continuous					
+people_living_HH	Continuous					
+household_exp	Continuous					
+age.x	Continuous					
+weight	Continuous					
+height	Continuous					
+PA_calcium	Continuous					
+PA_iron	Continuous					
+PA_zinc	Continuous					
+PA_thiamin	Continuous					
+PA_riboflavin	Continuous					
+PA_vitb6	Continuous					
+PA_vitb12	Continuous					
+PA_vitc	Continuous					
+PA_folate	Continuous					
+PA_niacin	Continuous					
+PA_rae	Continuous					
+MPA	Continuous					
+Cluster_Proportional	Nominal	3				
+clu#1	1					
+clu#2	2					
+clu#3	3					
+Posteriors	 					
+clu#1		387				
+ 1.07484e-06	1.07484e-06					
+ 0.000102103	0.000102103					
+ 0.000163783	0.000163783					
+ 0.000169695	0.000169695					
+...						
+    0.708631	0.708631					
+    0.714704	0.714704					
+    0.722332	0.722332					
+clu#2		387				
+ 3.29837e-05	3.29837e-05					
+ 4.10599e-05	4.10599e-05					
+ 8.10778e-05	8.10778e-05					
+ 8.94247e-05	8.94247e-05					
+...						
+     0.99139	0.99139					
+    0.992417	0.992417					
+    0.997993	0.997993					
+clu#3		387				
+  0.00190445	0.00190445					
+  0.00467448	0.00467448					
+  0.00724405	0.00724405					
+  0.00750928	0.00750928					
+...						
+    0.994874	0.994874					
+     0.99616	0.99616					
+     0.99972	0.99972					
+Parameters
+Models for Dependents							
+	Cluster1	Cluster2	Cluster3	Wald	p-value		
+GDQS.y							
+	-0.1789	1.1331	-0.9542	43.9431	2.9e-10		
+GDQS_plus							
+	-2.9592	2.3321	0.6270	71.2171	3.4e-16		
+GDQS_minus							
+	2.7802	-1.1990	-1.5813	18.0630	0.00012		
+mothers_age							
+	2.6953	-1.4973	-1.1980	2.2296	0.33		
+dependent_children_HH							
+	-0.9713	0.6098	0.3615	6.0144	0.049		
+people_living_HH							
+	-0.9836	0.6989	0.2847	3.0371	0.22		
+household_exp							
+	-0.0898	0.0115	0.0783	1.9507	0.38		
+age.x							
+	0.2086	-0.1330	-0.0756	0.3558	0.84		
+weight							
+	5.9250	-4.3877	-1.5373	4.4593	0.11		
+height							
+	0.6578	4.6322	-5.2900	3.1360	0.21		
+PA_calcium							
+	-0.0118	-0.0081	0.0199	0.9847	0.61		
+PA_iron							
+	-0.0697	0.0417	0.0280	0.7761	0.68		
+PA_zinc							
+	0.1401	-0.0450	-0.0952	2.3212	0.31		
+PA_thiamin							
+	-0.2614	0.2097	0.0518	27.5143	1.1e-6		
+PA_riboflavin							
+	0.0908	-0.0741	-0.0167	2.1371	0.34		
+PA_vitb6							
+	-0.0029	0.0040	-0.0011	0.0098	1.00		
+PA_vitb12							
+	-0.1964	0.1361	0.0603	14.7812	0.00062		
+PA_vitc							
+	-0.0532	0.0014	0.0519	0.6927	0.71		
+PA_folate							
+	-0.1588	0.1011	0.0578	3.6605	0.16		
+PA_niacin							
+	-0.0427	0.0760	-0.0333	13.0500	0.0015		
+PA_rae							
+	0.2068	-0.1003	-0.1066	3.7091	0.16		
+MPA							
+	-0.0327	0.0312	0.0015	1.4382	0.49		
+							
+Intercepts	Overall	Wald	p-value				
+GDQS.y							
+	14.0033	7030.3610	2.3e-1529				
+GDQS_plus							
+	2.7176	87.5850	8.1e-21				
+GDQS_minus							
+	11.2857	1137.8088	2.0e-249				
+mothers_age							
+	36.9480	1733.6654	6.6e-379				
+dependent_children_HH							
+	3.8400	370.7273	1.3e-82				
+people_living_HH							
+	7.0863	510.7566	4.3e-113				
+household_exp							
+	1.1514	847.4345	2.6e-186				
+age.x							
+	9.1397	2237.7508	2.0e-488				
+weight							
+	31.0335	177.8783	1.4e-40				
+height							
+	116.1588	461.3995	2.4e-102				
+PA_calcium							
+	0.0538	6.3661	0.012				
+PA_iron							
+	0.7432	327.1577	4.0e-73				
+PA_zinc							
+	0.5115	130.0497	4.0e-30				
+PA_thiamin							
+	0.7326	264.0773	2.2e-59				
+PA_riboflavin							
+	0.4224	84.3417	4.2e-20				
+PA_vitb6							
+	0.6337	199.9288	2.2e-45				
+PA_vitb12							
+	0.8404	423.5690	4.1e-94				
+PA_vitc							
+	0.5240	116.1300	4.5e-27				
+PA_folate							
+	0.5860	154.9998	1.4e-35				
+PA_niacin							
+	0.8771	888.5256	3.1e-195				
+PA_rae							
+	0.5009	102.3440	4.7e-24				
+MPA							
+	0.5841	398.2958	1.3e-88				
+							
+Error Variances	Cluster1	Cluster2	Cluster3				
+GDQS.y	5.5766	5.5766	5.5766				
+GDQS_plus	2.7056	2.7056	2.7056				
+GDQS_minus	1.7213	1.7213	1.7213				
+mothers_age	72.7703	72.7703	72.7703				
+dependent_children_HH	5.7676	5.7676	5.7676				
+people_living_HH	12.8642	12.8642	12.8642				
+household_exp	0.1534	0.1534	0.1534				
+age.x	3.5620	3.5620	3.5620				
+weight	415.2419	415.2419	415.2419				
+height	2219.0329	2219.0329	2219.0329				
+PA_calcium	0.0479	0.0479	0.0479				
+PA_iron	0.1421	0.1421	0.1421				
+PA_zinc	0.1916	0.1916	0.1916				
+PA_thiamin	0.1144	0.1144	0.1144				
+PA_riboflavin	0.2022	0.2022	0.2022				
+PA_vitb6	0.1907	0.1907	0.1907				
+PA_vitb12	0.0763	0.0763	0.0763				
+PA_vitc	0.2230	0.2230	0.2230				
+PA_folate	0.1672	0.1672	0.1672				
+PA_niacin	0.0781	0.0781	0.0781				
+PA_rae	0.2110	0.2110	0.2110				
+MPA	0.0603	0.0603	0.0603				
+							
+Loadings
+Loadings	Clusters	R²	
+GDQS.y	0.3688	0.1360	
+GDQS_plus	0.6586	0.4337	
+GDQS_minus	0.6910	0.4775	
+mothers_age	0.1370	0.0188	
+dependent_children_HH	0.1763	0.0311	
+people_living_HH	0.1252	0.0157	
+household_exp	0.1323	0.0175	
+age.x	0.0491	0.0024	
+weight	0.1352	0.0183	
+height	0.0955	0.0091	
+PA_calcium	0.0645	0.0042	
+PA_iron	0.0810	0.0066	
+PA_zinc	0.1534	0.0235	
+PA_thiamin	0.3555	0.1263	
+PA_riboflavin	0.1001	0.0100	
+PA_vitb6	0.0058	0.0000	
+PA_vitb12	0.3082	0.0950	
+PA_vitc	0.0727	0.0053	
+PA_folate	0.1700	0.0289	
+PA_niacin	0.1792	0.0321	
+PA_rae	0.1951	0.0381	
+MPA	0.0753	0.0057	
+Paired Comparisons
+Model for Dependent			Wald	df	p-value	
+GDQS.y						
+Cluster	1	2	5.4257	1	0.020	
+Cluster	1	3	1.3211	1	0.25	
+Cluster	2	3	36.9539	1	1.2e-9	
+GDQS_plus						
+Cluster	1	2	33.7939	1	6.1e-9	
+Cluster	1	3	14.1695	1	0.00017	
+Cluster	2	3	37.2638	1	1.0e-9	
+GDQS_minus						
+Cluster	1	2	15.3766	1	8.8e-5	
+Cluster	1	3	17.5747	1	2.8e-5	
+Cluster	2	3	2.5810	1	0.11	
+mothers_age						
+Cluster	1	2	2.0745	1	0.15	
+Cluster	1	3	1.4505	1	0.23	
+Cluster	2	3	0.0665	1	0.80	
+dependent_children_HH						
+Cluster	1	2	5.8276	1	0.016	
+Cluster	1	3	3.5392	1	0.060	
+Cluster	2	3	0.4927	1	0.48	
+people_living_HH						
+Cluster	1	2	2.6827	1	0.10	
+Cluster	1	3	1.3551	1	0.24	
+Cluster	2	3	0.6400	1	0.42	
+household_exp						
+Cluster	1	2	0.6107	1	0.43	
+Cluster	1	3	1.3564	1	0.24	
+Cluster	2	3	1.4610	1	0.23	
+age.x						
+Cluster	1	2	0.2927	1	0.59	
+Cluster	1	3	0.1705	1	0.68	
+Cluster	2	3	0.0528	1	0.82	
+weight						
+Cluster	1	2	2.2061	1	0.14	
+Cluster	1	3	1.1012	1	0.29	
+Cluster	2	3	2.4263	1	0.12	
+height						
+Cluster	1	2	0.0492	1	0.82	
+Cluster	1	3	0.0891	1	0.77	
+Cluster	2	3	2.8207	1	0.093	
+PA_calcium						
+Cluster	1	2	0.0028	1	0.96	
+Cluster	1	3	0.1623	1	0.69	
+Cluster	2	3	0.9821	1	0.32	
+PA_iron						
+Cluster	1	2	0.6840	1	0.41	
+Cluster	1	3	0.4526	1	0.50	
+Cluster	2	3	0.0761	1	0.78	
+PA_zinc						
+Cluster	1	2	1.6213	1	0.20	
+Cluster	1	3	2.2466	1	0.13	
+Cluster	2	3	0.6710	1	0.41	
+PA_thiamin						
+Cluster	1	2	10.5237	1	0.0012	
+Cluster	1	3	3.9688	1	0.046	
+Cluster	2	3	13.2062	1	0.00028	
+PA_riboflavin						
+Cluster	1	2	1.2033	1	0.27	
+Cluster	1	3	0.4290	1	0.51	
+Cluster	2	3	0.8703	1	0.35	
+PA_vitb6						
+Cluster	1	2	0.0022	1	0.96	
+Cluster	1	3	0.0001	1	0.99	
+Cluster	2	3	0.0073	1	0.93	
+PA_vitb12						
+Cluster	1	2	6.5359	1	0.011	
+Cluster	1	3	3.4017	1	0.065	
+Cluster	2	3	5.6904	1	0.017	
+PA_vitc						
+Cluster	1	2	0.1186	1	0.73	
+Cluster	1	3	0.3693	1	0.54	
+Cluster	2	3	0.5838	1	0.44	
+PA_folate						
+Cluster	1	2	2.9183	1	0.088	
+Cluster	1	3	1.7333	1	0.19	
+Cluster	2	3	0.6058	1	0.44	
+PA_niacin						
+Cluster	1	2	1.5012	1	0.22	
+Cluster	1	3	0.0076	1	0.93	
+Cluster	2	3	9.9926	1	0.0016	
+PA_rae						
+Cluster	1	2	3.6973	1	0.055	
+Cluster	1	3	3.3297	1	0.068	
+Cluster	2	3	0.0097	1	0.92	
+MPA						
+Cluster	1	2	0.4491	1	0.50	
+Cluster	1	3	0.1104	1	0.74	
+Cluster	2	3	0.8736	1	0.35	
+Profile
+	Cluster1	Cluster2	Cluster3	Overall	
+Cluster Size	0.0952	0.3024	0.6025		
+Variables					
+GDQS.y					
+Mean	13.8244	15.1364	13.0491	13.7540	
+GDQS_plus					
+Mean	-0.2415	5.0498	3.3447	3.5190	
+GDQS_minus					
+Mean	14.0659	10.0867	9.7044	10.2350	
+mothers_age					
+Mean	39.6432	35.4507	35.7500	36.0300	
+dependent_children_HH					
+Mean	2.8687	4.4499	4.2015	4.1498	
+people_living_HH					
+Mean	6.1027	7.7852	7.3710	7.3756	
+household_exp					
+Mean	1.0616	1.1629	1.2298	1.1935	
+age.x					
+Mean	9.3483	9.0066	9.0641	9.0737	
+weight					
+Mean	36.9585	26.6458	29.4962	29.3444	
+height					
+Mean	116.8166	120.7910	110.8688	114.4351	
+PA_calcium					
+Mean	0.0420	0.0458	0.0737	0.0622	
+PA_iron					
+Mean	0.6736	0.7850	0.7712	0.7661	
+PA_zinc					
+Mean	0.6516	0.4665	0.4163	0.4539	
+PA_thiamin					
+Mean	0.4711	0.9422	0.7844	0.8023	
+PA_riboflavin					
+Mean	0.5132	0.3483	0.4057	0.3986	
+PA_vitb6					
+Mean	0.6307	0.6377	0.6326	0.6339	
+PA_vitb12					
+Mean	0.6440	0.9766	0.9007	0.8992	
+PA_vitc					
+Mean	0.4707	0.5253	0.5758	0.5506	
+PA_folate					
+Mean	0.4272	0.6871	0.6438	0.6363	
+PA_niacin					
+Mean	0.8344	0.9531	0.8438	0.8759	
+PA_rae					
+Mean	0.7077	0.4006	0.3943	0.4261	
+MPA					
+Mean	0.5515	0.6153	0.5857	0.5914	
+ProbMeans
+	Cluster1	Cluster2	Cluster3	
+Overall	0.0952	0.3024	0.6025	
+Variables				
+GDQS.y				
+7 - 11.50	-0.0813	0.0409	1.0404	
+12 - 13	0.1986	0.1472	0.6542	
+13.25 - 14	0.2984	0.4432	0.2584	
+14.25 - 15.50	0.1152	0.4545	0.4303	
+16 - 22	-0.0311	0.5009	0.5302	
+GDQS_plus				
+0 - 1.250	0.3261	-0.1117	0.7856	
+1.500 - 2.500	0.2637	0.0436	0.6927	
+3 - 3.500	0.0334	0.4586	0.5080	
+4 - 5	0.0280	0.4695	0.5025	
+5.250 - 11	-0.1300	0.5667	0.5633	
+GDQS_minus				
+5 - 8	-0.1879	0.2421	0.9458	
+9 - 9	-0.1140	0.3236	0.7904	
+10 - 10	0.1592	0.4330	0.4078	
+11 - 11	0.0609	0.3663	0.5728	
+12 - 15	0.3887	0.1562	0.4552	
+mothers_age				
+0 - 29	0.0361	0.3277	0.6362	
+30 - 33	0.0311	0.3697	0.5993	
+34 - 37	0.1519	0.2538	0.5943	
+38 - 41	0.1546	0.2679	0.5775	
+42 - 66	0.1051	0.2934	0.6015	
+dependent_children_HH				
+1 - 2	0.1232	0.2448	0.6320	
+3 - 3	0.0557	0.3569	0.5875	
+4 - 4	0.1858	0.1956	0.6186	
+5 - 5	0.0800	0.5487	0.3713	
+6 - 18	0.0063	0.3135	0.6802	
+people_living_HH				
+1 - 4	0.1441	0.3266	0.5293	
+5 - 5	0.0469	0.2580	0.6950	
+6 - 7	0.1310	0.2893	0.5796	
+8 - 9	0.0783	0.3293	0.5924	
+10 - 25	0.0568	0.3165	0.6267	
+household_exp				
+1	0.1107	0.3139	0.5754	
+2	0.0303	0.2545	0.7152	
+age.x				
+6 - 7	0.1065	0.2850	0.6085	
+8 - 8	0.0390	0.3037	0.6573	
+9 - 9	0.0713	0.4359	0.4928	
+10 - 11	0.1137	0.2875	0.5988	
+12 - 12	0.1322	0.2152	0.6526	
+weight				
+10.50 - 21.30	0.1047	0.3805	0.5148	
+21.40 - 24.50	-0.0159	0.2931	0.7228	
+24.60 - 28.70	0.0749	0.2938	0.6314	
+28.80 - 33.50	0.1056	0.2753	0.6190	
+33.80 - 351	0.2088	0.2701	0.5211	
+height				
+1.120 - 117	0.1267	0.2152	0.6581	
+117.2 - 125.6	-0.0094	0.3977	0.6118	
+126 - 134.5	-0.0076	0.2910	0.7166	
+135 - 141.5	0.1138	0.3629	0.5233	
+141.8 - 166.6	0.2501	0.2403	0.5097	
+PA_calcium				
+8e-23 - 2e-14	0.1291	0.1933	0.6775	
+2e-14 - 3e-11	0.0631	0.4407	0.4962	
+3e-11 - 4e-08	0.0460	0.2603	0.6937	
+6e-08 - 0.000260	0.1034	0.3413	0.5554	
+0.000274 - 1	0.1345	0.2788	0.5867	
+PA_iron				
+1e-15 - 0.274	0.1665	0.2922	0.5414	
+0.309 - 0.987	0.0733	0.2708	0.6558	
+0.988 - 1.000	-0.0112	0.2861	0.7251	
+1.000 - 1.000	0.1271	0.2903	0.5826	
+1 - 1	0.1243	0.3549	0.5208	
+PA_zinc				
+7e-17 - 0.000353	0.0602	0.2396	0.7001	
+0.000371 - 0.0588	0.0566	0.2972	0.6461	
+0.0690 - 0.691	0.1090	0.3649	0.5261	
+0.697 - 0.999	0.0969	0.2720	0.6312	
+0.999 - 1	0.1527	0.3374	0.5099	
+PA_thiamin				
+2e-14 - 0.557	0.2964	0.0699	0.6337	
+0.579 - 1.000	-0.0202	0.2750	0.7451	
+1.000 - 1.000	0.0210	0.3193	0.6597	
+1 - 1	0.0881	0.4228	0.4891	
+PA_riboflavin				
+9e-21 - 1e-07	0.1005	0.2965	0.6030	
+1e-07 - 0.00202	0.0378	0.3770	0.5852	
+0.00230 - 0.428	0.0903	0.2692	0.6405	
+0.450 - 1.000	0.0866	0.3609	0.5525	
+1.000 - 1	0.1613	0.2060	0.6327	
+PA_vitb6				
+4e-19 - 0.0120	0.1697	0.2902	0.5401	
+0.0124 - 0.664	0.0403	0.3117	0.6480	
+0.676 - 1.000	0.0183	0.2868	0.6949	
+1.000 - 1.000	0.1788	0.2840	0.5372	
+1 - 1	0.0939	0.3268	0.5792	
+PA_vitb12				
+8e-24 - 1.000	0.2077	0.0731	0.7193	
+1.000 - 1.000	0.0545	-0.0448	0.9903	
+1 - 1	0.0678	0.3735	0.5587	
+PA_vitc				
+8e-24 - 3e-07	0.2215	0.2181	0.5605	
+7e-07 - 0.115	0.0239	0.4331	0.5431	
+0.159 - 1.000	0.0132	0.3147	0.6721	
+1.000 - 1.000	-0.0488	0.3529	0.6959	
+1 - 1	0.1551	0.2510	0.5938	
+PA_folate				
+2e-10 - 0.0597	0.2369	0.1702	0.5929	
+0.0621 - 0.605	0.0284	0.3458	0.6258	
+0.608 - 0.997	0.0113	0.3501	0.6386	
+0.997 - 1.000	0.0705	0.2682	0.6613	
+1.000 - 1	0.1303	0.3761	0.4936	
+PA_niacin				
+2e-09 - 0.909	0.0870	0.1786	0.7344	
+0.926 - 1.000	0.0107	0.2717	0.7176	
+1.000 - 1.000	0.0158	0.3153	0.6689	
+1 - 1	0.1769	0.3717	0.4514	
+PA_rae				
+2e-11 - 1e-07	0.0869	0.3889	0.5242	
+1e-07 - 0.000512	0.0013	0.2657	0.7329	
+0.000763 - 0.688	0.0736	0.3049	0.6215	
+0.697 - 1.000	0.0941	0.3207	0.5852	
+1 - 1	0.2092	0.2401	0.5507	
+MPA				
+7e-08 - 0.347	0.2037	0.1836	0.6127	
+0.353 - 0.549	-0.0216	0.4269	0.5947	
+0.550 - 0.700	0.0128	0.3173	0.6699	
+0.700 - 0.819	0.1452	0.2382	0.6166	
+0.819 - 1.000	0.1369	0.3445	0.5186	
+EstimatedValues-Model
+ 	Cluster	
+ 	1	2	3	
+ 	0.0952	0.3024	0.6025	
+	
+ 	GDQS.y	
+Cluster	Mean	 	 	
+1	13.8244	 	 	
+2	15.1364	 	 	
+3	13.0491	 	 	
+	
+ 	GDQS_plus	
+Cluster	Mean	 	 	
+1	-0.2415	 	 	
+2	5.0498	 	 	
+3	3.3447	 	 	
+	
+ 	GDQS_minus	
+Cluster	Mean	 	 	
+1	14.0659	 	 	
+2	10.0867	 	 	
+3	9.7044	 	 	
+	
+ 	mothers_age	
+Cluster	Mean	 	 	
+1	39.6432	 	 	
+2	35.4507	 	 	
+3	35.7500	 	 	
+	
+ 	dependent_children_HH	
+Cluster	Mean	 	 	
+1	2.8687	 	 	
+2	4.4499	 	 	
+3	4.2015	 	 	
+	
+ 	people_living_HH	
+Cluster	Mean	 	 	
+1	6.1027	 	 	
+2	7.7852	 	 	
+3	7.3710	 	 	
+	
+ 	household_exp	
+Cluster	Mean	 	 	
+1	1.0616	 	 	
+2	1.1629	 	 	
+3	1.2298	 	 	
+	
+ 	age.x	
+Cluster	Mean	 	 	
+1	9.3483	 	 	
+2	9.0066	 	 	
+3	9.0641	 	 	
+	
+ 	weight	
+Cluster	Mean	 	 	
+1	36.9585	 	 	
+2	26.6458	 	 	
+3	29.4962	 	 	
+	
+ 	height	
+Cluster	Mean	 	 	
+1	116.8166	 	 	
+2	120.7910	 	 	
+3	110.8688	 	 	
+	
+ 	PA_calcium	
+Cluster	Mean	 	 	
+1	0.0420	 	 	
+2	0.0458	 	 	
+3	0.0737	 	 	
+	
+ 	PA_iron	
+Cluster	Mean	 	 	
+1	0.6736	 	 	
+2	0.7850	 	 	
+3	0.7712	 	 	
+	
+ 	PA_zinc	
+Cluster	Mean	 	 	
+1	0.6516	 	 	
+2	0.4665	 	 	
+3	0.4163	 	 	
+	
+ 	PA_thiamin	
+Cluster	Mean	 	 	
+1	0.4711	 	 	
+2	0.9422	 	 	
+3	0.7844	 	 	
+	
+ 	PA_riboflavin	
+Cluster	Mean	 	 	
+1	0.5132	 	 	
+2	0.3483	 	 	
+3	0.4057	 	 	
+	
+ 	PA_vitb6	
+Cluster	Mean	 	 	
+1	0.6307	 	 	
+2	0.6377	 	 	
+3	0.6326	 	 	
+	
+ 	PA_vitb12	
+Cluster	Mean	 	 	
+1	0.6440	 	 	
+2	0.9766	 	 	
+3	0.9007	 	 	
+	
+ 	PA_vitc	
+Cluster	Mean	 	 	
+1	0.4707	 	 	
+2	0.5253	 	 	
+3	0.5758	 	 	
+	
+ 	PA_folate	
+Cluster	Mean	 	 	
+1	0.4272	 	 	
+2	0.6871	 	 	
+3	0.6438	 	 	
+	
+ 	PA_niacin	
+Cluster	Mean	 	 	
+1	0.8344	 	 	
+2	0.9531	 	 	
+3	0.8438	 	 	
+	
+ 	PA_rae	
+Cluster	Mean	 	 	
+1	0.7077	 	 	
+2	0.4006	 	 	
+3	0.3943	 	 	
+	
+ 	MPA	
+Cluster	Mean	 	 	
+1	0.5515	 	 	
+2	0.6153	 	 	
+3	0.5857	 	 	
+	
+ 	Cluster_Proportional	
+Cluster	clu#1	clu#2	clu#3	
+1	0.3272	0.0598	0.6129	
+2	0.0188	0.7827	0.1985	
+3	0.0968	0.0996	0.8036	

@@ -1,0 +1,6 @@
+
+************************************************************
+   f.spade:
+   n.ppa set to 100 for pseudo back-transformation
+   for pseudo sampling n.ppa should be between 100-1000
+************************************************************
